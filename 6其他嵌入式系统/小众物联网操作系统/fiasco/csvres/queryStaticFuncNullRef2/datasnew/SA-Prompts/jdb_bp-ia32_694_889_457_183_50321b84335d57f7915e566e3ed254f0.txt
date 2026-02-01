@@ -1,0 +1,485 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+int execute_command(const char * s, int first_char)
+{      //line 182
+  Jdb_core::Cmd cmd = Jdb_core::has_cmd(s);      //line 183
+      //line 184
+  if (cmd.cmd)      //line 185
+    {      //line 186
+      const char *args = nullptr;      //line 187
+      if (!short_mode)      //line 188
+        {      //line 189
+          args = s + strlen(cmd.cmd->cmd);      //line 190
+          while (isspace(*args))      //line 191
+            ++args;      //line 192
+        }      //line 193
+      return Jdb_core::exec_cmd(cmd, args, first_char) == 2 ? 1 : 0;      //line 194
+    }      //line 195
+      //line 196
+  return 0;      //line 197
+}      //line 198
+此函数可能存在的漏洞:静态方法 'execute_command' 的参数 's' 在解引用前未进行NULL检查，且调用者 'action' 也未进行NULL检查
+[调用函数定义]
+Action_code action(int cmd, void *& args, const char *& fmt, int & next_char)
+{      //line 694
+  Jdb_module::Action_code code;      //line 695
+  Breakpoint::Mode mode;      //line 696
+      //line 697
+  if (cmd == 0)      //line 698
+    {      //line 699
+      if (args == &breakpoint_cmd)      //line 700
+	{      //line 701
+	  switch (breakpoint_cmd)      //line 702
+	    {      //line 703
+	    case 'p':      //line 704
+	      if (!(Cpu::boot_cpu()->features() & FEAT_DE))      //line 705
+		{      //line 706
+		  puts(" I/O breakpoints not supported by this CPU");      //line 707
+		  return NOTHING;      //line 708
+		}      //line 709
+	      [[fallthrough]];      //line 710
+	    case 'a':      //line 711
+	    case 'i':      //line 712
+	    case 'w':      //line 713
+	      if ((breakpoint_number = Jdb_bp::first_unused()) < 4)      //line 714
+		{      //line 715
+		  fmt   = " addr=%C";      //line 716
+		  args  = &Jdb_input_task_addr::first_char;      //line 717
+		  state = 1; // breakpoints are global for all tasks      //line 718
+		  return EXTRA_INPUT;      //line 719
+		}      //line 720
+	      puts(" No breakpoints available");      //line 721
+	      return NOTHING;      //line 722
+	    case 'l':      //line 723
+	      // show all breakpoints      //line 724
+	      Jdb_bp::list();      //line 725
+	      return NOTHING;      //line 726
+	    case '-':      //line 727
+	      // delete breakpoint      //line 728
+	    case '+':      //line 729
+	      // set logmode of breakpoint to <STOP>      //line 730
+	    case '*':      //line 731
+	      // set logmode of breakpoint to <LOG>      //line 732
+	    case 'r':      //line 733
+	      // restrict breakpoint      //line 734
+	      fmt   = " bpn=%1x";      //line 735
+	      args  = &breakpoint_number;      //line 736
+	      state = 2;      //line 737
+	      return EXTRA_INPUT;      //line 738
+	    case 't':      //line 739
+	      Jdb::execute_command("bt");      //line 740
+	      break;      //line 741
+	    default:      //line 742
+	      return ERROR;      //line 743
+	    }      //line 744
+	}      //line 745
+      else switch (state)      //line 746
+	{      //line 747
+	case 1:      //line 748
+	  code = Jdb_input_task_addr::action(args, fmt, next_char);      //line 749
+	  if (code == ERROR)      //line 750
+	    return ERROR;      //line 751
+	  if (code == NOTHING)      //line 752
+	    // ok, continue      //line 753
+	    goto got_address;      //line 754
+	  // more input for Jdb_input_task_addr      //line 755
+	  return code;      //line 756
+	case 2:      //line 757
+	  if (breakpoint_number < 1 || breakpoint_number > 4)      //line 758
+	    return ERROR;      //line 759
+	  // input is 1..4 but numbers are 0..3      //line 760
+	  breakpoint_number -= 1;      //line 761
+	  // we know the breakpoint number      //line 762
+	  switch (breakpoint_cmd)      //line 763
+	    {      //line 764
+	    case '-':      //line 765
+	      Jdb_bp::clr_breakpoint(breakpoint_number);      //line 766
+	      putchar('\n');      //line 767
+	      return NOTHING;      //line 768
+	    case '+':      //line 769
+	    case '*':      //line 770
+	      Jdb_bp::logmode_breakpoint(breakpoint_number, breakpoint_cmd);      //line 771
+	      putchar('\n');      //line 772
+	      return NOTHING;      //line 773
+	    case 'r':      //line 774
+	      fmt   = " %C";      //line 775
+	      args  = &breakpoint_restrict_cmd;      //line 776
+	      state = 5;      //line 777
+	      return EXTRA_INPUT;      //line 778
+	    default:      //line 779
+	      return ERROR;      //line 780
+	    }      //line 781
+	case 3:      //line 782
+got_address:      //line 783
+	  // address/task read      //line 784
+	  if (breakpoint_cmd != 'i')      //line 785
+	    {      //line 786
+	      fmt   = " len (1, 2, 4...)=%1x";      //line 787
+	      args  = &breakpoint_length;      //line 788
+	      state = 4;      //line 789
+	      return EXTRA_INPUT;      //line 790
+	    }      //line 791
+	  breakpoint_length = 1; // must be 1 for instruction breakpoints      //line 792
+	  [[fallthrough]];      //line 793
+	case 4:      //line 794
+	  // length read      //line 795
+	  if (breakpoint_length & (breakpoint_length - 1))      //line 796
+	    break;      //line 797
+	  if (breakpoint_length > sizeof(Mword))      //line 798
+	    break;      //line 799
+          switch (breakpoint_cmd)      //line 800
+	    {      //line 801
+	    default : return ERROR;      //line 802
+	    case 'i': mode = Breakpoint::INSTRUCTION; break;      //line 803
+	    case 'w': mode = Breakpoint::WRITE;       break;      //line 804
+	    case 'p': mode = Breakpoint::PORTIO;      break;      //line 805
+	    case 'a': mode = Breakpoint::ACCESS;      break;      //line 806
+	    }      //line 807
+	  // abort if no address was given      //line 808
+	  if (Jdb_input_task_addr::addr() == Invalid_address)      //line 809
+	    return ERROR;      //line 810
+      //line 811
+	  Jdb_bp::set_breakpoint(breakpoint_number, Jdb_input_task_addr::address(),      //line 812
+				 breakpoint_length, mode, Breakpoint::BREAK);      //line 813
+	  putchar('\n');      //line 814
+	  break;      //line 815
+	case 5:      //line 816
+	  // restrict command read      //line 817
+	  switch (breakpoint_restrict_cmd)      //line 818
+	    {      //line 819
+	    case 'a':      //line 820
+	    case 'A':      //line 821
+	      fmt   = (breakpoint_restrict_cmd=='A')      //line 822
+			? "task!=" L4_ADDR_INPUT_FMT "\n"      //line 823
+                        : "task==" L4_ADDR_INPUT_FMT "\n";      //line 824
+	      args  = &breakpoint_restrict_task;      //line 825
+	      state = 6;      //line 826
+	      return EXTRA_INPUT;      //line 827
+	    case 't':      //line 828
+	    case 'T':      //line 829
+	      fmt   = (breakpoint_restrict_cmd=='T')      //line 830
+			? "thread!=%t\n" : "thread==%t\n";      //line 831
+	      args  = &breakpoint_restrict_thread;      //line 832
+	      state = 7;      //line 833
+	      return EXTRA_INPUT;      //line 834
+	    case 'e':      //line 835
+	      if (!Jdb::get_register(&breakpoint_restrict_reg.reg))      //line 836
+		return NOTHING;      //line 837
+	      fmt  = " in [" L4_ADDR_INPUT_FMT "-" L4_ADDR_INPUT_FMT "]\n";      //line 838
+              args = &breakpoint_restrict_reg.low;      //line 839
+	      state = 8;      //line 840
+	      return EXTRA_INPUT;      //line 841
+	    case '1':      //line 842
+	    case '2':      //line 843
+	    case '4':      //line 844
+	      putchar(breakpoint_restrict_cmd);      //line 845
+	      fmt   = "-byte addr=" L4_ADDR_INPUT_FMT      //line 846
+		      " between[" L4_ADDR_INPUT_FMT "-" L4_ADDR_INPUT_FMT "]\n";      //line 847
+	      args  = &breakpoint_restrict_addr;      //line 848
+	      state = 9;      //line 849
+	      return EXTRA_INPUT;      //line 850
+	    case '-':      //line 851
+	      Jdb_bp::clear_restriction(breakpoint_number);      //line 852
+	      putchar('\n');      //line 853
+	      break;      //line 854
+	    default:      //line 855
+	      return ERROR;      //line 856
+	    }      //line 857
+	  break;      //line 858
+	case 6:      //line 859
+	  // breakpoint restrict task read      //line 860
+	  Jdb_bp::restrict_task(breakpoint_number,      //line 861
+				breakpoint_restrict_cmd == 'A',      //line 862
+				breakpoint_restrict_task);      //line 863
+	  break;      //line 864
+	case 7:      //line 865
+	  // breakpoint restrict thread read      //line 866
+	  Jdb_bp::restrict_thread(breakpoint_number,      //line 867
+				  breakpoint_restrict_cmd == 'T',      //line 868
+				  breakpoint_restrict_thread);      //line 869
+	  break;      //line 870
+	case 8:      //line 871
+	  // breakpoint restrict register in range      //line 872
+	  Jdb_bp::restrict_register(breakpoint_number,      //line 873
+				    breakpoint_restrict_reg.reg,      //line 874
+				    breakpoint_restrict_reg.low,      //line 875
+				    breakpoint_restrict_reg.high);      //line 876
+	  break;      //line 877
+	case 9:      //line 878
+	  // breakpoint restrict x-byte-value in range      //line 879
+	  Jdb_bp::restrict_memory(breakpoint_number,      //line 880
+				  breakpoint_restrict_addr.addr,      //line 881
+				  breakpoint_restrict_cmd - '0',      //line 882
+				  breakpoint_restrict_addr.low,      //line 883
+				  breakpoint_restrict_addr.high);      //line 884
+	  break;      //line 885
+	}      //line 886
+    }      //line 887
+  return NOTHING;      //line 888
+}      //line 889
+调用函数在第457行调用了被测函数
+[潜在漏洞描述]
+调用函数在第457行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 'execute_command' 的参数 's' 在解引用前未进行NULL检查，且调用者 'action' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第183行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+jdb_bp_i.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

@@ -1,0 +1,39 @@
+递归结构体API参数提取报告 - LOS_LowBitGet
+================================================================================
+
+1. 文件: los_mux.c:185
+   位置: OsMuxBitmapRestore 函数中
+   完整声明: LOS_LowBitGet(owner->priBitMap);
+   详细参数分析:
+     参数 0: owner->priBitMap
+       参数名: priBitMap
+       基础类型: owner
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: los_mux.c:349
+   位置: OsMuxPostOpSub 函数中
+   完整声明: LOS_LowBitGet(runTask->priBitMap);
+   详细参数分析:
+     参数 0: runTask->priBitMap
+       参数名: priBitMap
+       基础类型: runTask
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: los_bitmap.h:111
+   位置: global 函数中
+   完整声明: LOS_LowBitGet(UINT32 bitmap);
+   详细参数分析:
+     参数 0: UINT32 bitmap
+       参数名: bitmap
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

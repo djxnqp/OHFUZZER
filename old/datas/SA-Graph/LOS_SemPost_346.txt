@@ -1,0 +1,43 @@
+LOS_SemPost(0x14b24) 
+<<<跳转指令: 00014cdc: bl	#0x1ad0c,跳转指令上下文: 00014cb4: str	r2, [r3, #0x1c]
+00014cb8: mov	r1, #8
+00014cbc: ldr	r0, [fp, #-0x14]
+00014cc0: bl	#0x13578
+00014cc4: ldr	r3, [fp, #-0x20]
+00014cc8: mov	r1, r3
+00014ccc: movw	r0, #0x4b40
+00014cd0: movt	r0, #4
+00014cd4: bl	#0x142a4
+00014cd8: mov	r0, #0xf
+00014cdc: bl	#0x1ad0c
+00014ce0: bl	#0x141e0
+00014ce4: mov	r3, #0
+00014ce8: b	#0x14d20
+00014cec: ldr	r3, [fp, #-0x24]
+00014cf0: ldrh	r2, [r3, #2]
+00014cf4: add	r2, r2, #1
+00014cf8: uxth	r2, r2
+00014cfc: strh	r2, [r3, #2]
+00014d00: b	#0x14d08>>>
+  LOS_MpSchedule(0x1ad0c) 
+<<<跳转指令: 0001ad48: bl	#0x1fc28,跳转指令上下文: 0001ad20: str	r0, [fp, #-8]
+0001ad24: mov	r2, #1
+0001ad28: ldr	r3, [fp, #-8]
+0001ad2c: lsl	r3, r2, r3
+0001ad30: mvn	r3, r3
+0001ad34: ldr	r2, [fp, #-0x10]
+0001ad38: and	r3, r3, r2
+0001ad3c: str	r3, [fp, #-0x10]
+0001ad40: mov	r1, #1
+0001ad44: ldr	r0, [fp, #-0x10]
+0001ad48: bl	#0x1fc28
+0001ad4c: str	r0, [fp, #-0xc]
+0001ad50: ldr	r3, [fp, #-0xc]
+0001ad54: cmp	r3, #0
+0001ad58: nop	
+0001ad5c: sub	sp, fp, #4
+0001ad60: pop	{fp, pc}
+0001ad64: str	fp, [sp, #-4]!
+0001ad68: add	fp, sp, #0
+0001ad6c: nop>>>
+  HalIrqSendIpi(0x1fc28)

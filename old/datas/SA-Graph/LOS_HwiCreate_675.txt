@@ -1,0 +1,85 @@
+LOS_HwiCreate(0x1a814) 
+<<<跳转指令: 0001a8d4: bl	#0x1a568,跳转指令上下文: 0001a8ac: ldr	r3, [fp, #-0xc]
+0001a8b0: cmp	r3, #0
+0001a8b4: bne	#0x1a8c4
+0001a8b8: mov	r3, #0x900
+0001a8bc: movt	r3, #0x200
+0001a8c0: b	#0x1a948
+0001a8c4: ldrh	r1, [fp, #-0x14]
+0001a8c8: ldr	r3, [fp, #4]
+0001a8cc: ldr	r2, [fp, #-0x18]
+0001a8d0: ldr	r0, [fp, #-0xc]
+0001a8d4: bl	#0x1a568
+0001a8d8: str	r0, [fp, #-8]
+0001a8dc: ldr	r3, [fp, #-8]
+0001a8e0: cmp	r3, #0
+0001a8e4: bne	#0x1a944
+0001a8e8: movw	r3, #0x4c88
+0001a8ec: movt	r3, #4
+0001a8f0: ldr	r3, [r3]
+0001a8f4: ldr	r3, [r3, #0x10]
+0001a8f8: cmp	r3, #0>>>
+  OsHwiCreate(0x1a568) 
+<<<跳转指令: 0001a718: bl	#0x1a238,跳转指令上下文: 0001a6f0: movw	r3, #0x903
+0001a6f4: movt	r3, #0x200
+0001a6f8: b	#0x1a7c4
+0001a6fc: ldr	r3, [fp, #-8]
+0001a700: mov	r2, #0
+0001a704: str	r2, [r3, #0xc]
+0001a708: ldr	r3, [fp, #-0x2c]
+0001a70c: cmp	r3, #0
+0001a710: beq	#0x1a770
+0001a714: ldr	r0, [fp, #-0x2c]
+0001a718: bl	#0x1a238
+0001a71c: mov	r2, r0
+0001a720: ldr	r3, [fp, #-0xc]
+0001a724: str	r2, [r3, #4]
+0001a728: ldr	r3, [fp, #-0xc]
+0001a72c: ldr	r3, [r3, #4]
+0001a730: cmp	r3, #0
+0001a734: bne	#0x1a77c
+0001a738: ldr	r3, [fp, #-0x18]
+0001a73c: mov	r1, r3>>>
+  OsHwiCpIrqParam(0x1a238) 
+<<<跳转指令: 0001a288: bl	#0x25b9c,跳转指令上下文: 0001a260: mov	r0, r3
+0001a264: bl	#0x19214
+0001a268: str	r0, [fp, #-8]
+0001a26c: ldr	r3, [fp, #-8]
+0001a270: cmp	r3, #0
+0001a274: beq	#0x1a28c
+0001a278: mov	r3, #0xc
+0001a27c: ldr	r2, [fp, #-0x10]
+0001a280: mov	r1, #0xc
+0001a284: ldr	r0, [fp, #-8]
+0001a288: bl	#0x25b9c
+0001a28c: ldr	r3, [fp, #-8]
+0001a290: mov	r0, r3
+0001a294: sub	sp, fp, #4
+0001a298: pop	{fp, pc}
+0001a29c: push	{fp, lr}
+0001a2a0: add	fp, sp, #4
+0001a2a4: sub	sp, sp, #0x18
+0001a2a8: str	r0, [fp, #-0x10]
+0001a2ac: str	r1, [fp, #-0x14]>>>
+  memcpy_s(0x25b9c) 
+<<<跳转指令: 00025d88: bl	#0x25a7c,跳转指令上下文: 00025d60: ldr	r2, [fp, #-0x14]
+00025d64: ldr	r1, [fp, #-0x10]
+00025d68: ldr	r0, [fp, #-8]
+00025d6c: bl	#0x3000c
+00025d70: mov	r3, #0
+00025d74: b	#0x25d90
+00025d78: ldr	r3, [fp, #-0x14]
+00025d7c: ldr	r2, [fp, #-0x10]
+00025d80: ldr	r1, [fp, #-0xc]
+00025d84: ldr	r0, [fp, #-8]
+00025d88: bl	#0x25a7c
+00025d8c: mov	r3, r0
+00025d90: mov	r0, r3
+00025d94: sub	sp, fp, #4
+00025d98: pop	{fp, pc}
+00025d9c: push	{r1, r2, r3}
+00025da0: push	{fp, lr}
+00025da4: add	fp, sp, #4
+00025da8: sub	sp, sp, #0x14
+00025dac: str	r0, [fp, #-0x14]>>>
+  SecMemcpyError(0x25a7c)

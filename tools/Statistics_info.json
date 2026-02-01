@@ -1,0 +1,97 @@
+{
+    "1mallocfreeNotStatic": {
+        "staticAnalysisTotalNum": 13,
+        "verifiedVulnerabilitiesNum": 5,
+        "losramfs": 3,
+        "losvfs": 1,
+        "vfwscanf": 1
+    },
+    "2nullpointerRefNotStatic": {
+        "staticAnalysisTotalNum": 217,
+        "verifiedVulnerabilitiesNum": 101,
+        "atinysocket": 2,
+        "clearerr": 2,
+        "feof": 1,
+        "ferror": 2,
+        "fgetwc": 1,
+        "fputwc": 1,
+        "fseek": 2,
+        "ftell": 2,
+        "intscan": 2,
+        "lgammafr": 2,
+        "lgammar": 2,
+        "losmemory": 1,
+        "losmemstat": 2,
+        "losmux": 2,
+        "lossortlink": 4,
+        "losstackinfo": 1,
+        "lostask": 4,
+        "MQTTClient": 3,
+        "MQTTliteos": 7,
+        "MQTTPacket": 1,
+        "ofladd": 1,
+        "remquof": 2,
+        "remquo": 1,
+        "rewind": 1,
+        "shcmd": 7,
+        "shmsg": 3,
+        "sincosf": 19,
+        "sincosl": 2,
+        "sincos": 4,
+        "strpbrk": 1,
+        "timingalt": 2,
+        "rempio2f": 3,
+        "stdioclose": 1,
+        "stdioread": 3,
+        "stdioseek": 2,
+        "stdiowrite": 4,
+        "stdoutwrite": 1
+    },
+    "3mallocfreeStatic": {
+        "staticAnalysisTotalNum": 4,
+        "verifiedVulnerabilitiesNum": 0
+    },
+    "4nullpointerRefStatic": {
+        "staticAnalysisTotalNum": 76,
+        "verifiedVulnerabilitiesNum": 48,
+        "dateshell": 1,
+        "losevent": 4,
+        "losmembox": 2,
+        "losmemory": 13,
+        "losmux": 7,
+        "losqueue": 1,
+        "lossem": 7,
+        "lossortlink": 1,
+        "losswtmr": 8,
+        "lostask": 2,
+        "taskshellcmd": 1,
+        "vfprintf": 1
+    },
+    "5baseline-codecheck-nullpointerderef": {
+        "staticAnalysisTotalNum": 8,
+        "verifiedVulnerabilitiesNum": 0
+    },
+    "5baseline-cppcheck-nullpointerderef": {
+        "staticAnalysisTotalNum": 24,
+        "verifiedVulnerabilitiesNum": 0
+    },
+    "5baseline-TscanCode-nullpointerderef": {
+        "staticAnalysisTotalNum": 32,
+        "verifiedVulnerabilitiesNum": 5,
+        "cJSON": 4,
+        "loshwi": 1
+    },
+    "5baseline-codecheck-memleak": {
+        "staticAnalysisTotalNum": 0,
+        "verifiedVulnerabilitiesNum": 0
+    },
+    "5baseline-cppcheck-memleak": {
+        "staticAnalysisTotalNum": 2,
+        "verifiedVulnerabilitiesNum": 2,
+        "losramfs": 2
+    },
+    "5baseline-TscanCode-memleak": {
+        "staticAnalysisTotalNum": 0,
+        "verifiedVulnerabilitiesNum": 0
+    }
+}

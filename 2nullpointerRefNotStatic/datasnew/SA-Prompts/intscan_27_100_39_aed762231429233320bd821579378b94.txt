@@ -1,0 +1,341 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[需要测试函数定义]
+unsigned long long __intscan(FILE *f, unsigned base, int pok, unsigned long long lim)      //line 26
+{      //line 27
+	const unsigned char *val = table+1;      //line 28
+	int c, neg=0;      //line 29
+	unsigned x;      //line 30
+	unsigned long long y;      //line 31
+	if (base > 36 || base == 1) {      //line 32
+		errno = EINVAL;      //line 33
+		return 0;      //line 34
+	}      //line 35
+	while (isspace((c=shgetc(f))));      //line 36
+	if (c=='+' || c=='-') {      //line 37
+		neg = -(c=='-');      //line 38
+		c = shgetc(f);      //line 39
+	}      //line 40
+	if ((base == 0 || base == 16) && c=='0') {      //line 41
+		c = shgetc(f);      //line 42
+		if ((c|32)=='x') {      //line 43
+			c = shgetc(f);      //line 44
+			if (val[c]>=16) {      //line 45
+				shunget(f);      //line 46
+				if (pok) shunget(f);      //line 47
+				else shlim(f, 0);      //line 48
+				return 0;      //line 49
+			}      //line 50
+			base = 16;      //line 51
+		} else if (base == 0) {      //line 52
+			base = 8;      //line 53
+		}      //line 54
+	} else {      //line 55
+		if (base == 0) base = 10;      //line 56
+		if (val[c] >= base) {      //line 57
+			shunget(f);      //line 58
+			shlim(f, 0);      //line 59
+			errno = EINVAL;      //line 60
+			return 0;      //line 61
+		}      //line 62
+	}      //line 63
+	if (base == 10) {      //line 64
+		for (x=0; c-'0'<10U && x<=UINT_MAX/10-1; c=shgetc(f))      //line 65
+			x = x*10 + (c-'0');      //line 66
+		for (y=x; c-'0'<10U && y<=ULLONG_MAX/10 && 10*y<=ULLONG_MAX-(c-'0'); c=shgetc(f))      //line 67
+			y = y*10 + (c-'0');      //line 68
+		if (c-'0'>=10U) goto done;      //line 69
+	} else if (!(base & (base-1))) {      //line 70
+		int bs = "\0\1\2\4\7\3\6\5"[(0x17*base)>>5&7];      //line 71
+		for (x=0; val[c]<base && x<=UINT_MAX/32; c=shgetc(f))      //line 72
+			x = x<<bs | val[c];      //line 73
+		for (y=x; val[c]<base && y<=ULLONG_MAX>>bs; c=shgetc(f))      //line 74
+			y = y<<bs | val[c];      //line 75
+	} else {      //line 76
+		for (x=0; val[c]<base && x<=UINT_MAX/36-1; c=shgetc(f))      //line 77
+			x = x*base + val[c];      //line 78
+		for (y=x; val[c]<base && y<=ULLONG_MAX/base && base*y<=ULLONG_MAX-val[c]; c=shgetc(f))      //line 79
+			y = y*base + val[c];      //line 80
+	}      //line 81
+	if (val[c]<base) {      //line 82
+		for (; val[c]<base; c=shgetc(f));      //line 83
+		errno = ERANGE;      //line 84
+		y = lim;      //line 85
+		if (lim&1) neg = 0;      //line 86
+	}      //line 87
+done:      //line 88
+	shunget(f);      //line 89
+	if (y>=lim) {      //line 90
+		if (!(lim&1) && !neg) {      //line 91
+			errno = ERANGE;      //line 92
+			return lim-1;      //line 93
+		} else if (y>lim) {      //line 94
+			errno = ERANGE;      //line 95
+			return lim;      //line 96
+		}      //line 97
+	}      //line 98
+	return (y^neg)-neg;      //line 99
+}      //line 100
+[漏洞描述]
+函数 '__intscan' 的指针参数 'f' 在解引用前未进行 NULL 检查,解引用的行为第39行
+生成的验证漏洞程序只需要关注描述信息中的指定行，不需要关注其他行，否则后果很严重。
+[头文件]
+intscan.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

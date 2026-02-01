@@ -1,0 +1,85 @@
+递归结构体API参数提取报告 - LOS_EventRead
+================================================================================
+
+1. 文件: watch_shell.c:79
+   位置: OsShellCmdDoWatch 函数中
+   完整声明: LOS_EventRead(&watchItem->watchEvent, WATCH_EVENT_MASK,
+                            LOS_WAITMODE_OR | LOS_WAITMODE_CLR, watchItem->interval);
+   详细参数分析:
+     参数 0: &watchItem->watchEvent
+       参数名: watchEvent
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: WATCH_EVENT_MASK
+       参数名: WATCH_EVENT_MASK
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: LOS_WAITMODE_OR | LOS_WAITMODE_CLR
+       参数名: LOS_WAITMODE_CLR
+       基础类型: LOS_WAITMODE_OR
+       是否指针: False
+
+     参数 3: watchItem->interval
+       参数名: interval
+       基础类型: watchItem
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: upgrade.c:402
+   位置: UpgradeEventNotify 函数中
+   完整声明: LOS_EventRead(&g_eventGroup, CONNECT_EVENT | CLOSE_EVENT | DOWNLOAD_ERR_EVENT, LOS_WAITMODE_OR, LOS_WAIT_FOREVER);
+   详细参数分析:
+     参数 0: &g_eventGroup
+       参数名: g_eventGroup
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: CONNECT_EVENT | CLOSE_EVENT | DOWNLOAD_ERR_EVENT
+       参数名: DOWNLOAD_ERR_EVENT
+       基础类型: CONNECT_EVENT
+       是否指针: False
+
+     参数 2: LOS_WAITMODE_OR
+       参数名: LOS_WAITMODE_OR
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: LOS_WAIT_FOREVER
+       参数名: LOS_WAIT_FOREVER
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: ef_demo.c:63
+   位置: EventTask 函数中
+   完整声明: LOS_EventRead(&g_eventGroup, READ_EVENT | WRITE_EVENT, LOS_WAITMODE_OR, LOS_WAIT_FOREVER);
+   详细参数分析:
+     参数 0: &g_eventGroup
+       参数名: g_eventGroup
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: READ_EVENT | WRITE_EVENT
+       参数名: WRITE_EVENT
+       基础类型: READ_EVENT
+       是否指针: False
+
+     参数 2: LOS_WAITMODE_OR
+       参数名: LOS_WAITMODE_OR
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: LOS_WAIT_FOREVER
+       参数名: LOS_WAIT_FOREVER
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

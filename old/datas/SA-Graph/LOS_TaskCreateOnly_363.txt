@@ -1,0 +1,43 @@
+LOS_TaskCreateOnly(0x12e90) 
+<<<跳转指令: 00012eb4: bl	#0x12ba8,跳转指令上下文: 00012e8c: pop	{fp, pc}
+00012e90: push	{fp, lr}
+00012e94: add	fp, sp, #4
+00012e98: sub	sp, sp, #8
+00012e9c: str	r0, [fp, #-8]
+00012ea0: str	r1, [fp, #-0xc]
+00012ea4: mov	r3, #0
+00012ea8: mov	r2, #0
+00012eac: ldr	r1, [fp, #-0xc]
+00012eb0: ldr	r0, [fp, #-8]
+00012eb4: bl	#0x12ba8
+00012eb8: mov	r3, r0
+00012ebc: mov	r0, r3
+00012ec0: sub	sp, fp, #4
+00012ec4: pop	{fp, pc}
+00012ec8: push	{fp, lr}
+00012ecc: add	fp, sp, #4
+00012ed0: sub	sp, sp, #0x10
+00012ed4: str	r0, [fp, #-0x10]
+00012ed8: str	r1, [fp, #-0x14]>>>
+  OsTaskCreateOnly(0x12ba8) 
+<<<跳转指令: 00012cf0: bl	#0x12980,跳转指令上下文: 00012cc8: mov	r1, r3
+00012ccc: bl	#0x24dcc
+00012cd0: str	r0, [fp, #-0x14]
+00012cd4: ldr	r0, [fp, #-0x1c]
+00012cd8: ldr	r2, [fp, #-0x30]
+00012cdc: ldr	r3, [fp, #-0x34]
+00012ce0: str	r3, [sp]
+00012ce4: mov	r3, r2
+00012ce8: ldr	r2, [fp, #-0x14]
+00012cec: ldr	r1, [fp, #-0x2c]
+00012cf0: bl	#0x12980
+00012cf4: movw	r3, #0
+00012cf8: movt	r3, #0
+00012cfc: cmp	r3, #0
+00012d00: beq	#0x12d24
+00012d04: ldr	r3, [fp, #-0x1c]
+00012d08: ldr	r4, [r3, #0x14]
+00012d0c: bl	#0x11860
+00012d10: mov	r3, r0
+00012d14: ldr	r3, [r3, #0x14]>>>
+  OsTaskCBInit(0x12980)

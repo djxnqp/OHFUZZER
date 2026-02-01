@@ -1,0 +1,37 @@
+递归结构体API参数提取报告 - LOS_MemInit
+================================================================================
+
+1. 文件: los_memory.h:355
+   位置: global 函数中
+   完整声明: LOS_MemInit(VOID *pool, UINT32 size);
+   详细参数分析:
+     参数 0: VOID *pool
+       参数名: pool
+       基础类型: VOID
+       是否指针: True
+
+     参数 1: UINT32 size
+       参数名: size
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: los_api_dynamic_mem.c:67
+   位置: defined 函数中
+   完整声明: LOS_MemInit(g_demoDynMem, MEM_DYN_SIZE);
+   详细参数分析:
+     参数 0: g_demoDynMem
+       参数名: g_demoDynMem
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: MEM_DYN_SIZE
+       参数名: MEM_DYN_SIZE
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

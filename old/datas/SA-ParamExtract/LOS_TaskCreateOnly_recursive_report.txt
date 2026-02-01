@@ -1,0 +1,37 @@
+递归结构体API参数提取报告 - LOS_TaskCreateOnly
+================================================================================
+
+1. 文件: los_task.h:701
+   位置: global 函数中
+   完整声明: LOS_TaskCreateOnly(UINT32 *taskId, TSK_INIT_PARAM_S *initParam);
+   详细参数分析:
+     参数 0: UINT32 *taskId
+       参数名: taskId
+       基础类型: UINT32
+       是否指针: True
+       typedef原类型: unsigned int
+
+     参数 1: TSK_INIT_PARAM_S *initParam
+       参数名: initParam
+       基础类型: TSK_INIT_PARAM_S
+       是否指针: True
+       结构体类型: TSK_INIT_PARAM_S
+       结构体定义文件: los_task.h
+       完整结构体定义:
+         typedef struct tagTskInitParam {
+             TSK_ENTRY_FUNC  pfnTaskEntry;
+             UINT16          usTaskPrio;
+             UINTPTR         auwArgs[4];    /**< Task parameters, of which the maximum number is four.
+             If LOSCFG_OBSOLETE_API is not defined, auwArgs[4] will
+             be replaced by pArgs which its type is void *.  */
+             VOID            *pArgs;
+             UINT32          uwStackSize;
+             CHAR            *pcName;
+             UINT16          usCpuAffiMask;
+             UINT32          uwResved;      /**< Task is automatically deleted if uwResved is set to #LOS_TASK_STATUS_DETACHED.
+             Task will not be deleted automatically if it is set to 0. */
+         } TSK_INIT_PARAM_S;
+
+
+--------------------------------------------------------------------------------
+

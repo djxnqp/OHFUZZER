@@ -1,0 +1,64 @@
+LOS_TaskCreate(0x12ec8) 
+<<<跳转指令: 00012f04: bl	#0x12d98,跳转指令上下文: 00012edc: ldr	r1, [fp, #-0x14]
+00012ee0: ldr	r0, [fp, #-0x10]
+00012ee4: bl	#0x12e90
+00012ee8: str	r0, [fp, #-8]
+00012eec: ldr	r3, [fp, #-8]
+00012ef0: cmp	r3, #0
+00012ef4: beq	#0x12f00
+00012ef8: ldr	r3, [fp, #-8]
+00012efc: b	#0x12f0c
+00012f00: ldr	r0, [fp, #-0x10]
+00012f04: bl	#0x12d98
+00012f08: mov	r3, #0
+00012f0c: mov	r0, r3
+00012f10: sub	sp, fp, #4
+00012f14: pop	{fp, pc}
+00012f18: push	{fp, lr}
+00012f1c: add	fp, sp, #4
+00012f20: sub	sp, sp, #0x18
+00012f24: str	r0, [fp, #-0x18]
+00012f28: mov	r3, #0>>>
+  OsTaskResume(0x12d98) 
+<<<跳转指令: 00012e38: bl	#0x17dec,跳转指令上下文: 00012e10: orr	r3, r3, #4
+00012e14: uxth	r2, r3
+00012e18: ldr	r3, [fp, #-8]
+00012e1c: strh	r2, [r3, #4]
+00012e20: ldr	r3, [fp, #-8]
+00012e24: add	r2, r3, #0x34
+00012e28: ldr	r3, [fp, #-8]
+00012e2c: ldrh	r3, [r3, #6]
+00012e30: mov	r1, r3
+00012e34: mov	r0, r2
+00012e38: bl	#0x17dec
+00012e3c: ldr	r3, [fp, #-0xc]
+00012e40: mov	r1, r3
+00012e44: movw	r0, #0x4b40
+00012e48: movt	r0, #4
+00012e4c: bl	#0x117f8
+00012e50: mov	r0, #0xf
+00012e54: bl	#0x1ad0c
+00012e58: bl	#0x11510
+00012e5c: mov	r3, r0>>>
+  OsPriQueueEnqueue(0x17dec) 
+<<<跳转指令: 00017eb8: bl	#0x17a9c,跳转指令上下文: 00017e90: movt	r3, #4
+00017e94: str	r2, [r3]
+00017e98: movw	r3, #0x4c5c
+00017e9c: movt	r3, #4
+00017ea0: ldr	r2, [r3]
+00017ea4: ldr	r3, [fp, #-0xc]
+00017ea8: lsl	r3, r3, #3
+00017eac: add	r3, r2, r3
+00017eb0: ldr	r1, [fp, #-8]
+00017eb4: mov	r0, r3
+00017eb8: bl	#0x17a9c
+00017ebc: nop	
+00017ec0: sub	sp, fp, #4
+00017ec4: pop	{fp, pc}
+00017ec8: push	{fp, lr}
+00017ecc: add	fp, sp, #4
+00017ed0: sub	sp, sp, #0x10
+00017ed4: str	r0, [fp, #-0x10]
+00017ed8: mov	r3, #0
+00017edc: str	r3, [fp, #-8]>>>
+  LOS_ListTailInsert(0x17a9c)

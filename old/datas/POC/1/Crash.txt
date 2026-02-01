@@ -1,0 +1,86 @@
+Huawei LiteOS # cpu0 is running.
+cpu1 is running.
+cpu2 is running.
+cpu3 is in exc.
+data_abort fsr:0x1, far:0x000863aa
+Abort caused by a read instruction. Alignment fault.
+excType:data abort
+taskName = KernelDemoTask
+taskId = 7
+task stackSize = 24576
+system mem addr = 0x508c0
+excBuffAddr pc = 0x3db78
+excBuffAddr lr = 0x115a8
+excBuffAddr sp = 0x86318
+excBuffAddr fp = 0x8637c
+R0         = 0x0
+R1         = 0x0
+R2         = 0x0
+R3         = 0x0
+R4         = 0x0
+R5         = 0x0
+R6         = 0x0
+R7         = 0x0
+R8         = 0x8080808
+R9         = 0x9090909
+R10        = 0xa0a0a0a
+R11        = 0x8637c
+R12        = 0x10
+CPSR       = 0x20000113
+
+Name                   TaskEntryAddr       TID    Affi    CPU    Priority   Status       StackSize    WaterLine      StackPoint   TopOfStack   SemID        EventMask   MEMUSE      
+----                   -------------       ---    -----   ----   --------   --------     ---------    ----------     ----------   ----------   ----------   ---------   ------      
+IdleCore000            0x00012120          0x0    0x0001     0   31         Running      0x800        0x200          0x00074518   0x00073ee8   0xffffffff   0x0         0
+IdleCore000            0x00012120          0x2    0x0008    -1   31         Ready        0x800        0x228          0x0007ade8   0x0007a800   0xffffffff   0x0         0
+IdleCore000            0x00012120          0x3    0x0004     2   31         Running      0x800        0x1e0          0x0007be58   0x0007b828   0xffffffff   0x0         0
+IdleCore000            0x00012120          0x4    0x0002     1   31         Running      0x800        0x1e0          0x0007b640   0x0007b010   0xffffffff   0x0         0
+SerialShellTask        0x0002b8b8          0x5    0x000f    -1   9          Pend         0x3000       0x4bc          0x0007f330   0x0007c4d0   0xffffffff   0xfff       0
+SerialEntryTask        0x0002b7ac          0x6    0x000f    -1   9          Pend         0x1000       0x230          0x00080328   0x0007f4e8   0xffffffff   0x0         0
+KernelDemoTask         0x0003d640          0x7    0x000f     3   30         Running      0x6000       0x4c4          0x000863d0   0x000804f8   0xffffffff   0x0         0
+
+ stack name    cpu id     stack addr     total size   used size
+ ----------    ------     ---------      --------     --------
+  udf_stack      3        0x43800        0x28         0x0
+  udf_stack      2        0x43828        0x28         0x0   
+  udf_stack      1        0x43850        0x28         0x0
+  udf_stack      0        0x43878        0x28         0x0
+  abt_stack      3        0x438a0        0x28         0x0
+  abt_stack      2        0x438c8        0x28         0x0
+  abt_stack      1        0x438f0        0x28         0x0
+  abt_stack      0        0x43918        0x28         0x0
+  fiq_stack      3        0x43a40        0x40         0x0
+  fiq_stack      2        0x43a80        0x40         0x0
+  fiq_stack      1        0x43ac0        0x40         0x0
+  fiq_stack      0        0x43b00        0x40         0x0   
+  svc_stack      3        0x43b40        0x2000       0x578
+  svc_stack      2        0x45b40        0x2000       0x1f0
+  svc_stack      1        0x47b40        0x2000       0x1f0
+  svc_stack      0        0x49b40        0x2000       0x228
+  irq_stack      3        0x43940        0x40         0x0
+  irq_stack      2        0x43980        0x40         0x0
+  irq_stack      1        0x439c0        0x40         0x0
+  irq_stack      0        0x43a00        0x40         0x0
+  exc_stack      3        0x4bb40        0x1000       0x48
+  exc_stack      2        0x4cb40        0x1000       0x0   
+  exc_stack      1        0x4db40        0x1000       0x0
+  exc_stack      0        0x4eb40        0x1000       0x0
+
+dump mem around R11:549756
+ 0x8633c :00000170 00086484 0003da6c 0000000f
+ 0x8634c :12345678 00001000 00042a14 00000000
+ 0x8635c :00000100 07070707 0008639c 00086394
+ 0x8636c :0008639c 000863ae 0003de74 000864b4
+ 0x8637c :0003de0c 00000000 00000000 00000000
+ 0x8638c :00000000 00000000 7a7a7546 74736554
+ 0x8639c :00000000 00002000 000f0000 2000000f
+ 0x863ac :75460000 65547a7a 00007473 00000000
+
+dump mem around SP:0x86318
+ 0x862d8 :00014b40 00000000 00000040 0000016e
+ 0x862e8 :00000017 00086304 00014b40 0003da9c
+ 0x862f8 :00014b40 00086314 0003de0c 0003da9c
+ 0x86308 :00000040 000006a7 0008637c 0003dac8
+ 0x86318 :0000000e 000863a8 00000040 0000016e
+ 0x86328 :00086344 00086344 00014e24 00000000
+ 0x86338 :00000040 00000170 00086484 0003da6c
+ 0x86348 :0000000f 12345678 00001000 00042a14

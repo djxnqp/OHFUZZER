@@ -1,0 +1,21 @@
+=== 函数内容 ===
+void *realloc(void *ptr, size_t size)      //line 95
+{      //line 96
+    if (ptr == NULL) {      //line 97
+        ptr = malloc(size);      //line 98
+        return ptr;      //line 99
+    }      //line 100
+      //line 101
+    if (size == 0) {      //line 102
+        free(ptr);      //line 103
+        return NULL;      //line 104
+    }      //line 105
+      //line 106
+    return (void *)LOS_MemRealloc((void *)OS_SYS_MEM_ADDR, (void *)ptr, (UINT32)size);      //line 107
+}      //line 108
+
+=== 不安全信息 ===
+Function realloc has malloc at line 98 that may not be freed before return at line 99
+
+=== 分析结果 ===
+不是漏洞(误报)的分析过程：line98的malloc是当ptr为NULL时模拟malloc行为，分配的内存通过line99返回给调用者，调用者应负责后续free，符合realloc函数语义，并非未释放的漏洞，属于静态分析误报。

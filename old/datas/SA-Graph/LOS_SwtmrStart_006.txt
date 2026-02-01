@@ -1,0 +1,43 @@
+LOS_SwtmrStart(0x15974) 
+<<<跳转指令: 00015a9c: bl	#0x14fdc,跳转指令上下文: 00015a74: bl	#0x15040
+00015a78: b	#0x15a8c
+00015a7c: movw	r3, #0x30e
+00015a80: movt	r3, #0x200
+00015a84: str	r3, [fp, #-8]
+00015a88: nop	
+00015a8c: ldr	r3, [fp, #-0x14]
+00015a90: mov	r1, r3
+00015a94: movw	r0, #0x4b58
+00015a98: movt	r0, #4
+00015a9c: bl	#0x14fdc
+00015aa0: ldr	r3, [fp, #-8]
+00015aa4: mov	r0, r3
+00015aa8: sub	sp, fp, #4
+00015aac: pop	{fp, pc}
+00015ab0: push	{fp, lr}
+00015ab4: add	fp, sp, #4
+00015ab8: sub	sp, sp, #8
+00015abc: str	r0, [fp, #-8]
+00015ac0: movw	r3, #0x4c88>>>
+  LOS_SpinUnlockRestore(0x14fdc) 
+<<<跳转指令: 00014ffc: bl	#0x14f28,跳转指令上下文: 00014fd4: sub	sp, fp, #4
+00014fd8: pop	{fp, pc}
+00014fdc: push	{fp, lr}
+00014fe0: add	fp, sp, #4
+00014fe4: sub	sp, sp, #8
+00014fe8: str	r0, [fp, #-8]
+00014fec: str	r1, [fp, #-0xc]
+00014ff0: ldr	r0, [fp, #-8]
+00014ff4: bl	#0x14f78
+00014ff8: ldr	r0, [fp, #-0xc]
+00014ffc: bl	#0x14f28
+00015000: nop	
+00015004: sub	sp, fp, #4
+00015008: pop	{fp, pc}
+0001500c: push	{fp, lr}
+00015010: add	fp, sp, #4
+00015014: bl	#0x14e90
+00015018: mov	r2, r0
+0001501c: mov	r3, r2
+00015020: lsl	r3, r3, #1>>>
+  LOS_IntRestore(0x14f28)

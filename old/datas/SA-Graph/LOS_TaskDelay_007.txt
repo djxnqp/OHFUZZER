@@ -1,0 +1,43 @@
+LOS_TaskDelay(0x133c4) 
+<<<跳转指令: 0001346c: bl	#0x117c0,跳转指令上下文: 00013444: ldr	r3, [fp, #-0x10]
+00013448: cmp	r3, #0
+0001344c: bne	#0x1345c
+00013450: bl	#0x13654
+00013454: mov	r3, r0
+00013458: b	#0x134b0
+0001345c: sub	r3, fp, #0xc
+00013460: mov	r1, r3
+00013464: movw	r0, #0x4b40
+00013468: movt	r0, #4
+0001346c: bl	#0x117c0
+00013470: ldr	r1, [fp, #-0x10]
+00013474: ldr	r0, [fp, #-8]
+00013478: bl	#0x11a94
+0001347c: ldr	r3, [fp, #-8]
+00013480: ldrh	r3, [r3, #4]
+00013484: orr	r3, r3, #0x20
+00013488: uxth	r2, r3
+0001348c: ldr	r3, [fp, #-8]
+00013490: strh	r2, [r3, #4]>>>
+  LOS_SpinLockSave(0x117c0) 
+<<<跳转指令: 000117d4: bl	#0x115bc,跳转指令上下文: 000117ac: bl	#0x25090
+000117b0: bl	#0x137e0
+000117b4: nop	
+000117b8: sub	sp, fp, #4
+000117bc: pop	{fp, pc}
+000117c0: push	{fp, lr}
+000117c4: add	fp, sp, #4
+000117c8: sub	sp, sp, #8
+000117cc: str	r0, [fp, #-8]
+000117d0: str	r1, [fp, #-0xc]
+000117d4: bl	#0x115bc
+000117d8: mov	r2, r0
+000117dc: ldr	r3, [fp, #-0xc]
+000117e0: str	r2, [r3]
+000117e4: ldr	r0, [fp, #-8]
+000117e8: bl	#0x11768
+000117ec: nop	
+000117f0: sub	sp, fp, #4
+000117f4: pop	{fp, pc}
+000117f8: push	{fp, lr}>>>
+  LOS_IntLock(0x115bc)

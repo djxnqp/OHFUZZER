@@ -1,0 +1,567 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+int printf_core(FILE * f, const char * fmt, va_list * ap, arg * nl_arg, int * nl_type)
+{      //line 438
+	char *a, *z, *s=(char *)fmt;      //line 439
+	unsigned l10n=0, fl;      //line 440
+	int w, p, xp;      //line 441
+	union arg arg;      //line 442
+	int argpos;      //line 443
+	unsigned st, ps;      //line 444
+	int cnt=0, l=0;      //line 445
+	size_t i;      //line 446
+	char buf[sizeof(uintmax_t)*3];      //line 447
+	const char *prefix;      //line 448
+	int t, pl;      //line 449
+	wchar_t wc[2];      //line 450
+#ifndef LIBCL4      //line 451
+  wchar_t *ws;      //line 452
+	char mb[4];      //line 453
+#endif      //line 454
+      //line 455
+	for (;;) {      //line 456
+		/* This error is only specified for snprintf, but since it's      //line 457
+		 * unspecified for other forms, do the same. Stop immediately      //line 458
+		 * on overflow; otherwise %n could produce wrong results. */      //line 459
+		if (l > INT_MAX - cnt) goto overflow;      //line 460
+      //line 461
+		/* Update output count, end loop when fmt is exhausted */      //line 462
+		cnt += l;      //line 463
+		if (!*s) break;      //line 464
+      //line 465
+		/* Handle literal text and %% format specifiers */      //line 466
+		for (a=s; *s && *s!='%'; s++);      //line 467
+		for (z=s; s[0]=='%' && s[1]=='%'; z++, s+=2);      //line 468
+		if (z-a > INT_MAX-cnt) goto overflow;      //line 469
+		l = z-a;      //line 470
+		if (f) out(f, a, l);      //line 471
+		if (l) continue;      //line 472
+      //line 473
+		if (isdigit(s[1]) && s[2]=='$') {      //line 474
+			l10n=1;      //line 475
+			argpos = s[1]-'0';      //line 476
+			s+=3;      //line 477
+		} else {      //line 478
+			argpos = -1;      //line 479
+			s++;      //line 480
+		}      //line 481
+      //line 482
+		/* Read modifier flags */      //line 483
+		for (fl=0; (unsigned)*s - ' ' < 32 && (FLAGMASK & (1U << (*s - ' '))); s++)      //line 484
+			fl |= 1U << (*s - ' ');      //line 485
+      //line 486
+		/* Read field width */      //line 487
+		if (*s=='*') {      //line 488
+			if (isdigit(s[1]) && s[2]=='$') {      //line 489
+				l10n=1;      //line 490
+				if (!f) nl_type[s[1]-'0'] = INT, w = 0;      //line 491
+				else w = nl_arg[s[1]-'0'].i;      //line 492
+				s+=3;      //line 493
+			} else if (!l10n) {      //line 494
+				w = f ? va_arg(*ap, int) : 0;      //line 495
+				s++;      //line 496
+			} else goto inval;      //line 497
+			if (w<0) fl|=LEFT_ADJ, w=-w;      //line 498
+		} else if ((w=getint(&s))<0) goto overflow;      //line 499
+      //line 500
+		/* Read precision */      //line 501
+		if (*s=='.' && s[1]=='*') {      //line 502
+			if (isdigit(s[2]) && s[3]=='$') {      //line 503
+				if (!f) nl_type[s[2]-'0'] = INT, p = 0;      //line 504
+				else p = nl_arg[s[2]-'0'].i;      //line 505
+				s+=4;      //line 506
+			} else if (!l10n) {      //line 507
+				p = f ? va_arg(*ap, int) : 0;      //line 508
+				s+=2;      //line 509
+			} else goto inval;      //line 510
+			xp = (p>=0);      //line 511
+		} else if (*s=='.') {      //line 512
+			s++;      //line 513
+			p = getint(&s);      //line 514
+			xp = 1;      //line 515
+		} else {      //line 516
+			p = -1;      //line 517
+			xp = 0;      //line 518
+		}      //line 519
+      //line 520
+		/* Format specifier state machine */      //line 521
+		st=0;      //line 522
+		do {      //line 523
+			if (OOB(*s)) goto inval;      //line 524
+			ps=st;      //line 525
+			st=states[st]S(*s++);      //line 526
+		} while (st-1<STOP);      //line 527
+		if (!st) goto inval;      //line 528
+      //line 529
+		/* Check validity of argument type (nl/normal) */      //line 530
+		if (st==NOARG) {      //line 531
+			if (argpos>=0) goto inval;      //line 532
+		} else {      //line 533
+			if (argpos>=0) {      //line 534
+				if (!f) nl_type[argpos]=st;      //line 535
+				else arg=nl_arg[argpos];      //line 536
+			} else if (f) pop_arg(&arg, st, ap);      //line 537
+			else return 0;      //line 538
+		}      //line 539
+      //line 540
+		if (!f) continue;      //line 541
+      //line 542
+		/* Do not process any new directives once in error state. */      //line 543
+		if (ferror(f)) return -1;      //line 544
+      //line 545
+		z = buf + sizeof(buf);      //line 546
+		prefix = "-+   0X0x";      //line 547
+		pl = 0;      //line 548
+		t = s[-1];      //line 549
+      //line 550
+		/* Transform ls,lc -> S,C */      //line 551
+		if (ps && (t&15)==3) t&=~32;      //line 552
+      //line 553
+		/* - and 0 flags are mutually exclusive */      //line 554
+		if (fl & LEFT_ADJ) fl &= ~ZERO_PAD;      //line 555
+      //line 556
+		switch(t) {      //line 557
+		case 'n':      //line 558
+			switch(ps) {      //line 559
+			case BARE: *(int *)arg.p = cnt; break;      //line 560
+			case LPRE: *(long *)arg.p = cnt; break;      //line 561
+			case LLPRE: *(long long *)arg.p = cnt; break;      //line 562
+			case HPRE: *(unsigned short *)arg.p = cnt; break;      //line 563
+			case HHPRE: *(unsigned char *)arg.p = cnt; break;      //line 564
+			case ZTPRE: *(size_t *)arg.p = cnt; break;      //line 565
+			case JPRE: *(uintmax_t *)arg.p = cnt; break;      //line 566
+			}      //line 567
+			continue;      //line 568
+		case 'p':      //line 569
+			p = MAX(p, (int)(2*sizeof(void*)));      //line 570
+			t = 'x';      //line 571
+			fl |= ALT_FORM;      //line 572
+			__attribute__((fallthrough));      //line 573
+		case 'x': case 'X':      //line 574
+			a = fmt_x(arg.i, z, t&32);      //line 575
+			if (arg.i && (fl & ALT_FORM)) prefix+=(t>>4), pl=2;      //line 576
+			goto ifmt_tail;      //line 577
+		case 'o':      //line 578
+			a = fmt_o(arg.i, z);      //line 579
+			if ((fl&ALT_FORM) && p<z-a+1) p=z-a+1;      //line 580
+			goto ifmt_tail;      //line 581
+		case 'd': case 'i':      //line 582
+			pl=1;      //line 583
+			if (arg.i>INTMAX_MAX) {      //line 584
+				arg.i=-arg.i;      //line 585
+			} else if (fl & MARK_POS) {      //line 586
+				prefix++;      //line 587
+			} else if (fl & PAD_POS) {      //line 588
+				prefix+=2;      //line 589
+			} else pl=0;      //line 590
+			__attribute__((fallthrough));      //line 591
+		case 'u':      //line 592
+			a = fmt_u(arg.i, z);      //line 593
+		ifmt_tail:      //line 594
+			if (xp && p<0) goto overflow;      //line 595
+			if (xp) fl &= ~ZERO_PAD;      //line 596
+			if (!arg.i && !p) {      //line 597
+				a=z;      //line 598
+				break;      //line 599
+			}      //line 600
+			p = MAX(p, z-a + !arg.i);      //line 601
+			break;      //line 602
+		narrow_c:      //line 603
+		case 'c':      //line 604
+			*(a=z-(p=1))=arg.i;      //line 605
+			fl &= ~ZERO_PAD;      //line 606
+			break;      //line 607
+#ifndef LIBCL4      //line 608
+		case 'm':      //line 609
+			if (1) a = strerror(errno); else      //line 610
+#endif /* LIBCL4 */      //line 611
+		case 's':      //line 612
+			a = arg.p ? arg.p : "(null)";      //line 613
+			z = a + strnlen(a, p<0 ? INT_MAX : p);      //line 614
+			if (p<0 && *z) goto overflow;      //line 615
+			p = z-a;      //line 616
+			fl &= ~ZERO_PAD;      //line 617
+			break;      //line 618
+		case 'C':      //line 619
+			if (!arg.i) goto narrow_c;      //line 620
+			wc[0] = arg.i;      //line 621
+			wc[1] = 0;      //line 622
+			arg.p = wc;      //line 623
+			p = -1;      //line 624
+#ifndef LIBCL4      //line 625
+		case 'S':      //line 626
+			ws = arg.p;      //line 627
+			for (i=l=0; i<p && *ws && (l=wctomb(mb, *ws++))>=0 && l<=p-i; i+=l);      //line 628
+			if (l<0) return -1;      //line 629
+			if (i > INT_MAX) goto overflow;      //line 630
+			p = i;      //line 631
+			pad(f, ' ', w, p, fl);      //line 632
+			ws = arg.p;      //line 633
+			for (i=0; i<0U+p && *ws && i+(l=wctomb(mb, *ws++))<=p; i+=l)      //line 634
+				out(f, mb, l);      //line 635
+			pad(f, ' ', w, p, fl^LEFT_ADJ);      //line 636
+			l = w>p ? w : p;      //line 637
+			continue;      //line 638
+		case 'e': case 'f': case 'g': case 'a':      //line 639
+		case 'E': case 'F': case 'G': case 'A':      //line 640
+			if (xp && p<0) goto overflow;      //line 641
+			l = fmt_fp(f, arg.f, w, p, fl, t, ps);      //line 642
+			if (l<0) goto overflow;      //line 643
+			continue;      //line 644
+#endif /* LIBCL4 */      //line 645
+		}      //line 646
+      //line 647
+		if (p < z-a) p = z-a;      //line 648
+		if (p > INT_MAX-pl) goto overflow;      //line 649
+		if (w < pl+p) w = pl+p;      //line 650
+		if (w > INT_MAX-cnt) goto overflow;      //line 651
+      //line 652
+		pad(f, ' ', w, pl+p, fl);      //line 653
+		out(f, prefix, pl);      //line 654
+		pad(f, '0', w, pl+p, fl^ZERO_PAD);      //line 655
+		pad(f, '0', p, z-a, 0);      //line 656
+		out(f, a, z-a);      //line 657
+		pad(f, ' ', w, pl+p, fl^LEFT_ADJ);      //line 658
+      //line 659
+		l = w;      //line 660
+	}      //line 661
+      //line 662
+	if (f) return cnt;      //line 663
+	if (!l10n) return 0;      //line 664
+      //line 665
+	for (i=1; i<=NL_ARGMAX && nl_type[i]; i++)      //line 666
+		pop_arg(nl_arg+i, nl_type[i], ap);      //line 667
+	for (; i<=NL_ARGMAX && !nl_type[i]; i++);      //line 668
+	if (i<=NL_ARGMAX) goto inval;      //line 669
+	return 1;      //line 670
+      //line 671
+inval:      //line 672
+#ifndef LIBCL4      //line 673
+	errno = EINVAL;      //line 674
+#endif      //line 675
+	return -1;      //line 676
+overflow:      //line 677
+#ifndef LIBCL4      //line 678
+	errno = EOVERFLOW;      //line 679
+#endif      //line 680
+	return -1;      //line 681
+}      //line 682
+此函数可能存在的漏洞:静态方法 'printf_core' 的参数 'ap' 在解引用前未进行NULL检查，且调用者 'vfprintf' 也未进行NULL检查
+[调用函数定义]
+int vfprintf(FILE *__restrict__ f, const char *__restrict__ fmt, __isoc_va_list ap)
+{      //line 685
+	va_list ap2;      //line 686
+	int nl_type[NL_ARGMAX+1] = {0};      //line 687
+	union arg nl_arg[NL_ARGMAX+1];      //line 688
+	unsigned char internal_buf[80], *saved_buf = 0;      //line 689
+#ifndef LIBCL4      //line 690
+	int olderr;      //line 691
+#endif      //line 692
+	int ret;      //line 693
+      //line 694
+	/* the copy allows passing va_list* even if va_list is an array */      //line 695
+	va_copy(ap2, ap);      //line 696
+	if (printf_core(0, fmt, &ap2, nl_arg, nl_type) < 0) {      //line 697
+		va_end(ap2);      //line 698
+		return -1;      //line 699
+	}      //line 700
+      //line 701
+	FLOCK(f);      //line 702
+#ifndef LIBCL4      //line 703
+	olderr = f->flags & F_ERR;      //line 704
+	f->flags &= ~F_ERR;      //line 705
+#endif      //line 706
+	if (!f->buf_size) {      //line 707
+		saved_buf = f->buf;      //line 708
+		f->buf = internal_buf;      //line 709
+		f->buf_size = sizeof internal_buf;      //line 710
+		f->wpos = f->wbase = f->wend = 0;      //line 711
+	}      //line 712
+	if (!f->wend && __towrite(f)) ret = -1;      //line 713
+	else ret = printf_core(f, fmt, &ap2, nl_arg, nl_type);      //line 714
+#ifdef LIBCL4      //line 715
+	/* allow to pass f with buf_size = 0 and buf = NULL */      //line 716
+	if (f->buf == internal_buf) {      //line 717
+#else      //line 718
+	if (saved_buf) {      //line 719
+#endif      //line 720
+		f->write(f, 0, 0);      //line 721
+		if (!f->wpos) ret = -1;      //line 722
+		f->buf = saved_buf;      //line 723
+		f->buf_size = 0;      //line 724
+		f->wpos = f->wbase = f->wend = 0;      //line 725
+	}      //line 726
+	if (ferror(f)) ret = -1;      //line 727
+#ifndef LIBCL4      //line 728
+	f->flags |= olderr;      //line 729
+#endif      //line 730
+	FUNLOCK(f);      //line 731
+	va_end(ap2);      //line 732
+	return ret;      //line 733
+}      //line 734
+调用函数在第714行调用了被测函数
+[潜在漏洞描述]
+调用函数在第714行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 'printf_core' 的参数 'ap' 在解引用前未进行NULL检查，且调用者 'vfprintf' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第508行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+stdio.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

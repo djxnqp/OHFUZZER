@@ -1,0 +1,85 @@
+LOS_EventWrite(0x29720) 
+<<<跳转指令: 00029740: bl	#0x29520,跳转指令上下文: 00029718: sub	sp, fp, #4
+0002971c: pop	{fp, pc}
+00029720: push	{fp, lr}
+00029724: add	fp, sp, #4
+00029728: sub	sp, sp, #8
+0002972c: str	r0, [fp, #-8]
+00029730: str	r1, [fp, #-0xc]
+00029734: mov	r2, #0
+00029738: ldr	r1, [fp, #-0xc]
+0002973c: ldr	r0, [fp, #-8]
+00029740: bl	#0x29520
+00029744: mov	r3, r0
+00029748: mov	r0, r3
+0002974c: sub	sp, fp, #4
+00029750: pop	{fp, pc}
+00029754: push	{fp, lr}
+00029758: add	fp, sp, #4
+0002975c: sub	sp, sp, #0x10
+00029760: str	r0, [fp, #-0x10]
+00029764: mov	r3, #0>>>
+  OsEventWrite(0x29520) 
+<<<跳转指令: 00029664: bl	#0x13578,跳转指令上下文: 0002963c: ldr	r3, [r3]
+00029640: and	r2, r2, r3
+00029644: ldr	r3, [fp, #-8]
+00029648: ldr	r3, [r3, #0x54]
+0002964c: cmp	r2, r3
+00029650: bne	#0x29668
+00029654: mov	r3, #1
+00029658: strb	r3, [fp, #-9]
+0002965c: mov	r1, #8
+00029660: ldr	r0, [fp, #-8]
+00029664: bl	#0x13578
+00029668: ldr	r3, [fp, #-0x20]
+0002966c: cmp	r3, #1
+00029670: beq	#0x29698
+00029674: ldr	r3, [fp, #-0x10]
+00029678: str	r3, [fp, #-8]
+0002967c: ldr	r3, [fp, #-8]
+00029680: add	r2, r3, #0x34
+00029684: ldr	r3, [fp, #-0x18]
+00029688: add	r3, r3, #4>>>
+  OsTaskWake(0x13578) 
+<<<跳转指令: 00013644: bl	#0x17dec,跳转指令上下文: 0001361c: orr	r3, r3, #4
+00013620: uxth	r2, r3
+00013624: ldr	r3, [fp, #-8]
+00013628: strh	r2, [r3, #4]
+0001362c: ldr	r3, [fp, #-8]
+00013630: add	r2, r3, #0x34
+00013634: ldr	r3, [fp, #-8]
+00013638: ldrh	r3, [r3, #6]
+0001363c: mov	r1, r3
+00013640: mov	r0, r2
+00013644: bl	#0x17dec
+00013648: nop	
+0001364c: sub	sp, fp, #4
+00013650: pop	{fp, pc}
+00013654: push	{fp, lr}
+00013658: add	fp, sp, #4
+0001365c: sub	sp, sp, #0x10
+00013660: mov	r3, #0
+00013664: str	r3, [fp, #-8]
+00013668: bl	#0x1a7d0>>>
+  OsPriQueueEnqueue(0x17dec) 
+<<<跳转指令: 00017e10: bl	#0x17c1c,跳转指令上下文: 00017de8: pop	{fp, pc}
+00017dec: push	{fp, lr}
+00017df0: add	fp, sp, #4
+00017df4: sub	sp, sp, #8
+00017df8: str	r0, [fp, #-8]
+00017dfc: str	r1, [fp, #-0xc]
+00017e00: ldr	r3, [fp, #-8]
+00017e04: ldr	r3, [r3, #4]
+00017e08: cmp	r3, #0
+00017e0c: beq	#0x17e44
+00017e10: bl	#0x17c1c
+00017e14: movw	r0, #0x4ab0
+00017e18: movt	r0, #3
+00017e1c: bl	#0x13e04
+00017e20: movw	r3, #0x4b0c
+00017e24: movt	r3, #3
+00017e28: mov	r2, #0x57
+00017e2c: movw	r1, #0x4ab8
+00017e30: movt	r1, #3
+00017e34: movw	r0, #0x4ad8>>>
+  LOS_IntLock(0x17c1c)

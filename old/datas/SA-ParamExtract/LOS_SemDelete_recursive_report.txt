@@ -1,0 +1,39 @@
+递归结构体API参数提取报告 - LOS_SemDelete
+================================================================================
+
+1. 文件: cmsis_liteos1.c:312
+   位置: osSemaphoreDelete 函数中
+   完整声明: LOS_SemDelete(semCB->semId);
+   详细参数分析:
+     参数 0: semCB->semId
+       参数名: semId
+       基础类型: semCB
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: sys_arch.c:114
+   位置: files 函数中
+   完整声明: LOS_SemDelete(mbox->mutex);
+   详细参数分析:
+     参数 0: mbox->mutex
+       参数名: mutex
+       基础类型: mbox
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: los_task.c:642
+   位置: OsTaskSyncDestroy 函数中
+   完整声明: LOS_SemDelete(taskCB->syncSignal);
+   详细参数分析:
+     参数 0: taskCB->syncSignal
+       参数名: syncSignal
+       基础类型: taskCB
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

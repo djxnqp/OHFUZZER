@@ -1,0 +1,101 @@
+ python .\1PROMPT-DriverGenPrompt-nullpointerRef.py
+22
+✅ 匹配到的完整行号列表：[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+12-23
+
+你是一位C语言程序漏洞研判专家，能够根据潜在漏洞的描述（如下所示）判断给定函数指定行是否存在漏洞。如果存 在漏洞，请返回“有漏洞”。如果不存在漏洞，只需返回“无漏洞”，无需添加任何其他内容。
+[需要测试函数定义]
+12:  int fd, r; 13:  14:  if ((fd = socket(AF_UNIX, SOCK_DGRAM|SOCK_CLOEXEC, 0)) < 0) return 0; 15:  ifr.ifr_ifindex = index; 16:  r = ioctl(fd, SIOCGIFNAME, &ifr); 17:  __syscall(SYS_close, fd); 18:  if (r < 0) { 19:   if (errno == ENODEV) errno = ENXIO; 20:   return 0; 21:  } 22:  return strncpy(name, ifr.ifr_name, IF_NAMESIZE); 23: }
+[漏洞描述]
+函数静态分析结果如下。请判断是否存在漏洞。
+Resource leak: fd 解引用的行为第22行
+你只需要关注指定行是否存在漏洞，不需要关注其他行，否则后果很严重。
+
+----- standard request -----
+无漏洞
+无漏洞
+17
+✅ 匹配到的完整行号列表：[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+7-18
+
+你是一位C语言程序漏洞研判专家，能够根据潜在漏洞的描述（如下所示）判断给定函数指定行是否存在漏洞。如果存 在漏洞，请返回“有漏洞”。如果不存在漏洞，只需返回“无漏洞”，无需添加任何其他内容。
+[需要测试函数定义]
+7:  8: unsigned if_nametoindex(const char *name) 9: { 10:  struct ifreq ifr; 11:  int fd, r; 12:  13:  if ((fd = socket(AF_UNIX, SOCK_DGRAM|SOCK_CLOEXEC, 0)) < 0) return 0; 14:  strncpy(ifr.ifr_name, name, sizeof ifr.ifr_name); 15:  r = ioctl(fd, SIOCGIFINDEX, &ifr); 16:  __syscall(SYS_close, fd); 17:  return r < 0 ? 0 : ifr.ifr_ifindex; 18: }
+[漏洞描述]
+函数静态分析结果如下。请判断是否存在漏洞。
+Resource leak: fd 解引用的行为第17行
+你只需要关注指定行是否存在漏洞，不需要关注其他行，否则后果很严重。
+
+----- standard request -----
+无漏洞
+无漏洞
+无漏洞
+1-10
+
+1-10
+
+你是一位C语言程序漏洞研判专家，能够根据潜在漏洞的描述（如下所示）判断给定函数指定行是否存在漏洞。如果存在漏洞，请返回“有漏洞”。如果不存在漏洞，只需返回“无漏洞”，无需添加任何其他内容。
+[需要测试函数定义]
+1: #include <stdlib.h> 2: #include <wchar.h> 3:  4: wchar_t *wcsdup(const wchar_t *s) 5: { 6:  size_t l = wcslen(s); 7:  wchar_t *d = malloc((l+1)*sizeof(wchar_t)); 8:  if (!d) return NULL; 9:  return wmemcpy(d, s, l+1); 10: }
+[漏洞描述]
+函数静态分析结果如下。请判断是否存在漏洞。
+Memory leak: d 解引用的行为第9行
+你只需要关注指定行是否存在漏洞，不需要关注其他行，否则后果很严重。
+
+----- standard request -----
+无漏洞
+无漏洞
+PS C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\5baseLine\scan-report-TscanCode\memleak>
+PS C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\5baseLine\scan-report-TscanCode\memleak>
+PS C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\5baseLine\scan-report-TscanCode\memleak>
+PS C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\5baseLine\scan-report-TscanCode\memleak>
+PS C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\5baseLine\scan-report-TscanCode\memleak>
+PS C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\5baseLine\scan-report-TscanCode\memleak> python .\1PROMPT-DriverGenPrompt-nullpointerRef.py
+22
+✅ 匹配到的完整行号列表：[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+12-23
+
+你是一位C语言程序漏洞研判专家，能够根据潜在漏洞的描述（如下所示）判断给定函数指定行是否存在漏洞。如果存在漏洞，请返回“有漏洞”。如果不存在漏洞，只需返回“无漏洞”，无需添加任何其他内容。
+[需要测试函数定义]
+12:  int fd, r; 13:  14:  if ((fd = socket(AF_UNIX, SOCK_DGRAM|SOCK_CLOEXEC, 0)) < 0) return 0; 15:  ifr.ifr_ifindex = index; 16:  r = ioctl(fd, SIOCGIFNAME, &ifr); 17:  __syscall(SYS_close, fd); 18:  if (r < 0) { 19:   if (errno == ENODEV) errno = ENXIO; 20:   return 0; 21:  } 22:  return strncpy(name, ifr.ifr_name, IF_NAMESIZE); 23: }
+[漏洞描述]
+函数静态分析结果如下。请判断是否存在漏洞。
+Resource leak: fd 漏洞行可能为第22行
+你只需要关注指定行是否存在漏洞，不需要关注其他行，否则后果很严重。
+
+
+----- standard request -----
+无漏洞
+无漏洞
+17
+✅ 匹配到的完整行号列表：[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+7-18
+
+你是一位C语言程序漏洞研判专家，能够根据潜在漏洞的描述（如下所示）判断给定函数指定行是否存在漏洞。如果存在漏洞，请返回“有漏洞”。如果不存在漏洞，只需返回“无漏洞”，无需添加任何其他内容。
+[需要测试函数定义]
+7:  8: unsigned if_nametoindex(const char *name) 9: { 10:  struct ifreq ifr; 11:  int fd, r; 12:  13:  if ((fd = socket(AF_UNIX, SOCK_DGRAM|SOCK_CLOEXEC, 0)) < 0) return 0; 14:  strncpy(ifr.ifr_name, name, sizeof ifr.ifr_name); 15:  r = ioctl(fd, SIOCGIFINDEX, &ifr); 16:  __syscall(SYS_close, fd); 17:  return r < 0 ? 0 : ifr.ifr_ifindex; 18: }
+[漏洞描述]
+函数静态分析结果如下。请判断是否存在漏洞。
+Resource leak: fd 漏洞行可能为第17行
+你只需要关注指定行是否存在漏洞，不需要关注其他行，否则后果很严重。
+
+
+----- standard request -----
+无漏洞
+无漏洞
+9
+✅ 匹配到的完整行号列表：[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+1-10
+
+你是一位C语言程序漏洞研判专家，能够根据潜在漏洞的描述（如下所示）判断给定函数指定行是否存在漏洞。如果存在漏洞，请返回“有漏洞”。如果不存在漏洞，只需返回“无漏洞”，无需添加任何其他内容。
+[需要测试函数定义]
+1: #include <stdlib.h> 2: #include <wchar.h> 3:  4: wchar_t *wcsdup(const wchar_t *s) 5: { 6:  size_t l = wcslen(s); 7:  wchar_t *d = malloc((l+1)*sizeof(wchar_t)); 8:  if (!d) return NULL; 9:  return wmemcpy(d, s, l+1); 10: }
+[漏洞描述]
+函数静态分析结果如下。请判断是否存在漏洞。
+Memory leak: d 漏洞行可能为第9行
+你只需要关注指定行是否存在漏洞，不需要关注其他行，否则后果很严重。
+
+
+----- standard request -----
+无漏洞
+无漏洞

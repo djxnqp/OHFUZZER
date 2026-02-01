@@ -1,0 +1,169 @@
+LOS_TaskYield(0x13654) 
+<<<跳转指令: 00013740: bl	#0x17dec,跳转指令上下文: 00013718: orr	r3, r3, #4
+0001371c: uxth	r2, r3
+00013720: ldr	r3, [fp, #-8]
+00013724: strh	r2, [r3, #4]
+00013728: ldr	r3, [fp, #-8]
+0001372c: add	r2, r3, #0x34
+00013730: ldr	r3, [fp, #-8]
+00013734: ldrh	r3, [r3, #6]
+00013738: mov	r1, r3
+0001373c: mov	r0, r2
+00013740: bl	#0x17dec
+00013744: bl	#0x1773c
+00013748: ldr	r3, [fp, #-0x10]
+0001374c: mov	r1, r3
+00013750: movw	r0, #0x4b40
+00013754: movt	r0, #4
+00013758: bl	#0x117f8
+0001375c: mov	r3, #0
+00013760: b	#0x13780
+00013764: ldr	r3, [fp, #-0x10]>>>
+  OsPriQueueEnqueue(0x17dec) 
+<<<跳转指令: 00017e3c: bl	#0x13e04,跳转指令上下文: 00017e14: movw	r0, #0x4ab0
+00017e18: movt	r0, #3
+00017e1c: bl	#0x13e04
+00017e20: movw	r3, #0x4b0c
+00017e24: movt	r3, #3
+00017e28: mov	r2, #0x57
+00017e2c: movw	r1, #0x4ab8
+00017e30: movt	r1, #3
+00017e34: movw	r0, #0x4ad8
+00017e38: movt	r0, #3
+00017e3c: bl	#0x13e04
+00017e40: b	#0x17e40
+00017e44: movw	r3, #0x4c5c
+00017e48: movt	r3, #4
+00017e4c: ldr	r2, [r3]
+00017e50: ldr	r3, [fp, #-0xc]
+00017e54: lsl	r3, r3, #3
+00017e58: add	r3, r2, r3
+00017e5c: mov	r0, r3
+00017e60: bl	#0x17b5c>>>
+  dprintf(0x13e04) 
+<<<跳转指令: 00013e28: bl	#0x13c00,跳转指令上下文: 00013e00: pop	{fp, pc}
+00013e04: push	{r0, r1, r2, r3}
+00013e08: push	{fp, lr}
+00013e0c: add	fp, sp, #4
+00013e10: sub	sp, sp, #8
+00013e14: add	r3, fp, #8
+00013e18: str	r3, [fp, #-8]
+00013e1c: mov	r2, #2
+00013e20: ldr	r1, [fp, #-8]
+00013e24: ldr	r0, [fp, #4]
+00013e28: bl	#0x13c00
+00013e2c: nop	
+00013e30: sub	sp, fp, #4
+00013e34: pop	{fp, lr}
+00013e38: add	sp, sp, #0x10
+00013e3c: bx	lr
+00013e40: push	{r0, r1, r2, r3}
+00013e44: push	{fp, lr}
+00013e48: add	fp, sp, #4
+00013e4c: sub	sp, sp, #8>>>
+  OsVprintf(0x13c00) 
+<<<跳转指令: 00013d80: bl	#0x195f8,跳转指令上下文: 00013d58: str	r0, [fp, #-8]
+00013d5c: ldr	r3, [fp, #-0xc]
+00013d60: ldrb	r3, [r3]
+00013d64: cmp	r3, #0
+00013d68: bne	#0x13d8c
+00013d6c: movw	r3, #0x4c68
+00013d70: movt	r3, #4
+00013d74: ldr	r3, [r3]
+00013d78: ldr	r1, [fp, #-0xc]
+00013d7c: mov	r0, r3
+00013d80: bl	#0x195f8
+00013d84: bl	#0x13ad0
+00013d88: b	#0x13dcc
+00013d8c: ldr	r3, [fp, #-8]
+00013d90: cmn	r3, #1
+00013d94: beq	#0x13cac
+00013d98: ldr	r3, [fp, #-8]
+00013d9c: ldr	r2, [fp, #-0xc]
+00013da0: add	r3, r2, r3
+00013da4: mov	r2, #0>>>
+  LOS_MemFree(0x195f8) 
+<<<跳转指令: 0001965c: bl	#0x183e8,跳转指令上下文: 00019634: ldr	r3, [fp, #-0x14]
+00019638: and	r3, r3, #3
+0001963c: cmp	r3, #0
+00019640: beq	#0x1964c
+00019644: mov	r3, #1
+00019648: b	#0x196ac
+0001964c: sub	r3, fp, #0xc
+00019650: mov	r1, r3
+00019654: movw	r0, #0x4c64
+00019658: movt	r0, #4
+0001965c: bl	#0x183e8
+00019660: ldr	r1, [fp, #-0x14]
+00019664: ldr	r0, [fp, #-0x10]
+00019668: bl	#0x182b0
+0001966c: mov	r3, r0
+00019670: cmp	r3, #0
+00019674: beq	#0x19684
+00019678: mov	r3, #0
+0001967c: str	r3, [fp, #-8]
+00019680: b	#0x19694>>>
+  LOS_SpinLockSave(0x183e8) 
+<<<跳转指令: 00018410: bl	#0x18390,跳转指令上下文: 000183e8: push	{fp, lr}
+000183ec: add	fp, sp, #4
+000183f0: sub	sp, sp, #8
+000183f4: str	r0, [fp, #-8]
+000183f8: str	r1, [fp, #-0xc]
+000183fc: bl	#0x1832c
+00018400: mov	r2, r0
+00018404: ldr	r3, [fp, #-0xc]
+00018408: str	r2, [r3]
+0001840c: ldr	r0, [fp, #-8]
+00018410: bl	#0x18390
+00018414: nop	
+00018418: sub	sp, fp, #4
+0001841c: pop	{fp, pc}
+00018420: push	{fp, lr}
+00018424: add	fp, sp, #4
+00018428: sub	sp, sp, #8
+0001842c: str	r0, [fp, #-8]
+00018430: str	r1, [fp, #-0xc]
+00018434: ldr	r0, [fp, #-8]>>>
+  LOS_SpinLock(0x18390) 
+<<<跳转指令: 000183a0: bl	#0x1378c,跳转指令上下文: 00018378: str	r3, [fp, #-8]
+0001837c: ldr	r3, [fp, #-8]
+00018380: mov	r0, r3
+00018384: add	sp, fp, #0
+00018388: pop	{fp}
+0001838c: bx	lr
+00018390: push	{fp, lr}
+00018394: add	fp, sp, #4
+00018398: sub	sp, sp, #8
+0001839c: str	r0, [fp, #-8]
+000183a0: bl	#0x1378c
+000183a4: ldr	r3, [fp, #-8]
+000183a8: mov	r0, r3
+000183ac: bl	#0x25050
+000183b0: nop	
+000183b4: sub	sp, fp, #4
+000183b8: pop	{fp, pc}
+000183bc: push	{fp, lr}
+000183c0: add	fp, sp, #4
+000183c4: sub	sp, sp, #8>>>
+  LOS_TaskLock(0x1378c) 
+<<<跳转指令: 000137d0: bl	#0x115ec,跳转指令上下文: 000137a8: bl	#0x11638
+000137ac: mov	r3, r0
+000137b0: add	r3, r3, #0x14
+000137b4: str	r3, [fp, #-8]
+000137b8: ldr	r3, [fp, #-8]
+000137bc: ldr	r3, [r3]
+000137c0: add	r2, r3, #1
+000137c4: ldr	r3, [fp, #-8]
+000137c8: str	r2, [r3]
+000137cc: ldr	r0, [fp, #-0xc]
+000137d0: bl	#0x115ec
+000137d4: nop	
+000137d8: sub	sp, fp, #4
+000137dc: pop	{fp, pc}
+000137e0: push	{fp, lr}
+000137e4: add	fp, sp, #4
+000137e8: sub	sp, sp, #0x10
+000137ec: mov	r3, #0
+000137f0: str	r3, [fp, #-8]
+000137f4: mov	r3, #0>>>
+  LOS_IntRestore(0x115ec)

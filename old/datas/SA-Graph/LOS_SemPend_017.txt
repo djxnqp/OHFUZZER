@@ -1,0 +1,64 @@
+LOS_SemPend(0x148cc) 
+<<<跳转指令: 00014a8c: bl	#0x1773c,跳转指令上下文: 00014a64: b	#0x14b00
+00014a68: ldr	r2, [fp, #-0x20]
+00014a6c: ldr	r3, [fp, #-0x14]
+00014a70: str	r2, [r3, #0x1c]
+00014a74: ldr	r3, [fp, #-0x20]
+00014a78: add	r3, r3, #8
+00014a7c: ldr	r2, [fp, #-0x3c]
+00014a80: mov	r1, #8
+00014a84: mov	r0, r3
+00014a88: bl	#0x134bc
+00014a8c: bl	#0x1773c
+00014a90: ldr	r3, [fp, #-0x1c]
+00014a94: mov	r1, r3
+00014a98: movw	r0, #0x4b40
+00014a9c: movt	r0, #4
+00014aa0: bl	#0x142a4
+00014aa4: sub	r3, fp, #0x1c
+00014aa8: mov	r1, r3
+00014aac: movw	r0, #0x4b40
+00014ab0: movt	r0, #4>>>
+  OsSchedResched(0x1773c) 
+<<<跳转指令: 000177a4: bl	#0x17550,跳转指令上下文: 0001777c: bl	#0x13e04
+00017780: movw	r3, #0x4aa0
+00017784: movt	r3, #3
+00017788: mov	r2, #0x33
+0001778c: movw	r1, #0x4a68
+00017790: movt	r1, #3
+00017794: movw	r0, #0x4a84
+00017798: movt	r0, #3
+0001779c: bl	#0x13e04
+000177a0: b	#0x177a0
+000177a4: bl	#0x17550
+000177a8: mov	r3, r0
+000177ac: cmp	r3, #0
+000177b0: beq	#0x178cc
+000177b4: bl	#0x176dc
+000177b8: str	r0, [fp, #-0x10]
+000177bc: bl	#0x180c8
+000177c0: str	r0, [fp, #-0x14]
+000177c4: ldr	r3, [fp, #-0x14]
+000177c8: cmp	r3, #0>>>
+  OsPreemptableInSched(0x17550) 
+<<<跳转指令: 00017590: bl	#0x174b4,跳转指令上下文: 00017568: mov	r3, r0
+0001756c: ldr	r3, [r3, #0x14]
+00017570: cmp	r3, #1
+00017574: moveq	r3, #1
+00017578: movne	r3, #0
+0001757c: uxtb	r3, r3
+00017580: str	r3, [fp, #-8]
+00017584: ldr	r3, [fp, #-8]
+00017588: cmp	r3, #0
+0001758c: bne	#0x175a0
+00017590: bl	#0x174b4
+00017594: mov	r3, r0
+00017598: mov	r2, #1
+0001759c: str	r2, [r3, #0x20]
+000175a0: ldr	r3, [fp, #-8]
+000175a4: mov	r0, r3
+000175a8: sub	sp, fp, #4
+000175ac: pop	{fp, pc}
+000175b0: push	{fp, lr}
+000175b4: add	fp, sp, #4>>>
+  OsPercpuGet(0x174b4)

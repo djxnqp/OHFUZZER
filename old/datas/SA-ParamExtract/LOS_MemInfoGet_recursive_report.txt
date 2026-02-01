@@ -1,0 +1,31 @@
+递归结构体API参数提取报告 - LOS_MemInfoGet
+================================================================================
+
+1. 文件: los_memory.h:615
+   位置: global 函数中
+   完整声明: LOS_MemInfoGet(VOID *pool, LOS_MEM_POOL_STATUS *poolStatus);
+   详细参数分析:
+     参数 0: VOID *pool
+       参数名: pool
+       基础类型: VOID
+       是否指针: True
+
+     参数 1: LOS_MEM_POOL_STATUS *poolStatus
+       参数名: poolStatus
+       基础类型: LOS_MEM_POOL_STATUS
+       是否指针: True
+       结构体类型: LOS_MEM_POOL_STATUS
+       结构体定义文件: los_memory.h
+       完整结构体定义:
+         typedef struct anonymous {
+             UINT32 uwTotalUsedSize;
+             UINT32 uwTotalFreeSize;
+             UINT32 uwMaxFreeNodeSize;
+             UINT32 uwUsedNodeNum;
+             UINT32 uwFreeNodeNum;
+             UINT32 uwUsageWaterLine;
+         } LOS_MEM_POOL_STATUS;
+
+
+--------------------------------------------------------------------------------
+

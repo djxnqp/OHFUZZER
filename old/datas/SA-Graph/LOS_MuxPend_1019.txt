@@ -1,0 +1,106 @@
+LOS_MuxPend(0x1d99c) 
+<<<跳转指令: 0001db40: bl	#0x1d8ac,跳转指令上下文: 0001db18: str	r3, [fp, #-8]
+0001db1c: bl	#0x13a74
+0001db20: b	#0x1db50
+0001db24: ldr	r1, [fp, #-0xc]
+0001db28: ldr	r0, [fp, #-0x10]
+0001db2c: bl	#0x1d5ac
+0001db30: sub	r3, fp, #0x14
+0001db34: ldr	r2, [fp, #-0x1c]
+0001db38: ldr	r1, [fp, #-0xc]
+0001db3c: ldr	r0, [fp, #-0x10]
+0001db40: bl	#0x1d8ac
+0001db44: str	r0, [fp, #-8]
+0001db48: b	#0x1db50
+0001db4c: nop	
+0001db50: ldr	r3, [fp, #-0x14]
+0001db54: mov	r1, r3
+0001db58: movw	r0, #0x4b40
+0001db5c: movt	r0, #4
+0001db60: bl	#0x1d180
+0001db64: ldr	r2, [fp, #-8]>>>
+  OsMuxPendOp(0x1d8ac) 
+<<<跳转指令: 0001d90c: bl	#0x134bc,跳转指令上下文: 0001d8e4: ldr	r3, [fp, #-0x18]
+0001d8e8: ldr	r2, [fp, #-0x1c]
+0001d8ec: str	r2, [r3, #0x28]
+0001d8f0: ldr	r1, [fp, #-0x1c]
+0001d8f4: ldr	r0, [fp, #-0x18]
+0001d8f8: bl	#0x1d7b8
+0001d8fc: str	r0, [fp, #-0xc]
+0001d900: ldr	r2, [fp, #-0x20]
+0001d904: mov	r1, #8
+0001d908: ldr	r0, [fp, #-0xc]
+0001d90c: bl	#0x134bc
+0001d910: bl	#0x1773c
+0001d914: ldr	r3, [fp, #-0x24]
+0001d918: ldr	r3, [r3]
+0001d91c: mov	r1, r3
+0001d920: movw	r0, #0x4b40
+0001d924: movt	r0, #4
+0001d928: bl	#0x1d180
+0001d92c: ldr	r1, [fp, #-0x24]
+0001d930: movw	r0, #0x4b40>>>
+  OsTaskWait(0x134bc) 
+<<<跳转指令: 00013568: bl	#0x11a94,跳转指令上下文: 00013540: cmn	r3, #1
+00013544: beq	#0x1356c
+00013548: ldr	r3, [fp, #-8]
+0001354c: ldrh	r3, [r3, #4]
+00013550: orr	r3, r3, #0x80
+00013554: uxth	r2, r3
+00013558: ldr	r3, [fp, #-8]
+0001355c: strh	r2, [r3, #4]
+00013560: ldr	r1, [fp, #-0x18]
+00013564: ldr	r0, [fp, #-8]
+00013568: bl	#0x11a94
+0001356c: nop	
+00013570: sub	sp, fp, #4
+00013574: pop	{fp, pc}
+00013578: push	{fp, lr}
+0001357c: add	fp, sp, #4
+00013580: sub	sp, sp, #8
+00013584: str	r0, [fp, #-8]
+00013588: mov	r3, r1
+0001358c: strh	r3, [fp, #-0xa]>>>
+  OsTaskAdd2TimerList(0x11a94) 
+<<<跳转指令: 00011ad0: bl	#0x1b29c,跳转指令上下文: 00011aa8: ldr	r3, [fp, #-8]
+00011aac: ldr	r2, [fp, #-0xc]
+00011ab0: str	r2, [r3, #0x44]
+00011ab4: bl	#0x11638
+00011ab8: mov	r3, r0
+00011abc: mov	r2, r3
+00011ac0: ldr	r3, [fp, #-8]
+00011ac4: add	r3, r3, #0x3c
+00011ac8: mov	r1, r3
+00011acc: mov	r0, r2
+00011ad0: bl	#0x1b29c
+00011ad4: bl	#0x11510
+00011ad8: mov	r2, r0
+00011adc: ldr	r3, [fp, #-8]
+00011ae0: str	r2, [r3, #0x70]
+00011ae4: nop	
+00011ae8: sub	sp, fp, #4
+00011aec: pop	{fp, pc}
+00011af0: push	{fp, lr}
+00011af4: add	fp, sp, #4>>>
+  OsAdd2SortLink(0x1b29c) 
+<<<跳转指令: 0001b484: bl	#0x1b144,跳转指令上下文: 0001b45c: ldr	r3, [r3, #4]
+0001b460: str	r3, [fp, #-8]
+0001b464: ldr	r3, [fp, #-8]
+0001b468: ldr	r2, [fp, #-0x10]
+0001b46c: cmp	r2, r3
+0001b470: bne	#0x1b3c8
+0001b474: ldr	r3, [fp, #-8]
+0001b478: ldr	r2, [fp, #-0x24]
+0001b47c: mov	r1, r2
+0001b480: mov	r0, r3
+0001b484: bl	#0x1b144
+0001b488: nop	
+0001b48c: sub	sp, fp, #4
+0001b490: pop	{fp, pc}
+0001b494: push	{fp, lr}
+0001b498: add	fp, sp, #4
+0001b49c: sub	sp, sp, #0x10
+0001b4a0: str	r0, [fp, #-0x10]
+0001b4a4: str	r1, [fp, #-0x14]
+0001b4a8: ldr	r3, [fp, #-0x14]>>>
+  LOS_ListTailInsert(0x1b144)

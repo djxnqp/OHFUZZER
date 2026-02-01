@@ -1,0 +1,64 @@
+LOS_EventWrite(0x29720) 
+<<<跳转指令: 00029740: bl	#0x29520,跳转指令上下文: 00029718: sub	sp, fp, #4
+0002971c: pop	{fp, pc}
+00029720: push	{fp, lr}
+00029724: add	fp, sp, #4
+00029728: sub	sp, sp, #8
+0002972c: str	r0, [fp, #-8]
+00029730: str	r1, [fp, #-0xc]
+00029734: mov	r2, #0
+00029738: ldr	r1, [fp, #-0xc]
+0002973c: ldr	r0, [fp, #-8]
+00029740: bl	#0x29520
+00029744: mov	r3, r0
+00029748: mov	r0, r3
+0002974c: sub	sp, fp, #4
+00029750: pop	{fp, pc}
+00029754: push	{fp, lr}
+00029758: add	fp, sp, #4
+0002975c: sub	sp, sp, #0x10
+00029760: str	r0, [fp, #-0x10]
+00029764: mov	r3, #0>>>
+  OsEventWrite(0x29520) 
+<<<跳转指令: 000296ac: bl	#0x28f9c,跳转指令上下文: 00029684: ldr	r3, [fp, #-0x18]
+00029688: add	r3, r3, #4
+0002968c: cmp	r2, r3
+00029690: bne	#0x295e0
+00029694: b	#0x2969c
+00029698: nop	
+0002969c: ldr	r3, [fp, #-0x14]
+000296a0: mov	r1, r3
+000296a4: movw	r0, #0x4b40
+000296a8: movt	r0, #4
+000296ac: bl	#0x28f9c
+000296b0: ldrb	r3, [fp, #-9]
+000296b4: cmp	r3, #1
+000296b8: bne	#0x296c8
+000296bc: mov	r0, #0xf
+000296c0: bl	#0x1ad0c
+000296c4: bl	#0x28ed8
+000296c8: mov	r3, #0
+000296cc: mov	r0, r3
+000296d0: sub	sp, fp, #4>>>
+  LOS_SpinUnlockRestore(0x28f9c) 
+<<<跳转指令: 00028fb4: bl	#0x28f38,跳转指令上下文: 00028f8c: bl	#0x28f0c
+00028f90: nop	
+00028f94: sub	sp, fp, #4
+00028f98: pop	{fp, pc}
+00028f9c: push	{fp, lr}
+00028fa0: add	fp, sp, #4
+00028fa4: sub	sp, sp, #8
+00028fa8: str	r0, [fp, #-8]
+00028fac: str	r1, [fp, #-0xc]
+00028fb0: ldr	r0, [fp, #-8]
+00028fb4: bl	#0x28f38
+00028fb8: ldr	r0, [fp, #-0xc]
+00028fbc: bl	#0x28df8
+00028fc0: nop	
+00028fc4: sub	sp, fp, #4
+00028fc8: pop	{fp, pc}
+00028fcc: str	fp, [sp, #-4]!
+00028fd0: add	fp, sp, #0
+00028fd4: sub	sp, sp, #0xc
+00028fd8: str	r0, [fp, #-8]>>>
+  LOS_SpinUnlock(0x28f38)

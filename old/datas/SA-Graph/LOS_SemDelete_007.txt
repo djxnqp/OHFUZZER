@@ -1,0 +1,43 @@
+LOS_SemDelete(0x1472c) 
+<<<跳转指令: 00014800: bl	#0x142ec,跳转指令上下文: 000147d8: add	r3, r3, #1
+000147dc: lsl	r1, r3, #0x10
+000147e0: ldr	r3, [fp, #-0x1c]
+000147e4: ldr	r3, [r3, #4]
+000147e8: uxth	r2, r3
+000147ec: ldr	r3, [fp, #-0x1c]
+000147f0: orr	r2, r1, r2
+000147f4: str	r2, [r3, #4]
+000147f8: ldr	r3, [fp, #-0x1c]
+000147fc: mov	r0, r3
+00014800: bl	#0x142ec
+00014804: ldr	r3, [fp, #-0x1c]
+00014808: ldr	r3, [r3, #4]
+0001480c: mov	r2, #0
+00014810: mov	r1, #0
+00014814: mov	r0, r3
+00014818: bl	#0x14100
+0001481c: b	#0x14824
+00014820: nop	
+00014824: ldr	r3, [fp, #-0x18]>>>
+  OsSemNodeRecycle(0x142ec) 
+<<<跳转指令: 0001431c: bl	#0x13f10,跳转指令上下文: 000142f4: sub	sp, sp, #8
+000142f8: str	r0, [fp, #-8]
+000142fc: ldr	r3, [fp, #-8]
+00014300: mov	r2, #0
+00014304: strb	r2, [r3]
+00014308: ldr	r3, [fp, #-8]
+0001430c: add	r3, r3, #8
+00014310: mov	r1, r3
+00014314: movw	r0, #0x4b48
+00014318: movt	r0, #4
+0001431c: bl	#0x13f10
+00014320: nop	
+00014324: sub	sp, fp, #4
+00014328: pop	{fp, pc}
+0001432c: push	{fp, lr}
+00014330: add	fp, sp, #4
+00014334: sub	sp, sp, #8
+00014338: mov	r3, #0
+0001433c: str	r3, [fp, #-0xc]
+00014340: movw	r3, #0x4c68>>>
+  LOS_ListTailInsert(0x13f10)

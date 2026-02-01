@@ -1,0 +1,22 @@
+LOS_SpinLockSave(0x32734) 
+<<<跳转指令: 00032748: bl	#0x325b0,跳转指令上下文: 00032720: bl	#0x25090
+00032724: bl	#0x137e0
+00032728: nop	
+0003272c: sub	sp, fp, #4
+00032730: pop	{fp, pc}
+00032734: push	{fp, lr}
+00032738: add	fp, sp, #4
+0003273c: sub	sp, sp, #8
+00032740: str	r0, [fp, #-8]
+00032744: str	r1, [fp, #-0xc]
+00032748: bl	#0x325b0
+0003274c: mov	r2, r0
+00032750: ldr	r3, [fp, #-0xc]
+00032754: str	r2, [r3]
+00032758: ldr	r0, [fp, #-8]
+0003275c: bl	#0x326dc
+00032760: nop	
+00032764: sub	sp, fp, #4
+00032768: pop	{fp, pc}
+0003276c: push	{fp, lr}>>>
+  LOS_IntLock(0x325b0)

@@ -1,0 +1,39 @@
+递归结构体API参数提取报告 - LOS_TaskDelete
+================================================================================
+
+1. 文件: cmsis_liteos1.c:155
+   位置: osThreadTerminate 函数中
+   完整声明: LOS_TaskDelete(taskCB->taskId);
+   详细参数分析:
+     参数 0: taskCB->taskId
+       参数名: taskId
+       基础类型: taskCB
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: at_main.c:470
+   位置: AtRecvTask 函数中
+   完整声明: LOS_TaskDelete(g_at.atTaskId);
+   详细参数分析:
+     参数 0: g_at.atTaskId
+       参数名: atTaskId
+       基础类型: g_at
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: los_task.c:1606
+   位置: OsTaskProcSignal 函数中
+   完整声明: LOS_TaskDelete(runTask->taskId);
+   详细参数分析:
+     参数 0: runTask->taskId
+       参数名: taskId
+       基础类型: runTask
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

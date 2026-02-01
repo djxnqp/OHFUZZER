@@ -1,0 +1,21 @@
+递归结构体API参数提取报告 - LOS_SemCreate
+================================================================================
+
+1. 文件: los_sem.h:190
+   位置: global 函数中
+   完整声明: LOS_SemCreate(UINT16 count, UINT32 *semHandle);
+   详细参数分析:
+     参数 0: UINT16 count
+       参数名: count
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: UINT32 *semHandle
+       参数名: semHandle
+       基础类型: UINT32
+       是否指针: True
+       typedef原类型: unsigned int
+
+
+--------------------------------------------------------------------------------
+

@@ -1,0 +1,36 @@
+递归结构体API参数提取报告 - LOS_SwtmrCreate
+================================================================================
+
+1. 文件: los_swtmr.h:369
+   位置: global 函数中
+   完整声明: LOS_SwtmrCreate(UINT32 interval, UINT8 mode, SWTMR_PROC_FUNC handler, UINT16 *swtmrId, UINTPTR arg);
+   详细参数分析:
+     参数 0: UINT32 interval
+       参数名: interval
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: UINT8 mode
+       参数名: mode
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: SWTMR_PROC_FUNC handler
+       参数名: handler
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: UINT16 *swtmrId
+       参数名: swtmrId
+       基础类型: UINT16
+       是否指针: True
+       typedef原类型: unsigned short
+
+     参数 4: UINTPTR arg
+       参数名: arg
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

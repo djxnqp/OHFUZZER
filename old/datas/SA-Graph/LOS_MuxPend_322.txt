@@ -1,0 +1,148 @@
+LOS_MuxPend(0x1d99c) 
+<<<跳转指令: 0001db8c: bl	#0x13e04,跳转指令上下文: 0001db64: ldr	r2, [fp, #-8]
+0001db68: movw	r3, #0x1d06
+0001db6c: movt	r3, #0x200
+0001db70: cmp	r2, r3
+0001db74: bne	#0x1db90
+0001db78: movw	r0, #0x4fe0
+0001db7c: movt	r0, #3
+0001db80: bl	#0x13e04
+0001db84: movw	r0, #0x4fe8
+0001db88: movt	r0, #3
+0001db8c: bl	#0x13e04
+0001db90: ldr	r3, [fp, #-8]
+0001db94: mov	r0, r3
+0001db98: sub	sp, fp, #4
+0001db9c: pop	{fp, pc}
+0001dba0: push	{fp, lr}
+0001dba4: add	fp, sp, #4
+0001dba8: sub	sp, sp, #0x10
+0001dbac: str	r0, [fp, #-0x10]
+0001dbb0: str	r1, [fp, #-0x14]>>>
+  dprintf(0x13e04) 
+<<<跳转指令: 00013e28: bl	#0x13c00,跳转指令上下文: 00013e00: pop	{fp, pc}
+00013e04: push	{r0, r1, r2, r3}
+00013e08: push	{fp, lr}
+00013e0c: add	fp, sp, #4
+00013e10: sub	sp, sp, #8
+00013e14: add	r3, fp, #8
+00013e18: str	r3, [fp, #-8]
+00013e1c: mov	r2, #2
+00013e20: ldr	r1, [fp, #-8]
+00013e24: ldr	r0, [fp, #4]
+00013e28: bl	#0x13c00
+00013e2c: nop	
+00013e30: sub	sp, fp, #4
+00013e34: pop	{fp, lr}
+00013e38: add	sp, sp, #0x10
+00013e3c: bx	lr
+00013e40: push	{r0, r1, r2, r3}
+00013e44: push	{fp, lr}
+00013e48: add	fp, sp, #4
+00013e4c: sub	sp, sp, #8>>>
+  OsVprintf(0x13c00) 
+<<<跳转指令: 00013d84: bl	#0x13ad0,跳转指令上下文: 00013d5c: ldr	r3, [fp, #-0xc]
+00013d60: ldrb	r3, [r3]
+00013d64: cmp	r3, #0
+00013d68: bne	#0x13d8c
+00013d6c: movw	r3, #0x4c68
+00013d70: movt	r3, #4
+00013d74: ldr	r3, [r3]
+00013d78: ldr	r1, [fp, #-0xc]
+00013d7c: mov	r0, r3
+00013d80: bl	#0x195f8
+00013d84: bl	#0x13ad0
+00013d88: b	#0x13dcc
+00013d8c: ldr	r3, [fp, #-8]
+00013d90: cmn	r3, #1
+00013d94: beq	#0x13cac
+00013d98: ldr	r3, [fp, #-8]
+00013d9c: ldr	r2, [fp, #-0xc]
+00013da0: add	r3, r2, r3
+00013da4: mov	r2, #0
+00013da8: strb	r2, [r3]>>>
+  ErrorMsg(0x13ad0) 
+<<<跳转指令: 00013b00: bl	#0x2084c,跳转指令上下文: 00013ad8: sub	sp, sp, #8
+00013adc: movw	r3, #0x411c
+00013ae0: movt	r3, #3
+00013ae4: str	r3, [fp, #-8]
+00013ae8: ldr	r0, [fp, #-8]
+00013aec: bl	#0x1e920
+00013af0: mov	r3, r0
+00013af4: mov	r2, #1
+00013af8: mov	r1, r3
+00013afc: ldr	r0, [fp, #-8]
+00013b00: bl	#0x2084c
+00013b04: nop	
+00013b08: sub	sp, fp, #4
+00013b0c: pop	{fp, pc}
+00013b10: push	{fp, lr}
+00013b14: add	fp, sp, #4
+00013b18: sub	sp, sp, #0x10
+00013b1c: str	r0, [fp, #-8]
+00013b20: str	r1, [fp, #-0xc]
+00013b24: str	r2, [fp, #-0x10]>>>
+  UartPuts(0x2084c) 
+<<<跳转指令: 00020878: bl	#0x207ac,跳转指令上下文: 00020850: add	fp, sp, #4
+00020854: sub	sp, sp, #0x10
+00020858: str	r0, [fp, #-8]
+0002085c: str	r1, [fp, #-0xc]
+00020860: str	r2, [fp, #-0x10]
+00020864: ldr	r3, [fp, #-0x10]
+00020868: ldr	r2, [fp, #-0xc]
+0002086c: ldr	r1, [fp, #-8]
+00020870: mov	r0, #0x9000
+00020874: movt	r0, #0x1000
+00020878: bl	#0x207ac
+0002087c: nop	
+00020880: sub	sp, fp, #4
+00020884: pop	{fp, pc}
+00020888: push	{fp, lr}
+0002088c: add	fp, sp, #4
+00020890: sub	sp, sp, #8
+00020894: mov	r3, #0x9000
+00020898: movt	r3, #0x1000
+0002089c: ldr	r3, [r3]>>>
+  UartPutsReg(0x207ac) 
+<<<跳转指令: 00020824: bl	#0x20688,跳转指令上下文: 000207fc: movt	r0, #4
+00020800: bl	#0x20650
+00020804: ldr	r2, [fp, #-0x18]
+00020808: ldr	r1, [fp, #-0x14]
+0002080c: ldr	r0, [fp, #-0x10]
+00020810: bl	#0x20708
+00020814: ldr	r3, [fp, #-8]
+00020818: mov	r1, r3
+0002081c: movw	r0, #0x54d8
+00020820: movt	r0, #4
+00020824: bl	#0x20688
+00020828: b	#0x2083c
+0002082c: ldr	r2, [fp, #-0x18]
+00020830: ldr	r1, [fp, #-0x14]
+00020834: ldr	r0, [fp, #-0x10]
+00020838: bl	#0x20708
+0002083c: ldr	r3, [fp, #-0x18]
+00020840: mov	r0, r3
+00020844: sub	sp, fp, #4
+00020848: pop	{fp, pc}>>>
+  LOS_SpinUnlockRestore(0x20688) 
+<<<跳转指令: 000206a0: bl	#0x20624,跳转指令上下文: 00020678: bl	#0x205f8
+0002067c: nop	
+00020680: sub	sp, fp, #4
+00020684: pop	{fp, pc}
+00020688: push	{fp, lr}
+0002068c: add	fp, sp, #4
+00020690: sub	sp, sp, #8
+00020694: str	r0, [fp, #-8]
+00020698: str	r1, [fp, #-0xc]
+0002069c: ldr	r0, [fp, #-8]
+000206a0: bl	#0x20624
+000206a4: ldr	r0, [fp, #-0xc]
+000206a8: bl	#0x205d4
+000206ac: nop	
+000206b0: sub	sp, fp, #4
+000206b4: pop	{fp, pc}
+000206b8: str	fp, [sp, #-4]!
+000206bc: add	fp, sp, #0
+000206c0: sub	sp, sp, #0xc
+000206c4: str	r0, [fp, #-8]>>>
+  LOS_SpinUnlock(0x20624)

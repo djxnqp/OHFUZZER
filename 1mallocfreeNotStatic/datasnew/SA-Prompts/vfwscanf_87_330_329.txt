@@ -1,0 +1,510 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[需要测试函数定义]
+int vfwscanf(FILE *restrict f, const wchar_t *restrict fmt, va_list ap)      //line 86
+{      //line 87
+	int width;      //line 88
+	int size;      //line 89
+	int alloc;      //line 90
+	const wchar_t *p;      //line 91
+	int c, t;      //line 92
+	char *s=NULL;      //line 93
+	wchar_t *wcs=NULL;      //line 94
+	void *dest=NULL;      //line 95
+	int invert;      //line 96
+	int matches=0;      //line 97
+	off_t pos = 0, cnt;      //line 98
+	static const char size_pfx[][3] = { "hh", "h", "", "l", "L", "ll" };      //line 99
+	char tmp[3*sizeof(int)+10];      //line 100
+	const wchar_t *set;      //line 101
+	size_t i, k=0;      //line 102
+      //line 103
+	FLOCK(f);      //line 104
+      //line 105
+	fwide(f, 1);      //line 106
+      //line 107
+	for (p=fmt; *p; p++) {      //line 108
+      //line 109
+		alloc = 0;      //line 110
+      //line 111
+		if (iswspace(*p)) {      //line 112
+			while (iswspace(p[1])) p++;      //line 113
+			while (iswspace((c=getwc(f)))) pos++;      //line 114
+			ungetwc(c, f);      //line 115
+			continue;      //line 116
+		}      //line 117
+		if (*p != '%' || p[1] == '%') {      //line 118
+			if (*p == '%') {      //line 119
+				p++;      //line 120
+				while (iswspace((c=getwc(f)))) pos++;      //line 121
+			} else {      //line 122
+				c = getwc(f);      //line 123
+			}      //line 124
+			if (c!=*p) {      //line 125
+				ungetwc(c, f);      //line 126
+				if (c<0) goto input_fail;      //line 127
+				goto match_fail;      //line 128
+			}      //line 129
+			pos++;      //line 130
+			continue;      //line 131
+		}      //line 132
+      //line 133
+		p++;      //line 134
+		if (*p=='*') {      //line 135
+			dest = 0; p++;      //line 136
+		} else if (iswdigit(*p) && p[1]=='$') {      //line 137
+			dest = arg_n(ap, *p-'0'); p+=2;      //line 138
+		} else {      //line 139
+			dest = va_arg(ap, void *);      //line 140
+		}      //line 141
+      //line 142
+		for (width=0; iswdigit(*p); p++) {      //line 143
+			width = 10*width + *p - '0';      //line 144
+		}      //line 145
+      //line 146
+		if (*p=='m') {      //line 147
+			wcs = 0;      //line 148
+			s = 0;      //line 149
+			alloc = !!dest;      //line 150
+			p++;      //line 151
+		} else {      //line 152
+			alloc = 0;      //line 153
+		}      //line 154
+      //line 155
+		size = SIZE_def;      //line 156
+		switch (*p++) {      //line 157
+		case 'h':      //line 158
+			if (*p == 'h') p++, size = SIZE_hh;      //line 159
+			else size = SIZE_h;      //line 160
+			break;      //line 161
+		case 'l':      //line 162
+			if (*p == 'l') p++, size = SIZE_ll;      //line 163
+			else size = SIZE_l;      //line 164
+			break;      //line 165
+		case 'j':      //line 166
+			size = SIZE_ll;      //line 167
+			break;      //line 168
+		case 'z':      //line 169
+		case 't':      //line 170
+			size = SIZE_l;      //line 171
+			break;      //line 172
+		case 'L':      //line 173
+			size = SIZE_L;      //line 174
+			break;      //line 175
+		case 'd': case 'i': case 'o': case 'u': case 'x':      //line 176
+		case 'a': case 'e': case 'f': case 'g':      //line 177
+		case 'A': case 'E': case 'F': case 'G': case 'X':      //line 178
+		case 's': case 'c': case '[':      //line 179
+		case 'S': case 'C':      //line 180
+		case 'p': case 'n':      //line 181
+			p--;      //line 182
+			break;      //line 183
+		default:      //line 184
+			goto fmt_fail;      //line 185
+		}      //line 186
+      //line 187
+		t = *p;      //line 188
+      //line 189
+		/* Transform S,C -> ls,lc */      //line 190
+		if ((t&0x2f)==3) {      //line 191
+			size = SIZE_l;      //line 192
+			t |= 32;      //line 193
+		}      //line 194
+      //line 195
+		if (t != 'n') {      //line 196
+			if (t != '[' && (t|32) != 'c')      //line 197
+				while (iswspace((c=getwc(f)))) pos++;      //line 198
+			else      //line 199
+				c=getwc(f);      //line 200
+			if (c < 0) goto input_fail;      //line 201
+			ungetwc(c, f);      //line 202
+		}      //line 203
+      //line 204
+		switch (t) {      //line 205
+		case 'n':      //line 206
+			store_int(dest, size, pos);      //line 207
+			/* do not increment match count, etc! */      //line 208
+			continue;      //line 209
+      //line 210
+		case 's':      //line 211
+		case 'c':      //line 212
+		case '[':      //line 213
+			if (t == 'c') {      //line 214
+				if (width<1) width = 1;      //line 215
+				invert = 1;      //line 216
+				set = (const wchar_t *)L"";      //line 217
+			} else if (t == 's') {      //line 218
+				invert = 1;      //line 219
+				static const wchar_t spaces[] = {      //line 220
+					' ', '\t', '\n', '\r', 11, 12,  0x0085,      //line 221
+					0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005,      //line 222
+					0x2006, 0x2008, 0x2009, 0x200a,      //line 223
+					0x2028, 0x2029, 0x205f, 0x3000, 0 };      //line 224
+				set = spaces;      //line 225
+			} else {      //line 226
+				if (*++p == '^') p++, invert = 1;      //line 227
+				else invert = 0;      //line 228
+				set = p;      //line 229
+				if (*p==']') p++;      //line 230
+				while (*p!=']') {      //line 231
+					if (!*p) goto fmt_fail;      //line 232
+					p++;      //line 233
+				}      //line 234
+			}      //line 235
+      //line 236
+			s = (size == SIZE_def) ? dest : 0;      //line 237
+			wcs = (size == SIZE_l) ? dest : 0;      //line 238
+      //line 239
+			int gotmatch = 0;      //line 240
+      //line 241
+			if (width < 1) width = -1;      //line 242
+      //line 243
+			i = 0;      //line 244
+			if (alloc) {      //line 245
+				k = t=='c' ? width+1U : 31;      //line 246
+				if (size == SIZE_l) {      //line 247
+					wcs = malloc(k*sizeof(wchar_t));      //line 248
+					if (!wcs) goto alloc_fail;      //line 249
+				} else {      //line 250
+					s = malloc(k);      //line 251
+					if (!s) goto alloc_fail;      //line 252
+				}      //line 253
+			}      //line 254
+			while (width) {      //line 255
+				if ((c=getwc(f))<0) break;      //line 256
+				if (in_set(set, c) == invert)      //line 257
+					break;      //line 258
+				if (wcs) {      //line 259
+					wcs[i++] = c;      //line 260
+					if (alloc && i==k) {      //line 261
+						k += k+1;      //line 262
+						wchar_t *tmp = realloc(wcs, k*sizeof(wchar_t));      //line 263
+						if (!tmp) goto alloc_fail;      //line 264
+						wcs = tmp;      //line 265
+					}      //line 266
+				} else if (size != SIZE_l) {      //line 267
+					int l = wctomb(s?s+i:tmp, c);      //line 268
+					if (l<0) goto input_fail;      //line 269
+					i += l;      //line 270
+					if (alloc && i > k-4) {      //line 271
+						k += k+1;      //line 272
+						char *tmp = realloc(s, k);      //line 273
+						if (!tmp) goto alloc_fail;      //line 274
+						s = tmp;      //line 275
+					}      //line 276
+				}      //line 277
+				pos++;      //line 278
+				width-=(width>0);      //line 279
+				gotmatch=1;      //line 280
+			}      //line 281
+			if (width) {      //line 282
+				ungetwc(c, f);      //line 283
+				if (t == 'c' || !gotmatch) goto match_fail;      //line 284
+			}      //line 285
+      //line 286
+			if (alloc) {      //line 287
+				if (size == SIZE_l) *(wchar_t **)dest = wcs;      //line 288
+				else *(char **)dest = s;      //line 289
+			}      //line 290
+			if (t != 'c') {      //line 291
+				if (wcs) wcs[i] = 0;      //line 292
+				if (s) s[i] = 0;      //line 293
+			}      //line 294
+			break;      //line 295
+      //line 296
+		case 'd': case 'i': case 'o': case 'u': case 'x':      //line 297
+		case 'a': case 'e': case 'f': case 'g':      //line 298
+		case 'A': case 'E': case 'F': case 'G': case 'X':      //line 299
+		case 'p':      //line 300
+			if (width < 1) width = 0;      //line 301
+			snprintf(tmp, sizeof tmp, "%.*s%.0d%s%c%%lln",      //line 302
+				1+!dest, "%*", width, size_pfx[size+2], t);      //line 303
+			cnt = 0;      //line 304
+			if (fscanf(f, tmp, dest?dest:&cnt, &cnt) == -1)      //line 305
+				goto input_fail;      //line 306
+			else if (!cnt)      //line 307
+				goto match_fail;      //line 308
+			pos += cnt;      //line 309
+			break;      //line 310
+		default:      //line 311
+			goto fmt_fail;      //line 312
+		}      //line 313
+      //line 314
+		if (dest) matches++;      //line 315
+	}      //line 316
+	if (0) {      //line 317
+fmt_fail:      //line 318
+alloc_fail:      //line 319
+input_fail:      //line 320
+		if (!matches) matches--;      //line 321
+match_fail:      //line 322
+		if (alloc) {      //line 323
+			free(s);      //line 324
+			free(wcs);      //line 325
+		}      //line 326
+	}      //line 327
+	FUNLOCK(f);      //line 328
+	return matches;      //line 329
+}      //line 330
+[漏洞描述]
+Function vfwscanf has malloc at line 248 that may not be freed before return at line 329
+生成的验证漏洞程序只需要关注描述信息中的指定行，不需要关注其他行，否则后果很严重。
+[头文件]
+wchar.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+            

@@ -1,0 +1,59 @@
+=== 函数内容 ===
+ssize_t writev(int fd, const struct iovec *iov, int iovcnt)      //line 1385
+{      //line 1386
+    int i;      //line 1387
+    int ret;      //line 1388
+    char *buf = NULL;      //line 1389
+    char *curBuf = NULL;      //line 1390
+    char *writeBuf = NULL;      //line 1391
+    size_t bufLen = 0;      //line 1392
+    size_t bytesToWrite;      //line 1393
+    ssize_t totalBytesWritten;      //line 1394
+    size_t totalLen;      //line 1395
+      //line 1396
+    if ((iov == NULL) || (iovcnt <= 0) || (iovcnt > IOV_MAX_CNT)) {      //line 1397
+        return VFS_ERROR;      //line 1398
+    }      //line 1399
+      //line 1400
+    for (i = 0; i < iovcnt; ++i) {      //line 1401
+        if ((SSIZE_MAX - bufLen) < iov[i].iov_len) {      //line 1402
+            set_errno(EINVAL);      //line 1403
+            return VFS_ERROR;      //line 1404
+        }      //line 1405
+        bufLen += iov[i].iov_len;      //line 1406
+    }      //line 1407
+    if (bufLen == 0) {      //line 1408
+        return VFS_ERROR;      //line 1409
+    }      //line 1410
+    totalLen = bufLen * sizeof(char);      //line 1411
+    buf = (char *)malloc(totalLen);      //line 1412
+    if (buf == NULL) {      //line 1413
+        return VFS_ERROR;      //line 1414
+    }      //line 1415
+    curBuf = buf;      //line 1416
+    for (i = 0; i < iovcnt; ++i) {      //line 1417
+        writeBuf = (char *)iov[i].iov_base;      //line 1418
+        bytesToWrite = iov[i].iov_len;      //line 1419
+        if (((ssize_t)totalLen <= 0) || ((ssize_t)bytesToWrite <= 0)) {      //line 1420
+            continue;      //line 1421
+        }      //line 1422
+        ret = memcpy_s(curBuf, totalLen, writeBuf, bytesToWrite);      //line 1423
+        if (ret != LOS_OK) {      //line 1424
+            free(buf);      //line 1425
+            return VFS_ERROR;      //line 1426
+        }      //line 1427
+        curBuf += bytesToWrite;      //line 1428
+        totalLen -= bytesToWrite;      //line 1429
+    }      //line 1430
+      //line 1431
+    totalBytesWritten = write(fd, buf, bufLen);      //line 1432
+    free(buf);      //line 1433
+      //line 1434
+    return totalBytesWritten;      //line 1435
+}      //line 1436
+
+=== 不安全信息 ===
+Function writev has malloc at line 1412 that may not be freed before return at line 1414
+
+=== 分析结果 ===
+不是漏洞(误报)。line1414返回时，buf为NULL（因line1413判断buf==NULL才执行此返回）。C语言标准允许free(NULL)且无副作用，因此该场景下未显式free不构成内存泄漏漏洞，属于误报。

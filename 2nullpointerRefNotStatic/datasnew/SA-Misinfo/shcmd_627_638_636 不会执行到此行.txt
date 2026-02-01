@@ -1,0 +1,20 @@
+=== 函数内容 ===
+LITE_OS_SEC_TEXT_MINOR VOID OsShellKeyLinkDeInit(CmdKeyLink *cmdKeyLink)      //line 626
+{      //line 627
+    CmdKeyLink *cmd = NULL;      //line 628
+      //line 629
+    while (!LOS_ListEmpty(&cmdKeyLink->list)) {      //line 630
+        cmd = LOS_DL_LIST_ENTRY(cmdKeyLink->list.pstNext, CmdKeyLink, list);      //line 631
+        LOS_ListDelete(&cmd->list);      //line 632
+        (VOID)LOS_MemFree(m_aucSysMem0, cmd);      //line 633
+    }      //line 634
+      //line 635
+    cmdKeyLink->count = 0;      //line 636
+    (VOID)LOS_MemFree(m_aucSysMem0, cmdKeyLink);      //line 637
+}      //line 638
+
+=== 不安全信息 ===
+函数 'OsShellKeyLinkDeInit' 的指针参数 'cmdKeyLink' 在解引用前未进行 NULL 检查
+
+=== 分析结果 ===
+不是漏洞(误报)的分析过程：636行的cmdKeyLink在解引用前，630行已通过访问cmdKeyLink->list成员验证其非NULL（若为NULL则630行已崩溃，无法执行到636行），因此636行解引用不存在未检查NULL的漏洞。

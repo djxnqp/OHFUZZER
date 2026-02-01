@@ -1,0 +1,392 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[需要测试函数定义]
+                        void *payload, const size_t payload_len)      //line 151
+{      //line 152
+    TCP_DEBUG_ENTER;      //line 153
+    gnrc_pktsnip_t *pay_snp = NULL;      //line 154
+    gnrc_pktsnip_t *tcp_snp = NULL;      //line 155
+    tcp_hdr_t tcp_hdr;      //line 156
+    uint8_t offset = TCP_HDR_OFFSET_MIN;      //line 157
+      //line 158
+    /* Add payload, if supplied */      //line 159
+    if (payload != NULL && payload_len > 0) {      //line 160
+        pay_snp = gnrc_pktbuf_add(pay_snp, payload, payload_len, GNRC_NETTYPE_UNDEF);      //line 161
+        if (pay_snp == NULL) {      //line 162
+            *(out_pkt) = NULL;      //line 163
+            TCP_DEBUG_ERROR("-ENOMEM: Can't alloc buffer for payload.");      //line 164
+            TCP_DEBUG_LEAVE;      //line 165
+            return -ENOMEM;      //line 166
+        }      //line 167
+    }      //line 168
+      //line 169
+    /* Fill TCP header */      //line 170
+    tcp_hdr.src_port = byteorder_htons(tcb->local_port);      //line 171
+    tcp_hdr.dst_port = byteorder_htons(tcb->peer_port);      //line 172
+    tcp_hdr.checksum = byteorder_htons(0);      //line 173
+    tcp_hdr.seq_num = byteorder_htonl(seq_num);      //line 174
+    tcp_hdr.ack_num = byteorder_htonl(ack_num);      //line 175
+    tcp_hdr.window = byteorder_htons(tcb->rcv_wnd);      //line 176
+    tcp_hdr.urgent_ptr = byteorder_htons(0);      //line 177
+      //line 178
+    /* Calculate option field size. */      //line 179
+    /* Add MSS option if SYN is sent */      //line 180
+    if (ctl & MSK_SYN) {      //line 181
+        offset += 1;      //line 182
+    }      //line 183
+    /* Set offset and control bit accordingly */      //line 184
+    tcp_hdr.off_ctl = byteorder_htons(      //line 185
+        _gnrc_tcp_option_build_offset_control(offset, ctl));      //line 186
+      //line 187
+    tcp_snp = gnrc_pktbuf_add(pay_snp, &tcp_hdr, sizeof(tcp_hdr), GNRC_NETTYPE_TCP);      //line 188
+    if (tcp_snp == NULL) {      //line 189
+        gnrc_pktbuf_release(pay_snp);      //line 190
+        *(out_pkt) = NULL;      //line 191
+        TCP_DEBUG_ERROR("-ENOMEM: Can't alloc buffer for TCP header.");      //line 192
+        TCP_DEBUG_LEAVE;      //line 193
+        return -ENOMEM;      //line 194
+    }      //line 195
+    else {      //line 196
+        /* Resize TCP header: size = offset * 4 bytes */      //line 197
+        if (gnrc_pktbuf_realloc_data(tcp_snp, offset * 4)) {      //line 198
+            gnrc_pktbuf_release(tcp_snp);      //line 199
+            *(out_pkt) = NULL;      //line 200
+            TCP_DEBUG_ERROR("-ENOMEM: Can't realloc buffer for TCP header.");      //line 201
+            TCP_DEBUG_LEAVE;      //line 202
+            return -ENOMEM;      //line 203
+        }      //line 204
+      //line 205
+        /* Add options if existing */      //line 206
+        if (TCP_HDR_OFFSET_MIN < offset) {      //line 207
+            uint8_t *opt_ptr = (uint8_t *) tcp_snp->data + sizeof(tcp_hdr);      //line 208
+            uint8_t opt_left = (offset - TCP_HDR_OFFSET_MIN) * sizeof(network_uint32_t);      //line 209
+      //line 210
+            /* Init options field with 'End Of List' - option (0) */      //line 211
+            memset(opt_ptr, TCP_OPTION_KIND_EOL, opt_left);      //line 212
+      //line 213
+            /* If SYN flag is set: Add MSS option */      //line 214
+            if (ctl & MSK_SYN) {      //line 215
+                network_uint32_t mss_option = byteorder_htonl(      //line 216
+                    _gnrc_tcp_option_build_mss(CONFIG_GNRC_TCP_MSS));      //line 217
+      //line 218
+                memcpy(opt_ptr, &mss_option, sizeof(mss_option));      //line 219
+            }      //line 220
+            /* Increase opt_ptr and decrease opt_left, if other options are added */      //line 221
+            /* NOTE: Add additional options here */      //line 222
+        }      //line 223
+        *(out_pkt) = tcp_snp;      //line 224
+    }      //line 225
+      //line 226
+    /* Build network layer header */      //line 227
+#ifdef MODULE_GNRC_IPV6      //line 228
+    ipv6_addr_t *src_addr = (ipv6_addr_t *) tcb->local_addr;      //line 229
+    ipv6_addr_t *dst_addr = (ipv6_addr_t *) tcb->peer_addr;      //line 230
+      //line 231
+    gnrc_pktsnip_t *ip6_snp = gnrc_ipv6_hdr_build(tcp_snp, src_addr, dst_addr);      //line 232
+    if (ip6_snp == NULL) {      //line 233
+        gnrc_pktbuf_release(tcp_snp);      //line 234
+        *(out_pkt) = NULL;      //line 235
+        TCP_DEBUG_ERROR("-ENOMEM: Can't allocate buffer for IPv6 header.");      //line 236
+        TCP_DEBUG_LEAVE;      //line 237
+        return -ENOMEM;      //line 238
+    }      //line 239
+    else {      //line 240
+        *(out_pkt) = ip6_snp;      //line 241
+    }      //line 242
+      //line 243
+    /* Prepend network interface header if an interface id was specified */      //line 244
+    if (tcb->ll_iface > 0) {      //line 245
+        gnrc_pktsnip_t *net_snp = gnrc_netif_hdr_build(NULL, 0, NULL, 0);      //line 246
+        if (net_snp == NULL) {      //line 247
+            gnrc_pktbuf_release(ip6_snp);      //line 248
+            *(out_pkt) = NULL;      //line 249
+            TCP_DEBUG_ERROR("-ENOMEM: Can't allocate buffer for netif header.");      //line 250
+            TCP_DEBUG_LEAVE;      //line 251
+            return -ENOMEM;      //line 252
+        }      //line 253
+        else {      //line 254
+            ((gnrc_netif_hdr_t *)net_snp->data)->if_pid = (kernel_pid_t)tcb->ll_iface;      //line 255
+            *(out_pkt) = gnrc_pkt_prepend(ip6_snp, net_snp);      //line 256
+        }      //line 257
+    }      //line 258
+#else      //line 259
+    TCP_DEBUG_ERROR("Missing network layer. Add module to makefile.");      //line 260
+#endif      //line 261
+      //line 262
+    /* Calculate sequence space number consumption for this packet */      //line 263
+    if (seq_con != NULL) {      //line 264
+        *seq_con = 0;      //line 265
+        if (ctl & MSK_SYN) {      //line 266
+            *seq_con += 1;      //line 267
+        }      //line 268
+        if (ctl & MSK_FIN) {      //line 269
+            *seq_con += 1;      //line 270
+        }      //line 271
+        *seq_con += payload_len;      //line 272
+    }      //line 273
+    TCP_DEBUG_LEAVE;      //line 274
+    return 0;      //line 275
+}      //line 276
+[漏洞描述]
+函数 '_gnrc_tcp_pkt_build' 的指针参数 'out_pkt' 在解引用前未进行 NULL 检查,解引用的行为第200行
+生成的验证漏洞程序只需要关注描述信息中的指定行，不需要关注其他行，否则后果很严重。
+[头文件]
+gnrc_tcp_pkt.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

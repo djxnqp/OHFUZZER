@@ -1,0 +1,64 @@
+LOS_EventWrite(0x29720) 
+<<<跳转指令: 00029740: bl	#0x29520,跳转指令上下文: 00029718: sub	sp, fp, #4
+0002971c: pop	{fp, pc}
+00029720: push	{fp, lr}
+00029724: add	fp, sp, #4
+00029728: sub	sp, sp, #8
+0002972c: str	r0, [fp, #-8]
+00029730: str	r1, [fp, #-0xc]
+00029734: mov	r2, #0
+00029738: ldr	r1, [fp, #-0xc]
+0002973c: ldr	r0, [fp, #-8]
+00029740: bl	#0x29520
+00029744: mov	r3, r0
+00029748: mov	r0, r3
+0002974c: sub	sp, fp, #4
+00029750: pop	{fp, pc}
+00029754: push	{fp, lr}
+00029758: add	fp, sp, #4
+0002975c: sub	sp, sp, #0x10
+00029760: str	r0, [fp, #-0x10]
+00029764: mov	r3, #0>>>
+  OsEventWrite(0x29520) 
+<<<跳转指令: 000296c0: bl	#0x1ad0c,跳转指令上下文: 00029698: nop	
+0002969c: ldr	r3, [fp, #-0x14]
+000296a0: mov	r1, r3
+000296a4: movw	r0, #0x4b40
+000296a8: movt	r0, #4
+000296ac: bl	#0x28f9c
+000296b0: ldrb	r3, [fp, #-9]
+000296b4: cmp	r3, #1
+000296b8: bne	#0x296c8
+000296bc: mov	r0, #0xf
+000296c0: bl	#0x1ad0c
+000296c4: bl	#0x28ed8
+000296c8: mov	r3, #0
+000296cc: mov	r0, r3
+000296d0: sub	sp, fp, #4
+000296d4: pop	{fp, pc}
+000296d8: push	{fp, lr}
+000296dc: add	fp, sp, #4
+000296e0: sub	sp, sp, #0x18
+000296e4: str	r0, [fp, #-8]>>>
+  LOS_MpSchedule(0x1ad0c) 
+<<<跳转指令: 0001ad48: bl	#0x1fc28,跳转指令上下文: 0001ad20: str	r0, [fp, #-8]
+0001ad24: mov	r2, #1
+0001ad28: ldr	r3, [fp, #-8]
+0001ad2c: lsl	r3, r2, r3
+0001ad30: mvn	r3, r3
+0001ad34: ldr	r2, [fp, #-0x10]
+0001ad38: and	r3, r3, r2
+0001ad3c: str	r3, [fp, #-0x10]
+0001ad40: mov	r1, #1
+0001ad44: ldr	r0, [fp, #-0x10]
+0001ad48: bl	#0x1fc28
+0001ad4c: str	r0, [fp, #-0xc]
+0001ad50: ldr	r3, [fp, #-0xc]
+0001ad54: cmp	r3, #0
+0001ad58: nop	
+0001ad5c: sub	sp, fp, #4
+0001ad60: pop	{fp, pc}
+0001ad64: str	fp, [sp, #-4]!
+0001ad68: add	fp, sp, #0
+0001ad6c: nop>>>
+  HalIrqSendIpi(0x1fc28)

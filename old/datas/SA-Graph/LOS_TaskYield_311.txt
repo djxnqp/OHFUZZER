@@ -1,0 +1,169 @@
+LOS_TaskYield(0x13654) 
+<<<跳转指令: 000136fc: bl	#0x17f64,跳转指令上下文: 000136d4: mov	r1, r3
+000136d8: movw	r0, #0x4b40
+000136dc: movt	r0, #4
+000136e0: bl	#0x117c0
+000136e4: ldr	r3, [fp, #-8]
+000136e8: mov	r2, #0
+000136ec: strh	r2, [r3, #0x68]
+000136f0: ldr	r3, [fp, #-8]
+000136f4: ldrh	r3, [r3, #6]
+000136f8: mov	r0, r3
+000136fc: bl	#0x17f64
+00013700: str	r0, [fp, #-0xc]
+00013704: ldr	r3, [fp, #-0xc]
+00013708: cmp	r3, #0
+0001370c: beq	#0x13764
+00013710: ldr	r3, [fp, #-8]
+00013714: ldrh	r3, [r3, #4]
+00013718: orr	r3, r3, #4
+0001371c: uxth	r2, r3
+00013720: ldr	r3, [fp, #-8]>>>
+  OsPriQueueSize(0x17f64) 
+<<<跳转指令: 0001801c: bl	#0x13e04,跳转指令上下文: 00017ff4: movw	r0, #0x4ab0
+00017ff8: movt	r0, #3
+00017ffc: bl	#0x13e04
+00018000: movw	r3, #0x4b20
+00018004: movt	r3, #3
+00018008: mov	r2, #0x81
+0001800c: movw	r1, #0x4ab8
+00018010: movt	r1, #3
+00018014: movw	r0, #0x4ad8
+00018018: movt	r0, #3
+0001801c: bl	#0x13e04
+00018020: b	#0x18020
+00018024: movw	r3, #0x4c5c
+00018028: movt	r3, #4
+0001802c: ldr	r2, [r3]
+00018030: ldr	r3, [fp, #-0x18]
+00018034: lsl	r3, r3, #3
+00018038: add	r3, r2, r3
+0001803c: ldr	r3, [r3, #4]
+00018040: str	r3, [fp, #-0xc]>>>
+  dprintf(0x13e04) 
+<<<跳转指令: 00013e28: bl	#0x13c00,跳转指令上下文: 00013e00: pop	{fp, pc}
+00013e04: push	{r0, r1, r2, r3}
+00013e08: push	{fp, lr}
+00013e0c: add	fp, sp, #4
+00013e10: sub	sp, sp, #8
+00013e14: add	r3, fp, #8
+00013e18: str	r3, [fp, #-8]
+00013e1c: mov	r2, #2
+00013e20: ldr	r1, [fp, #-8]
+00013e24: ldr	r0, [fp, #4]
+00013e28: bl	#0x13c00
+00013e2c: nop	
+00013e30: sub	sp, fp, #4
+00013e34: pop	{fp, lr}
+00013e38: add	sp, sp, #0x10
+00013e3c: bx	lr
+00013e40: push	{r0, r1, r2, r3}
+00013e44: push	{fp, lr}
+00013e48: add	fp, sp, #4
+00013e4c: sub	sp, sp, #8>>>
+  OsVprintf(0x13c00) 
+<<<跳转指令: 00013dbc: bl	#0x13b44,跳转指令上下文: 00013d94: beq	#0x13cac
+00013d98: ldr	r3, [fp, #-8]
+00013d9c: ldr	r2, [fp, #-0xc]
+00013da0: add	r3, r2, r3
+00013da4: mov	r2, #0
+00013da8: strb	r2, [r3]
+00013dac: ldr	r3, [fp, #-8]
+00013db0: ldr	r2, [fp, #-0x128]
+00013db4: mov	r1, r3
+00013db8: ldr	r0, [fp, #-0xc]
+00013dbc: bl	#0x13b44
+00013dc0: ldr	r1, [fp, #-0x10]
+00013dc4: ldr	r0, [fp, #-0xc]
+00013dc8: bl	#0x13bbc
+00013dcc: sub	sp, fp, #4
+00013dd0: pop	{fp, pc}
+00013dd4: push	{fp, lr}
+00013dd8: add	fp, sp, #4
+00013ddc: sub	sp, sp, #8
+00013de0: str	r0, [fp, #-8]>>>
+  OutputControl(0x13b44) 
+<<<跳转指令: 00013b94: bl	#0x13b10,跳转指令上下文: 00013b6c: cmp	r3, #0
+00013b70: bne	#0x13b88
+00013b74: b	#0x13bb0
+00013b78: ldr	r3, [fp, #-0x10]
+00013b7c: cmp	r3, #3
+00013b80: beq	#0x13b9c
+00013b84: b	#0x13bb0
+00013b88: mov	r2, #1
+00013b8c: ldr	r1, [fp, #-0xc]
+00013b90: ldr	r0, [fp, #-8]
+00013b94: bl	#0x13b10
+00013b98: b	#0x13bb0
+00013b9c: mov	r2, #0
+00013ba0: ldr	r1, [fp, #-0xc]
+00013ba4: ldr	r0, [fp, #-8]
+00013ba8: bl	#0x13b10
+00013bac: nop	
+00013bb0: nop	
+00013bb4: sub	sp, fp, #4
+00013bb8: pop	{fp, pc}>>>
+  UartOutput(0x13b10) 
+<<<跳转指令: 00013b34: bl	#0x2084c,跳转指令上下文: 00013b0c: pop	{fp, pc}
+00013b10: push	{fp, lr}
+00013b14: add	fp, sp, #4
+00013b18: sub	sp, sp, #0x10
+00013b1c: str	r0, [fp, #-8]
+00013b20: str	r1, [fp, #-0xc]
+00013b24: str	r2, [fp, #-0x10]
+00013b28: ldr	r2, [fp, #-0x10]
+00013b2c: ldr	r1, [fp, #-0xc]
+00013b30: ldr	r0, [fp, #-8]
+00013b34: bl	#0x2084c
+00013b38: nop	
+00013b3c: sub	sp, fp, #4
+00013b40: pop	{fp, pc}
+00013b44: push	{fp, lr}
+00013b48: add	fp, sp, #4
+00013b4c: sub	sp, sp, #0x10
+00013b50: str	r0, [fp, #-8]
+00013b54: str	r1, [fp, #-0xc]
+00013b58: str	r2, [fp, #-0x10]>>>
+  UartPuts(0x2084c) 
+<<<跳转指令: 00020878: bl	#0x207ac,跳转指令上下文: 00020850: add	fp, sp, #4
+00020854: sub	sp, sp, #0x10
+00020858: str	r0, [fp, #-8]
+0002085c: str	r1, [fp, #-0xc]
+00020860: str	r2, [fp, #-0x10]
+00020864: ldr	r3, [fp, #-0x10]
+00020868: ldr	r2, [fp, #-0xc]
+0002086c: ldr	r1, [fp, #-8]
+00020870: mov	r0, #0x9000
+00020874: movt	r0, #0x1000
+00020878: bl	#0x207ac
+0002087c: nop	
+00020880: sub	sp, fp, #4
+00020884: pop	{fp, pc}
+00020888: push	{fp, lr}
+0002088c: add	fp, sp, #4
+00020890: sub	sp, sp, #8
+00020894: mov	r3, #0x9000
+00020898: movt	r3, #0x1000
+0002089c: ldr	r3, [r3]>>>
+  UartPutsReg(0x207ac) 
+<<<跳转指令: 00020810: bl	#0x20708,跳转指令上下文: 000207e8: cmp	r3, #0
+000207ec: beq	#0x2082c
+000207f0: sub	r3, fp, #8
+000207f4: mov	r1, r3
+000207f8: movw	r0, #0x54d8
+000207fc: movt	r0, #4
+00020800: bl	#0x20650
+00020804: ldr	r2, [fp, #-0x18]
+00020808: ldr	r1, [fp, #-0x14]
+0002080c: ldr	r0, [fp, #-0x10]
+00020810: bl	#0x20708
+00020814: ldr	r3, [fp, #-8]
+00020818: mov	r1, r3
+0002081c: movw	r0, #0x54d8
+00020820: movt	r0, #4
+00020824: bl	#0x20688
+00020828: b	#0x2083c
+0002082c: ldr	r2, [fp, #-0x18]
+00020830: ldr	r1, [fp, #-0x14]
+00020834: ldr	r0, [fp, #-0x10]>>>
+  UartPutStr(0x20708)

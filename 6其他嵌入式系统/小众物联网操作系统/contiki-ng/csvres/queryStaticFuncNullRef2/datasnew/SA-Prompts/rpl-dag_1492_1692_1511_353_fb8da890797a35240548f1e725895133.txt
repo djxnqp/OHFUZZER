@@ -1,0 +1,492 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+rpl_dag_t * get_dag(uint8_t instance_id, uip_ipaddr_t * dag_id)
+{      //line 341
+  rpl_instance_t *instance;      //line 342
+  rpl_dag_t *dag;      //line 343
+  int i;      //line 344
+      //line 345
+  instance = rpl_get_instance(instance_id);      //line 346
+  if(instance == NULL) {      //line 347
+    return NULL;      //line 348
+  }      //line 349
+      //line 350
+  for(i = 0; i < RPL_MAX_DAG_PER_INSTANCE; ++i) {      //line 351
+    dag = &instance->dag_table[i];      //line 352
+    if(dag->used && uip_ipaddr_cmp(&dag->dag_id, dag_id)) {      //line 353
+      return dag;      //line 354
+    }      //line 355
+  }      //line 356
+      //line 357
+  return NULL;      //line 358
+}      //line 359
+此函数可能存在的漏洞:静态方法 'get_dag' 的参数 'dag_id' 在解引用前未进行NULL检查，且调用者 'rpl_process_dio' 也未进行NULL检查
+[调用函数定义]
+void rpl_process_dio(uip_ipaddr_t * from, rpl_dio_t * dio)
+{      //line 1492
+  rpl_instance_t *instance;      //line 1493
+  rpl_dag_t *dag, *previous_dag;      //line 1494
+  rpl_parent_t *p;      //line 1495
+      //line 1496
+#if RPL_WITH_MULTICAST      //line 1497
+  /*      //line 1498
+   * If the root is advertising MOP 2, but we support MOP 3, we can      //line 1499
+   * still join. In that scenario, we suppress DAOs for multicast      //line 1500
+   * targets.      //line 1501
+   */      //line 1502
+  if(dio->mop < RPL_MOP_STORING_NO_MULTICAST) {      //line 1503
+#else      //line 1504
+  if(dio->mop != RPL_MOP_DEFAULT) {      //line 1505
+#endif      //line 1506
+    LOG_ERR("Ignoring a DIO with an unsupported MOP: %d\n", dio->mop);      //line 1507
+    return;      //line 1508
+  }      //line 1509
+      //line 1510
+  dag = get_dag(dio->instance_id, &dio->dag_id);      //line 1511
+  instance = rpl_get_instance(dio->instance_id);      //line 1512
+      //line 1513
+  if(dag != NULL && instance != NULL) {      //line 1514
+    if(lollipop_greater_than(dio->version, dag->version)) {      //line 1515
+      if(dag->rank == ROOT_RANK(instance)) {      //line 1516
+        LOG_WARN("Root received inconsistent DIO version number (current: %u, received: %u)\n",      //line 1517
+                 dag->version, dio->version);      //line 1518
+        dag->version = dio->version;      //line 1519
+        RPL_LOLLIPOP_INCREMENT(dag->version);      //line 1520
+        rpl_reset_dio_timer(instance);      //line 1521
+      } else {      //line 1522
+        LOG_DBG("Global repair\n");      //line 1523
+        if(dio->prefix_info.length != 0) {      //line 1524
+          if(dio->prefix_info.flags & UIP_ND6_RA_FLAG_AUTONOMOUS) {      //line 1525
+            LOG_DBG("Prefix announced in DIO\n");      //line 1526
+            rpl_set_prefix(dag, &dio->prefix_info.prefix,      //line 1527
+                           dio->prefix_info.length);      //line 1528
+          }      //line 1529
+        }      //line 1530
+        global_repair(from, dag, dio);      //line 1531
+      }      //line 1532
+      return;      //line 1533
+    }      //line 1534
+      //line 1535
+    if(lollipop_greater_than(dag->version, dio->version)) {      //line 1536
+      /* The DIO sender is on an older version of the DAG. */      //line 1537
+      LOG_WARN("old version received => inconsistency detected\n");      //line 1538
+      if(dag->joined) {      //line 1539
+        rpl_reset_dio_timer(instance);      //line 1540
+        return;      //line 1541
+      }      //line 1542
+    }      //line 1543
+  }      //line 1544
+      //line 1545
+  if(instance == NULL) {      //line 1546
+    LOG_INFO("New instance detected (ID=%u): Joining...\n", dio->instance_id);      //line 1547
+    if(add_nbr_from_dio(from, dio)) {      //line 1548
+      rpl_join_instance(from, dio);      //line 1549
+    } else {      //line 1550
+      LOG_WARN("Not joining since we could not add a parent\n");      //line 1551
+    }      //line 1552
+    return;      //line 1553
+  }      //line 1554
+      //line 1555
+  if(instance->current_dag->rank == ROOT_RANK(instance) &&      //line 1556
+     instance->current_dag != dag) {      //line 1557
+    LOG_WARN("Root ignored DIO for different DAG\n");      //line 1558
+    return;      //line 1559
+  }      //line 1560
+      //line 1561
+  if(dag == NULL) {      //line 1562
+#if RPL_MAX_DAG_PER_INSTANCE > 1      //line 1563
+    LOG_INFO("Adding new DAG to known instance.\n");      //line 1564
+    if(!add_nbr_from_dio(from, dio)) {      //line 1565
+      LOG_WARN("Could not add new DAG, could not add parent\n");      //line 1566
+      return;      //line 1567
+    }      //line 1568
+    dag = rpl_add_dag(from, dio);      //line 1569
+    if(dag == NULL) {      //line 1570
+      LOG_WARN("Failed to add DAG.\n");      //line 1571
+      return;      //line 1572
+    }      //line 1573
+#else /* RPL_MAX_DAG_PER_INSTANCE > 1 */      //line 1574
+    LOG_WARN("Only one instance supported.\n");      //line 1575
+    return;      //line 1576
+#endif /* RPL_MAX_DAG_PER_INSTANCE > 1 */      //line 1577
+  }      //line 1578
+      //line 1579
+  if(dio->rank < ROOT_RANK(instance)) {      //line 1580
+    LOG_INFO("Ignoring DIO with too low rank: %u\n",      //line 1581
+             (unsigned)dio->rank);      //line 1582
+    return;      //line 1583
+  }      //line 1584
+      //line 1585
+  /* Prefix Information Option included to add a new prefix. */      //line 1586
+  if(dio->prefix_info.length != 0) {      //line 1587
+    if(dio->prefix_info.flags & UIP_ND6_RA_FLAG_AUTONOMOUS) {      //line 1588
+      LOG_DBG("Prefix announced in DIO\n");      //line 1589
+      rpl_set_prefix(dag, &dio->prefix_info.prefix, dio->prefix_info.length);      //line 1590
+    }      //line 1591
+  }      //line 1592
+      //line 1593
+  if(!add_nbr_from_dio(from, dio)) {      //line 1594
+    LOG_WARN("Could not add parent based on DIO\n");      //line 1595
+    return;      //line 1596
+  }      //line 1597
+      //line 1598
+  if(dag->rank == ROOT_RANK(instance)) {      //line 1599
+    if(dio->rank != RPL_INFINITE_RANK) {      //line 1600
+      instance->dio_counter++;      //line 1601
+    }      //line 1602
+    return;      //line 1603
+  }      //line 1604
+      //line 1605
+  /* The DIO comes from a valid DAG, so we can refresh its lifetime. */      //line 1606
+  dag->lifetime = (1UL << (instance->dio_intmin + instance->dio_intdoubl)) *      //line 1607
+    RPL_DAG_LIFETIME / 1000;      //line 1608
+  LOG_DBG("Set DAG ");      //line 1609
+  LOG_DBG_6ADDR(&dag->dag_id);      //line 1610
+  LOG_DBG_(" lifetime to %ld\n", (long int)dag->lifetime);      //line 1611
+      //line 1612
+  /*      //line 1613
+   * At this point, we know that this DIO pertains to a DAG that we      //line 1614
+   * are already part of. We consider the sender of the DIO to be a      //line 1615
+   * candidate parent, and let rpl_process_parent_event decide whether      //line 1616
+   * to keep it in the set.      //line 1617
+   */      //line 1618
+      //line 1619
+  p = rpl_find_parent(dag, from);      //line 1620
+  if(p == NULL) {      //line 1621
+    previous_dag = find_parent_dag(instance, from);      //line 1622
+    if(previous_dag == NULL) {      //line 1623
+      /* Add the DIO sender as a candidate parent. */      //line 1624
+      p = rpl_add_parent(dag, dio, from);      //line 1625
+      if(p == NULL) {      //line 1626
+        LOG_WARN("Failed to add a new parent (");      //line 1627
+        LOG_WARN_6ADDR(from);      //line 1628
+        LOG_WARN_(")\n");      //line 1629
+        return;      //line 1630
+      }      //line 1631
+      LOG_INFO("New candidate parent with rank %u: ", (unsigned)p->rank);      //line 1632
+      LOG_INFO_6ADDR(from);      //line 1633
+      LOG_INFO_("\n");      //line 1634
+    } else {      //line 1635
+      p = rpl_find_parent(previous_dag, from);      //line 1636
+      if(p != NULL) {      //line 1637
+        rpl_move_parent(previous_dag, dag, p);      //line 1638
+      }      //line 1639
+    }      //line 1640
+  } else {      //line 1641
+    if(p->rank == dio->rank) {      //line 1642
+      LOG_INFO("Received consistent DIO\n");      //line 1643
+      if(dag->joined) {      //line 1644
+        instance->dio_counter++;      //line 1645
+      }      //line 1646
+    }      //line 1647
+  }      //line 1648
+  p->rank = dio->rank;      //line 1649
+      //line 1650
+  if(dio->rank == RPL_INFINITE_RANK && p == dag->preferred_parent) {      //line 1651
+    /* Our preferred parent advertised an infinite rank, reset DIO timer. */      //line 1652
+    rpl_reset_dio_timer(instance);      //line 1653
+  }      //line 1654
+      //line 1655
+  /* Parent info has been updated, trigger rank recalculation. */      //line 1656
+  p->flags |= RPL_PARENT_FLAG_UPDATED;      //line 1657
+      //line 1658
+  LOG_INFO("Preferred DAG ");      //line 1659
+  LOG_INFO_6ADDR(&instance->current_dag->dag_id);      //line 1660
+  LOG_INFO_(", rank %u, min_rank %u, ",      //line 1661
+            instance->current_dag->rank, instance->current_dag->min_rank);      //line 1662
+  LOG_INFO_("parent rank %u, link metric %u\n",      //line 1663
+            p->rank, rpl_get_parent_link_metric(p));      //line 1664
+      //line 1665
+  /* We have allocated a candidate parent; process the DIO further. */      //line 1666
+      //line 1667
+#if RPL_WITH_MC      //line 1668
+  memcpy(&p->mc, &dio->mc, sizeof(p->mc));      //line 1669
+#endif /* RPL_WITH_MC */      //line 1670
+  if(rpl_process_parent_event(instance, p) == 0) {      //line 1671
+    LOG_WARN("The candidate parent is rejected\n");      //line 1672
+    return;      //line 1673
+  }      //line 1674
+      //line 1675
+  /* We don't use route control, so we can have only one official parent. */      //line 1676
+  if(dag->joined && p == dag->preferred_parent) {      //line 1677
+    if(should_refresh_routes(instance, dio, p)) {      //line 1678
+      /* Our parent is requesting a new DAO. Increment DTSN in turn,      //line 1679
+         in both storing and non-storing mode (see RFC6550 section 9.6.) */      //line 1680
+      RPL_LOLLIPOP_INCREMENT(instance->dtsn_out);      //line 1681
+      rpl_schedule_dao(instance);      //line 1682
+    }      //line 1683
+    /*      //line 1684
+     * We received a new DIO from our preferred parent.  Call      //line 1685
+     * uip_ds6_defrt_add to set a fresh value for the lifetime      //line 1686
+     * counter.      //line 1687
+     */      //line 1688
+    uip_ds6_defrt_add(from, RPL_DEFAULT_ROUTE_INFINITE_LIFETIME ? 0 : RPL_LIFETIME(instance, instance->default_lifetime));      //line 1689
+  }      //line 1690
+  p->dtsn = dio->dtsn;      //line 1691
+}      //line 1692
+调用函数在第1511行调用了被测函数
+[潜在漏洞描述]
+调用函数在第1511行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 'get_dag' 的参数 'dag_id' 在解引用前未进行NULL检查，且调用者 'rpl_process_dio' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第353行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+rpl-private.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

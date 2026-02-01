@@ -1,0 +1,286 @@
+=== 函数内容 ===
+int vfscanf(FILE *restrict f, const char *restrict fmt, va_list ap)      //line 56
+{      //line 57
+	int width;      //line 58
+	int size;      //line 59
+	int alloc;      //line 60
+	int base;      //line 61
+	const unsigned char *p;      //line 62
+	int c, t;      //line 63
+	char *s=NULL;      //line 64
+	wchar_t *wcs=NULL;      //line 65
+	mbstate_t st;      //line 66
+	void *dest=NULL;      //line 67
+	int invert;      //line 68
+	int matches=0;      //line 69
+	unsigned long long x;      //line 70
+	ldouble_t y;      //line 71
+	off_t pos = 0;      //line 72
+	unsigned char scanset[257];      //line 73
+	size_t i, k;      //line 74
+	wchar_t wc;      //line 75
+      //line 76
+	FLOCK(f);      //line 77
+      //line 78
+	for (p=(const unsigned char *)fmt; *p; p++) {      //line 79
+      //line 80
+		alloc = 0;      //line 81
+      //line 82
+		if (isspace(*p)) {      //line 83
+			while (isspace(p[1])) p++;      //line 84
+			shlim(f, 0);      //line 85
+			while (isspace(shgetc(f)));      //line 86
+			shunget(f);      //line 87
+			pos += shcnt(f);      //line 88
+			continue;      //line 89
+		}      //line 90
+		if (*p != '%' || p[1] == '%') {      //line 91
+			shlim(f, 0);      //line 92
+			if (*p == '%') {      //line 93
+				p++;      //line 94
+				while (isspace((c=shgetc(f))));      //line 95
+			} else {      //line 96
+				c = shgetc(f);      //line 97
+			}      //line 98
+			if (c!=*p) {      //line 99
+				shunget(f);      //line 100
+				if (c<0) goto input_fail;      //line 101
+				goto match_fail;      //line 102
+			}      //line 103
+			pos += shcnt(f);      //line 104
+			continue;      //line 105
+		}      //line 106
+      //line 107
+		p++;      //line 108
+		if (*p=='*') {      //line 109
+			dest = 0; p++;      //line 110
+		} else if (isdigit(*p) && p[1]=='$') {      //line 111
+			dest = arg_n(ap, *p-'0'); p+=2;      //line 112
+		} else {      //line 113
+			dest = va_arg(ap, void *);      //line 114
+		}      //line 115
+      //line 116
+		for (width=0; isdigit(*p); p++) {      //line 117
+			width = 10*width + *p - '0';      //line 118
+		}      //line 119
+      //line 120
+		if (*p=='m') {      //line 121
+			wcs = 0;      //line 122
+			s = 0;      //line 123
+			alloc = !!dest;      //line 124
+			p++;      //line 125
+		} else {      //line 126
+			alloc = 0;      //line 127
+		}      //line 128
+      //line 129
+		size = SIZE_def;      //line 130
+		switch (*p++) {      //line 131
+		case 'h':      //line 132
+			if (*p == 'h') p++, size = SIZE_hh;      //line 133
+			else size = SIZE_h;      //line 134
+			break;      //line 135
+		case 'l':      //line 136
+			if (*p == 'l') p++, size = SIZE_ll;      //line 137
+			else size = SIZE_l;      //line 138
+			break;      //line 139
+		case 'j':      //line 140
+			size = SIZE_ll;      //line 141
+			break;      //line 142
+		case 'z':      //line 143
+		case 't':      //line 144
+			size = SIZE_l;      //line 145
+			break;      //line 146
+		case 'L':      //line 147
+			size = SIZE_L;      //line 148
+			break;      //line 149
+		case 'd': case 'i': case 'o': case 'u': case 'x':      //line 150
+		case 'a': case 'e': case 'f': case 'g':      //line 151
+		case 'A': case 'E': case 'F': case 'G': case 'X':      //line 152
+		case 's': case 'c': case '[':      //line 153
+		case 'S': case 'C':      //line 154
+		case 'p': case 'n':      //line 155
+			p--;      //line 156
+			break;      //line 157
+		default:      //line 158
+			goto fmt_fail;      //line 159
+		}      //line 160
+      //line 161
+		t = *p;      //line 162
+      //line 163
+		/* C or S */      //line 164
+		if ((t&0x2f) == 3) {      //line 165
+			t |= 32;      //line 166
+			size = SIZE_l;      //line 167
+		}      //line 168
+      //line 169
+		switch (t) {      //line 170
+		case 'c':      //line 171
+			if (width < 1) width = 1;      //line 172
+		case '[':      //line 173
+			break;      //line 174
+		case 'n':      //line 175
+			store_int(dest, size, pos);      //line 176
+			/* do not increment match count, etc! */      //line 177
+			continue;      //line 178
+		default:      //line 179
+			shlim(f, 0);      //line 180
+			while (isspace(shgetc(f)));      //line 181
+			shunget(f);      //line 182
+			pos += shcnt(f);      //line 183
+		}      //line 184
+      //line 185
+		shlim(f, width);      //line 186
+		if (shgetc(f) < 0) goto input_fail;      //line 187
+		shunget(f);      //line 188
+      //line 189
+		switch (t) {      //line 190
+		case 's':      //line 191
+		case 'c':      //line 192
+		case '[':      //line 193
+			if (t == 'c' || t == 's') {      //line 194
+				memset(scanset, -1, sizeof scanset);      //line 195
+				scanset[0] = 0;      //line 196
+				if (t == 's') {      //line 197
+					scanset[1+'\t'] = 0;      //line 198
+					scanset[1+'\n'] = 0;      //line 199
+					scanset[1+'\v'] = 0;      //line 200
+					scanset[1+'\f'] = 0;      //line 201
+					scanset[1+'\r'] = 0;      //line 202
+					scanset[1+' '] = 0;      //line 203
+				}      //line 204
+			} else {      //line 205
+				if (*++p == '^') p++, invert = 1;      //line 206
+				else invert = 0;      //line 207
+				memset(scanset, invert, sizeof scanset);      //line 208
+				scanset[0] = 0;      //line 209
+				if (*p == '-') p++, scanset[1+'-'] = 1-invert;      //line 210
+				else if (*p == ']') p++, scanset[1+']'] = 1-invert;      //line 211
+				for (; *p != ']'; p++) {      //line 212
+					if (!*p) goto fmt_fail;      //line 213
+					if (*p=='-' && p[1] && p[1] != ']')      //line 214
+						for (c=p++[-1]; c<*p; c++)      //line 215
+							scanset[1+c] = 1-invert;      //line 216
+					scanset[1+*p] = 1-invert;      //line 217
+				}      //line 218
+			}      //line 219
+			wcs = 0;      //line 220
+			s = 0;      //line 221
+			i = 0;      //line 222
+			k = t=='c' ? width+1U : 31;      //line 223
+			if (size == SIZE_l) {      //line 224
+				if (alloc) {      //line 225
+					wcs = malloc(k*sizeof(wchar_t));      //line 226
+					if (!wcs) goto alloc_fail;      //line 227
+				} else {      //line 228
+					wcs = dest;      //line 229
+				}      //line 230
+				st = (mbstate_t){0};      //line 231
+				while (scanset[(c=shgetc(f))+1]) {      //line 232
+					switch (mbrtowc(&wc, &(char){c}, 1, &st)) {      //line 233
+					case -1:      //line 234
+						goto input_fail;      //line 235
+					case -2:      //line 236
+						continue;      //line 237
+					}      //line 238
+					if (wcs) wcs[i++] = wc;      //line 239
+					if (alloc && i==k) {      //line 240
+						k+=k+1;      //line 241
+						wchar_t *tmp = realloc(wcs, k*sizeof(wchar_t));      //line 242
+						if (!tmp) goto alloc_fail;      //line 243
+						wcs = tmp;      //line 244
+					}      //line 245
+				}      //line 246
+				if (!mbsinit(&st)) goto input_fail;      //line 247
+			} else if (alloc) {      //line 248
+				s = malloc(k);      //line 249
+				if (!s) goto alloc_fail;      //line 250
+				while (scanset[(c=shgetc(f))+1]) {      //line 251
+					s[i++] = c;      //line 252
+					if (i==k) {      //line 253
+						k+=k+1;      //line 254
+						char *tmp = realloc(s, k);      //line 255
+						if (!tmp) goto alloc_fail;      //line 256
+						s = tmp;      //line 257
+					}      //line 258
+				}      //line 259
+			} else if ((s = dest)) {      //line 260
+				while (scanset[(c=shgetc(f))+1])      //line 261
+					s[i++] = c;      //line 262
+			} else {      //line 263
+				while (scanset[(c=shgetc(f))+1]);      //line 264
+			}      //line 265
+			shunget(f);      //line 266
+			if (!shcnt(f)) goto match_fail;      //line 267
+			if (t == 'c' && shcnt(f) != width) goto match_fail;      //line 268
+			if (alloc) {      //line 269
+				if (size == SIZE_l) *(wchar_t **)dest = wcs;      //line 270
+				else *(char **)dest = s;      //line 271
+			}      //line 272
+			if (t != 'c') {      //line 273
+				if (wcs) wcs[i] = 0;      //line 274
+				if (s) s[i] = 0;      //line 275
+			}      //line 276
+			break;      //line 277
+		case 'p':      //line 278
+		case 'X':      //line 279
+		case 'x':      //line 280
+			base = 16;      //line 281
+			goto int_common;      //line 282
+		case 'o':      //line 283
+			base = 8;      //line 284
+			goto int_common;      //line 285
+		case 'd':      //line 286
+		case 'u':      //line 287
+			base = 10;      //line 288
+			goto int_common;      //line 289
+		case 'i':      //line 290
+			base = 0;      //line 291
+		int_common:      //line 292
+			x = __intscan(f, base, 0, ULLONG_MAX);      //line 293
+			if (!shcnt(f)) goto match_fail;      //line 294
+			if (t=='p' && dest) *(void **)dest = (void *)(uintptr_t)x;      //line 295
+			else store_int(dest, size, x);      //line 296
+			break;      //line 297
+		case 'a': case 'A':      //line 298
+		case 'e': case 'E':      //line 299
+		case 'f': case 'F':      //line 300
+		case 'g': case 'G':      //line 301
+			y = __floatscan(f, size, 0);      //line 302
+			if (!shcnt(f)) goto match_fail;      //line 303
+			if (dest) switch (size) {      //line 304
+			case SIZE_def:      //line 305
+				*(float *)dest = y;      //line 306
+				break;      //line 307
+			case SIZE_l:      //line 308
+				*(double *)dest = y;      //line 309
+				break;      //line 310
+			case SIZE_L:      //line 311
+				*(ldouble_t *)dest = y;      //line 312
+				break;      //line 313
+			}      //line 314
+			break;      //line 315
+		}      //line 316
+      //line 317
+		pos += shcnt(f);      //line 318
+		if (dest) matches++;      //line 319
+	}      //line 320
+	if (0) {      //line 321
+fmt_fail:      //line 322
+alloc_fail:      //line 323
+input_fail:      //line 324
+		if (!matches) matches--;      //line 325
+match_fail:      //line 326
+		if (alloc) {      //line 327
+			free(s);      //line 328
+			free(wcs);      //line 329
+		}      //line 330
+	}      //line 331
+	FUNLOCK(f);      //line 332
+	return matches;      //line 333
+}      //line 334
+
+=== 不安全信息 ===
+Function vfscanf has malloc at line 226 that may not be freed before return at line 333
+
+=== 分析结果 ===
+不是漏洞(误报)。line226的malloc仅在alloc为真时执行，此时wcs会赋值给dest指向的指针（line270），所有权转移给调用者，函数无需释放。free仅在错误分支（goto fmt_fail等）执行，正常流程下调用者需负责free，这是%m格式符的设计要求，非内存泄漏漏洞。

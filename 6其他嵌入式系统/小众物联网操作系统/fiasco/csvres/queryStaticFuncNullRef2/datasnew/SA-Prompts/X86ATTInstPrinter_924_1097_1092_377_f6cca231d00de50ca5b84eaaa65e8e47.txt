@@ -1,0 +1,470 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+void get_op_access(cs_struct * h, unsigned int id, uint8_t * access, uint64_t * eflags)
+{      //line 375
+	uint8_t count, i;      //line 376
+	uint8_t *arr = X86_get_op_access(h, id, eflags);      //line 377
+      //line 378
+	if (!arr) {      //line 379
+		access[0] = 0;      //line 380
+		return;      //line 381
+	}      //line 382
+      //line 383
+	// find the non-zero last entry      //line 384
+	for(count = 0; arr[count]; count++);      //line 385
+      //line 386
+	if (count == 0)      //line 387
+		return;      //line 388
+      //line 389
+	// copy in reverse order this access array from Intel syntax -> AT&T syntax      //line 390
+	count--;      //line 391
+	for(i = 0; i <= count; i++) {      //line 392
+		if (arr[count - i] != CS_AC_IGNORE)      //line 393
+			access[i] = arr[count - i];      //line 394
+		else      //line 395
+			access[i] = 0;      //line 396
+	}      //line 397
+}      //line 398
+此函数可能存在的漏洞:静态方法 'get_op_access' 的参数 'eflags' 在解引用前未进行NULL检查，且调用者 'X86_ATT_printInst' 也未进行NULL检查
+[调用函数定义]
+void X86_ATT_printInst(MCInst * MI, SStream * OS, void * info)
+{      //line 924
+	char *mnem;      //line 925
+	x86_reg reg, reg2;      //line 926
+	enum cs_ac_type access1, access2;      //line 927
+	int i;      //line 928
+      //line 929
+	// perhaps this instruction does not need printer      //line 930
+	if (MI->assembly[0]) {      //line 931
+		strncpy(OS->buffer, MI->assembly, sizeof(OS->buffer));      //line 932
+		return;      //line 933
+	}      //line 934
+      //line 935
+	// Output CALLpcrel32 as "callq" in 64-bit mode.      //line 936
+	// In Intel annotation it's always emitted as "call".      //line 937
+	//      //line 938
+	// TODO: Probably this hack should be redesigned via InstAlias in      //line 939
+	// InstrInfo.td as soon as Requires clause is supported properly      //line 940
+	// for InstAlias.      //line 941
+	if (MI->csh->mode == CS_MODE_64 && MCInst_getOpcode(MI) == X86_CALLpcrel32) {      //line 942
+		SStream_concat0(OS, "callq\t");      //line 943
+		MCInst_setOpcodePub(MI, X86_INS_CALL);      //line 944
+		printPCRelImm(MI, 0, OS);      //line 945
+		return;      //line 946
+	}      //line 947
+      //line 948
+	// Try to print any aliases first.      //line 949
+	mnem = printAliasInstr(MI, OS, info);      //line 950
+	if (mnem)      //line 951
+		cs_mem_free(mnem);      //line 952
+	else      //line 953
+		printInstruction(MI, OS, info);      //line 954
+      //line 955
+	// HACK TODO: fix this in machine description      //line 956
+	switch(MI->flat_insn->id) {      //line 957
+		default: break;      //line 958
+		case X86_INS_SYSEXIT:      //line 959
+				 SStream_Init(OS);      //line 960
+				 SStream_concat0(OS, "sysexit");      //line 961
+				 break;      //line 962
+	}      //line 963
+      //line 964
+	if (MI->has_imm) {      //line 965
+		// if op_count > 1, then this operand's size is taken from the destination op      //line 966
+		if (MI->flat_insn->detail->x86.op_count > 1) {      //line 967
+			if (MI->flat_insn->id != X86_INS_LCALL && MI->flat_insn->id != X86_INS_LJMP) {      //line 968
+				for (i = 0; i < MI->flat_insn->detail->x86.op_count; i++) {      //line 969
+					if (MI->flat_insn->detail->x86.operands[i].type == X86_OP_IMM)      //line 970
+						MI->flat_insn->detail->x86.operands[i].size =      //line 971
+							MI->flat_insn->detail->x86.operands[MI->flat_insn->detail->x86.op_count - 1].size;      //line 972
+				}      //line 973
+			}      //line 974
+		} else      //line 975
+			MI->flat_insn->detail->x86.operands[0].size = MI->imm_size;      //line 976
+	}      //line 977
+      //line 978
+	if (MI->csh->detail) {      //line 979
+		uint8_t access[6] = {0};      //line 980
+      //line 981
+		// some instructions need to supply immediate 1 in the first op      //line 982
+		switch(MCInst_getOpcode(MI)) {      //line 983
+			default:      //line 984
+				break;      //line 985
+			case X86_SHL8r1:      //line 986
+			case X86_SHL16r1:      //line 987
+			case X86_SHL32r1:      //line 988
+			case X86_SHL64r1:      //line 989
+			case X86_SAL8r1:      //line 990
+			case X86_SAL16r1:      //line 991
+			case X86_SAL32r1:      //line 992
+			case X86_SAL64r1:      //line 993
+			case X86_SHR8r1:      //line 994
+			case X86_SHR16r1:      //line 995
+			case X86_SHR32r1:      //line 996
+			case X86_SHR64r1:      //line 997
+			case X86_SAR8r1:      //line 998
+			case X86_SAR16r1:      //line 999
+			case X86_SAR32r1:      //line 1000
+			case X86_SAR64r1:      //line 1001
+			case X86_RCL8r1:      //line 1002
+			case X86_RCL16r1:      //line 1003
+			case X86_RCL32r1:      //line 1004
+			case X86_RCL64r1:      //line 1005
+			case X86_RCR8r1:      //line 1006
+			case X86_RCR16r1:      //line 1007
+			case X86_RCR32r1:      //line 1008
+			case X86_RCR64r1:      //line 1009
+			case X86_ROL8r1:      //line 1010
+			case X86_ROL16r1:      //line 1011
+			case X86_ROL32r1:      //line 1012
+			case X86_ROL64r1:      //line 1013
+			case X86_ROR8r1:      //line 1014
+			case X86_ROR16r1:      //line 1015
+			case X86_ROR32r1:      //line 1016
+			case X86_ROR64r1:      //line 1017
+			case X86_SHL8m1:      //line 1018
+			case X86_SHL16m1:      //line 1019
+			case X86_SHL32m1:      //line 1020
+			case X86_SHL64m1:      //line 1021
+			case X86_SAL8m1:      //line 1022
+			case X86_SAL16m1:      //line 1023
+			case X86_SAL32m1:      //line 1024
+			case X86_SAL64m1:      //line 1025
+			case X86_SHR8m1:      //line 1026
+			case X86_SHR16m1:      //line 1027
+			case X86_SHR32m1:      //line 1028
+			case X86_SHR64m1:      //line 1029
+			case X86_SAR8m1:      //line 1030
+			case X86_SAR16m1:      //line 1031
+			case X86_SAR32m1:      //line 1032
+			case X86_SAR64m1:      //line 1033
+			case X86_RCL8m1:      //line 1034
+			case X86_RCL16m1:      //line 1035
+			case X86_RCL32m1:      //line 1036
+			case X86_RCL64m1:      //line 1037
+			case X86_RCR8m1:      //line 1038
+			case X86_RCR16m1:      //line 1039
+			case X86_RCR32m1:      //line 1040
+			case X86_RCR64m1:      //line 1041
+			case X86_ROL8m1:      //line 1042
+			case X86_ROL16m1:      //line 1043
+			case X86_ROL32m1:      //line 1044
+			case X86_ROL64m1:      //line 1045
+			case X86_ROR8m1:      //line 1046
+			case X86_ROR16m1:      //line 1047
+			case X86_ROR32m1:      //line 1048
+			case X86_ROR64m1:      //line 1049
+				// shift all the ops right to leave 1st slot for this new register op      //line 1050
+				memmove(&(MI->flat_insn->detail->x86.operands[1]), &(MI->flat_insn->detail->x86.operands[0]),      //line 1051
+						sizeof(MI->flat_insn->detail->x86.operands[0]) * (ARR_SIZE(MI->flat_insn->detail->x86.operands) - 1));      //line 1052
+				MI->flat_insn->detail->x86.operands[0].type = X86_OP_IMM;      //line 1053
+				MI->flat_insn->detail->x86.operands[0].imm = 1;      //line 1054
+				MI->flat_insn->detail->x86.operands[0].size = 1;      //line 1055
+				MI->flat_insn->detail->x86.op_count++;      //line 1056
+		}      //line 1057
+      //line 1058
+		// special instruction needs to supply register op      //line 1059
+		// first op can be embedded in the asm by llvm.      //line 1060
+		// so we have to add the missing register as the first operand      //line 1061
+      //line 1062
+		//printf(">>> opcode = %u\n", MCInst_getOpcode(MI));      //line 1063
+      //line 1064
+		reg = X86_insn_reg_att(MCInst_getOpcode(MI), &access1);      //line 1065
+		if (reg) {      //line 1066
+			// shift all the ops right to leave 1st slot for this new register op      //line 1067
+			memmove(&(MI->flat_insn->detail->x86.operands[1]), &(MI->flat_insn->detail->x86.operands[0]),      //line 1068
+					sizeof(MI->flat_insn->detail->x86.operands[0]) * (ARR_SIZE(MI->flat_insn->detail->x86.operands) - 1));      //line 1069
+			MI->flat_insn->detail->x86.operands[0].type = X86_OP_REG;      //line 1070
+			MI->flat_insn->detail->x86.operands[0].reg = reg;      //line 1071
+			MI->flat_insn->detail->x86.operands[0].size = MI->csh->regsize_map[reg];      //line 1072
+			MI->flat_insn->detail->x86.operands[0].access = access1;      //line 1073
+      //line 1074
+			MI->flat_insn->detail->x86.op_count++;      //line 1075
+		} else {      //line 1076
+			if (X86_insn_reg_att2(MCInst_getOpcode(MI), &reg, &access1, &reg2, &access2)) {      //line 1077
+      //line 1078
+				MI->flat_insn->detail->x86.operands[0].type = X86_OP_REG;      //line 1079
+				MI->flat_insn->detail->x86.operands[0].reg = reg;      //line 1080
+				MI->flat_insn->detail->x86.operands[0].size = MI->csh->regsize_map[reg];      //line 1081
+				MI->flat_insn->detail->x86.operands[0].access = access1;      //line 1082
+				MI->flat_insn->detail->x86.operands[1].type = X86_OP_REG;      //line 1083
+				MI->flat_insn->detail->x86.operands[1].reg = reg2;      //line 1084
+				MI->flat_insn->detail->x86.operands[1].size = MI->csh->regsize_map[reg2];      //line 1085
+				MI->flat_insn->detail->x86.operands[0].access = access2;      //line 1086
+				MI->flat_insn->detail->x86.op_count = 2;      //line 1087
+			}      //line 1088
+		}      //line 1089
+      //line 1090
+#ifndef CAPSTONE_DIET      //line 1091
+		get_op_access(MI->csh, MCInst_getOpcode(MI), access, &MI->flat_insn->detail->x86.eflags);      //line 1092
+		MI->flat_insn->detail->x86.operands[0].access = access[0];      //line 1093
+		MI->flat_insn->detail->x86.operands[1].access = access[1];      //line 1094
+#endif      //line 1095
+	}      //line 1096
+}      //line 1097
+调用函数在第1092行调用了被测函数
+[潜在漏洞描述]
+调用函数在第1092行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 'get_op_access' 的参数 'eflags' 在解引用前未进行NULL检查，且调用者 'X86_ATT_printInst' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第377行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+X86InstPrinter.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

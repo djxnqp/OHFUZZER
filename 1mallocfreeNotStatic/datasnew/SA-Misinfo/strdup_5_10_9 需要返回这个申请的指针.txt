@@ -1,0 +1,14 @@
+=== 函数内容 ===
+char *strdup(const char *s)      //line 4
+{      //line 5
+	size_t l = strlen(s);      //line 6
+	char *d = malloc(l+1);      //line 7
+	if (!d) return NULL;      //line 8
+	return memcpy(d, s, l+1);      //line 9
+}      //line 10
+
+=== 不安全信息 ===
+Function strdup has malloc at line 7 that may not be freed before return at line 9
+
+=== 分析结果 ===
+不是漏洞(误报)的分析过程：该函数是strdup的标准实现，功能为分配新内存并复制输入字符串后返回该内存指针。line7的malloc内存用于存储复制结果，line9将该指针返回给调用者，由调用者负责后续free操作，并非函数内分配后既未返回也未free的泄漏场景，因此静态分析误报。

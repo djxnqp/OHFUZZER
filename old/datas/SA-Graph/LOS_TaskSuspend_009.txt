@@ -1,0 +1,64 @@
+LOS_TaskSuspend(0x131fc) 
+<<<跳转指令: 00013310: bl	#0x13140,跳转指令上下文: 000132e8: movt	r3, #0x200
+000132ec: str	r3, [fp, #-0x18]
+000132f0: b	#0x133a0
+000132f4: ldrh	r3, [fp, #-0xe]
+000132f8: and	r3, r3, #0x10
+000132fc: cmp	r3, #0
+00013300: beq	#0x13320
+00013304: sub	r3, fp, #0x18
+00013308: mov	r1, r3
+0001330c: ldr	r0, [fp, #-8]
+00013310: bl	#0x13140
+00013314: mov	r3, r0
+00013318: cmp	r3, #0
+0001331c: beq	#0x13394
+00013320: ldrh	r3, [fp, #-0xe]
+00013324: and	r3, r3, #4
+00013328: cmp	r3, #0
+0001332c: beq	#0x13358
+00013330: ldr	r3, [fp, #-8]
+00013334: add	r3, r3, #0x34>>>
+  OsTaskSuspendCheckOnRun(0x13140) 
+<<<跳转指令: 000131c8: bl	#0x1a7d0,跳转指令上下文: 000131a0: bl	#0x116d4
+000131a4: mov	r3, r0
+000131a8: cmp	r3, #0
+000131ac: bne	#0x131c8
+000131b0: ldr	r2, [fp, #-0x14]
+000131b4: movw	r3, #0x215
+000131b8: movt	r3, #0x300
+000131bc: str	r3, [r2]
+000131c0: mov	r3, #0
+000131c4: b	#0x131f0
+000131c8: bl	#0x1a7d0
+000131cc: mov	r3, r0
+000131d0: cmp	r3, #0
+000131d4: beq	#0x131ec
+000131d8: ldr	r3, [fp, #-0x10]
+000131dc: mov	r2, #2
+000131e0: str	r2, [r3, #0x64]
+000131e4: mov	r3, #0
+000131e8: b	#0x131f0
+000131ec: mov	r3, #1>>>
+  IntActive(0x1a7d0) 
+<<<跳转指令: 0001a7dc: bl	#0x19f50,跳转指令上下文: 0001a7b4: movw	r0, #0x4c74
+0001a7b8: movt	r0, #4
+0001a7bc: bl	#0x1a01c
+0001a7c0: mov	r3, #0
+0001a7c4: mov	r0, r3
+0001a7c8: sub	sp, fp, #4
+0001a7cc: pop	{fp, pc}
+0001a7d0: push	{fp, lr}
+0001a7d4: add	fp, sp, #4
+0001a7d8: sub	sp, sp, #8
+0001a7dc: bl	#0x19f50
+0001a7e0: str	r0, [fp, #-8]
+0001a7e4: bl	#0x19ed0
+0001a7e8: mov	r2, r0
+0001a7ec: movw	r3, #0x4c78
+0001a7f0: movt	r3, #4
+0001a7f4: ldr	r3, [r3, r2, lsl #2]
+0001a7f8: str	r3, [fp, #-0xc]
+0001a7fc: ldr	r0, [fp, #-8]
+0001a800: bl	#0x19f68>>>
+  LOS_IntLock(0x19f50)

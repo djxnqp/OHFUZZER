@@ -1,0 +1,34 @@
+递归结构体API参数提取报告 - LOS_QueueReadCopy
+================================================================================
+
+1. 文件: los_queue.h:480
+   位置: global 函数中
+   完整声明: LOS_QueueReadCopy(UINT32 queueId,
+                                VOID *bufferAddr,
+                                UINT32 *bufferSize,
+                                UINT32 timeout);
+   详细参数分析:
+     参数 0: UINT32 queueId
+       参数名: queueId
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: VOID *bufferAddr
+       参数名: bufferAddr
+       基础类型: VOID
+       是否指针: True
+
+     参数 2: UINT32 *bufferSize
+       参数名: bufferSize
+       基础类型: UINT32
+       是否指针: True
+       typedef原类型: unsigned int
+
+     参数 3: UINT32 timeout
+       参数名: timeout
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

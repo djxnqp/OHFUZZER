@@ -1,0 +1,47 @@
+递归结构体API参数提取报告 - LOS_HwiCreate
+================================================================================
+
+1. 文件: los_hwi.h:433
+   位置: ArchIntUnlock 函数中
+   完整声明: LOS_HwiCreate(HWI_HANDLE_T hwiNum,
+                            HWI_PRIOR_T hwiPrio,
+                            HWI_MODE_T hwiMode,
+                            HWI_PROC_FUNC hwiHandler,
+                            HWI_IRQ_PARAM_S *irqParam);
+   详细参数分析:
+     参数 0: HWI_HANDLE_T hwiNum
+       参数名: hwiNum
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: HWI_PRIOR_T hwiPrio
+       参数名: hwiPrio
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: HWI_MODE_T hwiMode
+       参数名: hwiMode
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: HWI_PROC_FUNC hwiHandler
+       参数名: hwiHandler
+       基础类型: unknown
+       是否指针: False
+
+     参数 4: HWI_IRQ_PARAM_S *irqParam
+       参数名: irqParam
+       基础类型: HWI_IRQ_PARAM_S
+       是否指针: True
+       结构体类型: HWI_IRQ_PARAM_S
+       结构体定义文件: los_hwi.h
+       完整结构体定义:
+         typedef struct tagIrqParam {
+             int swIrq;
+             VOID *pDevId;
+             const CHAR *pName;
+         } HWI_IRQ_PARAM_S;
+
+
+--------------------------------------------------------------------------------
+

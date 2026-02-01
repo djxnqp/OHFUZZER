@@ -1,0 +1,662 @@
+æçLOS_SpinUnlockRestore5/home/jf/codeql/LiteOS/kernel/include/los_spinlock.hLOS_MemboxFree;/home/jf/codeql/LiteOS/kernel/base/mem/membox/los_membox.cé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemboxFree' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥/UINT32 LOS_MemboxFree(void * pool, void * box)$kernel/base/mem/membox/los_membox.c?void LOS_SpinUnlockRestore(SPIN_LOCK_S * lock, UINT32 intSave)kernel/include/los_spinlock.hkernel/include/los_membox.hcall to LOS_SpinUnlockRestoreLOS_MemFreeNodeShow</home/jf/codeql/LiteOS/kernel/base/mem/bestfit/los_memory.c•é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemFreeNodeShow' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥(UINT32 LOS_MemFreeNodeShow(void * pool)%kernel/base/mem/bestfit/los_memory.ckernel/include/los_memory.hLOS_MemInfoGeté™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemInfoGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥EUINT32 LOS_MemInfoGet(void * pool, LOS_MEM_POOL_STATUS * poolStatus)LOS_MemAllocAlign“é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemAllocAlign' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Dvoid * LOS_MemAllocAlign(void * pool, UINT32 size, UINT32 boundary)LOS_MemReallocé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemRealloc' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥<void * LOS_MemRealloc(void * pool, void * ptr, UINT32 size)LOS_MemAllocé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemAlloc' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥.void * LOS_MemAlloc(void * pool, UINT32 size)LOS_MemInité™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemInit' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥-UINT32 LOS_MemInit(void * pool, UINT32 size)OsShellCmdTskInfoGet</home/jf/codeql/LiteOS/kernel/base/shellcmd/task_shellcmd.c–é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsShellCmdTskInfoGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥+UINT32 OsShellCmdTskInfoGet(UINT32 taskId)%kernel/base/shellcmd/task_shellcmd.c#kernel/base/include/los_task_pri.hLOS_EventPoll//home/jf/codeql/LiteOS/kernel/base/los_event.cé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_EventPoll' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥FUINT32 LOS_EventPoll(UINT32 * eventId, UINT32 eventMask, UINT32 mode)kernel/base/los_event.ckernel/include/los_event.hLOS_TaskDelete./home/jf/codeql/LiteOS/kernel/base/los_task.cé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥%UINT32 LOS_TaskDelete(UINT32 taskId)kernel/base/los_task.ckernel/include/los_task.hLOS_TaskSuspend‘é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskSuspend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥&UINT32 LOS_TaskSuspend(UINT32 taskId)LOS_MuxPend-/home/jf/codeql/LiteOS/kernel/base/los_mux.cé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MuxPend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥5UINT32 LOS_MuxPend(UINT32 muxHandle, UINT32 timeout)kernel/base/los_mux.ckernel/include/los_mux.hLOS_MuxPosté™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MuxPost' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥%UINT32 LOS_MuxPost(UINT32 muxHandle)OsEventReadWithCond•é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsEventReadWithCond' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥wUINT32 OsEventReadWithCond(const EventCond * cond, PEVENT_CB_S eventCB, UINT32 eventMask, UINT32 mode, UINT32 timeout)$kernel/base/include/los_event_pri.hLOS_SwtmrStart//home/jf/codeql/LiteOS/kernel/base/los_swtmr.cé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrStart' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥&UINT32 LOS_SwtmrStart(UINT16 swtmrId)kernel/base/los_swtmr.ckernel/include/los_swtmr.hOsMuxPendOpé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsMuxPendOp' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥aUINT32 OsMuxPendOp(LosTaskCB * runTask, MuxBaseCB * muxPended, UINT32 timeout, UINT32 * intSave)"kernel/base/include/los_mux_pri.hLOS_SemPost-/home/jf/codeql/LiteOS/kernel/base/los_sem.cé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemPost' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥%UINT32 LOS_SemPost(UINT32 semHandle)kernel/base/los_sem.ckernel/include/los_sem.hLOS_SemPendé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemPend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥5UINT32 LOS_SemPend(UINT32 semHandle, UINT32 timeout)LOS_SemDeleteé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥'UINT32 LOS_SemDelete(UINT32 semHandle)LOS_SwtmrDelete‘é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥'UINT32 LOS_SwtmrDelete(UINT16 swtmrId)LOS_SwtmrTimeGet’é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrTimeGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥7UINT32 LOS_SwtmrTimeGet(UINT16 swtmrId, UINT32 * tick)LOS_SwtmrStopé™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrStop' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥%UINT32 LOS_SwtmrStop(UINT16 swtmrId)pthread_mutex_init?/home/jf/codeql/LiteOS/lib/huawei_libc/pthread/pthread_mutex.c”é™æ€æ–¹æ³• 'LOS_SpinUnlockRestore' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'pthread_mutex_init' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Wint pthread_mutex_init(pthread_mutex_t * mutex, const pthread_mutexattr_t * mutexAttr)(lib/huawei_libc/pthread/pthread_mutex.clib/libc/include/pthread.hLOS_SpinUnlockOsTaskEntry†é™æ€æ–¹æ³• 'LOS_SpinUnlock' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsTaskEntry' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ void OsTaskEntry(UINT32 taskId)(void LOS_SpinUnlock(SPIN_LOCK_S * lock)call to LOS_SpinUnlockOsSwtmrScan†é™æ€æ–¹æ³• 'LOS_SpinUnlock' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsSwtmrScan' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥void OsSwtmrScan()$kernel/base/include/los_swtmr_pri.hLOS_SpinLockSave‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemboxFree' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥<void LOS_SpinLockSave(SPIN_LOCK_S * lock, UINT32 * intSave)call to LOS_SpinLockSaveé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemboxFree' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemFreeNodeShow' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥“é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemFreeNodeShow' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemInfoGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemInfoGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemAllocAlign' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‘é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemAllocAlign' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemRealloc' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemRealloc' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‰é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemAlloc' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Œé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemAlloc' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemInit' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MemInit' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‘é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsShellCmdTskInfoGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥”é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsShellCmdTskInfoGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Šé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_EventPoll' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_EventPoll' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Œé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskSuspend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskSuspend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MuxPend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MuxPend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MuxPost' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_MuxPost' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsEventReadWithCond' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥“é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsEventReadWithCond' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrStart' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrStart' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsMuxPendOp' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemPost' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemPost' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemPend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemPend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Šé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SemDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Œé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrTimeGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrTimeGet' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Šé™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrStop' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_SwtmrStop' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'pthread_mutex_init' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥’é™æ€æ–¹æ³• 'LOS_SpinLockSave' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'pthread_mutex_init' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥LOS_SpinLock„é™æ€æ–¹æ³• 'LOS_SpinLock' çš„å‚æ•° 'lock' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsSwtmrScan' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥&void LOS_SpinLock(SPIN_LOCK_S * lock)call to LOS_SpinLocksendPacketR/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTClient-C/src/MQTTClient.cMQTTDisconnect†é™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'MQTTDisconnect' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥#int MQTTDisconnect(MQTTClient * c);components/connectivity/mqtt/MQTTClient-C/src/MQTTClient.c:int sendPacket(MQTTClient * c, int length, Timer * timer);components/connectivity/mqtt/MQTTClient-C/src/MQTTClient.hcall to sendPacketMQTTUnsubscribe‡é™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'MQTTUnsubscribe' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥>int MQTTUnsubscribe(MQTTClient * c, const char * topicFilter)MQTTSubscribeWithResultsé™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'MQTTSubscribeWithResults' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥†int MQTTSubscribeWithResults(MQTTClient * c, const char * topicFilter, QoS qos, messageHandler messageHandler, MQTTSubackData * data)MQTTPublishƒé™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'MQTTPublish' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Oint MQTTPublish(MQTTClient * c, const char * topicName, MQTTMessage * message)MQTTConnectWithResultsé™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'MQTTConnectWithResults' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥eint MQTTConnectWithResults(MQTTClient * c, MQTTPacket_connectData * options, MQTTConnackData * data)cycle}é™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'cycle' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥)int cycle(MQTTClient * c, Timer * timer)SThe function is defined in a C file and there is no need to include a header file.
+keepaliveé™æ€æ–¹æ³• 'sendPacket' çš„å‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'keepalive' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥int keepalive(MQTTClient * c)
+UartFputs>/home/jf/codeql/LiteOS/drivers/uart/src/arm_pl011/arm_pl011.cuart_writeé™æ€æ–¹æ³• 'UartFputs' çš„å‚æ•° 'state' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'uart_write' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥=INT32 uart_write(const CHAR * buf, INT32 len, INT32 timeout)'drivers/uart/src/arm_pl011/arm_pl011.c;INT32 UartFputs(const CHAR * s, UINTPTR len, void * state)drivers/uart/include/uart.hcall to UartFputsOsEventReadImp‘é™æ€æ–¹æ³• 'OsEventReadImp' çš„å‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsEventReadWithCond' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥wUINT32 OsEventReadImp(PEVENT_CB_S eventCB, UINT32 eventMask, UINT32 mode, UINT32 timeout, BOOL once, UINT32 * intSave)call to OsEventReadImpOsQueueOperate//home/jf/codeql/LiteOS/kernel/base/los_queue.cLOS_QueueWriteCopy“é™æ€æ–¹æ³• 'OsQueueOperate' çš„å‚æ•° 'bufferSize' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_QueueWriteCopy' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥`UINT32 LOS_QueueWriteCopy(UINT32 queueId, void * bufferAddr, UINT32 bufferSize, UINT32 timeout)kernel/base/los_queue.crUINT32 OsQueueOperate(UINT32 queueId, UINT32 operateType, void * bufferAddr, UINT32 * bufferSize, UINT32 timeout)kernel/include/los_queue.hcall to OsQueueOperateLOS_QueueWriteHeadCopy—é™æ€æ–¹æ³• 'OsQueueOperate' çš„å‚æ•° 'bufferSize' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_QueueWriteHeadCopy' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥dUINT32 LOS_QueueWriteHeadCopy(UINT32 queueId, void * bufferAddr, UINT32 bufferSize, UINT32 timeout)OsCheckSortLink2/home/jf/codeql/LiteOS/kernel/base/los_sortlink.cOsDeleteSortLinké™æ€æ–¹æ³• 'OsCheckSortLink' çš„å‚æ•° 'listNode' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsDeleteSortLink' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Yvoid OsDeleteSortLink(const SortLinkAttribute * sortLinkHeader, SortLinkList * sortList)kernel/base/los_sortlink.cQvoid OsCheckSortLink(const LOS_DL_LIST * listHead, const LOS_DL_LIST * listNode)'kernel/base/include/los_sortlink_pri.hcall to OsCheckSortLinkOsTaskSuspendCheckOnRun’é™æ€æ–¹æ³• 'OsTaskSuspendCheckOnRun' çš„å‚æ•° 'ret' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskSuspend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥?BOOL OsTaskSuspendCheckOnRun(LosTaskCB * taskCB, UINT32 * ret) call to OsTaskSuspendCheckOnRunOsTaskDeleteCheckOnRuné™æ€æ–¹æ³• 'OsTaskDeleteCheckOnRun' çš„å‚æ•° 'ret' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskDelete' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥>BOOL OsTaskDeleteCheckOnRun(LosTaskCB * taskCB, UINT32 * ret)call to OsTaskDeleteCheckOnRunOsTaskCreateOnlyLOS_TaskCreateOnly“é™æ€æ–¹æ³• 'OsTaskCreateOnly' çš„å‚æ•° 'topStack' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'LOS_TaskCreateOnly' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥IUINT32 LOS_TaskCreateOnly(UINT32 * taskId, TSK_INIT_PARAM_S * initParam)jUINT32 OsTaskCreateOnly(UINT32 * taskId, TSK_INIT_PARAM_S * initParam, void * topStack, BOOL useUsrStack)call to OsTaskCreateOnlyOsMemInfoGetOsMemInfoPrinté™æ€æ–¹æ³• 'OsMemInfoGet' çš„å‚æ•° 'poolStatus' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsMemInfoPrint' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥'void OsMemInfoPrint(const void * pool)IUINT32 OsMemInfoGet(const void * pool, LOS_MEM_POOL_STATUS * poolStatus)%kernel/base/include/los_memory_pri.hcall to OsMemInfoGetConvertTimeout3/home/jf/codeql/LiteOS/lib/huawei_libc/mq/mqueue.cmq_timedreceive‹é™æ€æ–¹æ³• 'ConvertTimeout' çš„å‚æ•° 'ticks' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'mq_timedreceive' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥xssize_t mq_timedreceive(mqd_t personal, char * msg, size_t msgLen, unsigned int * msgPrio, const timespec * absTimeout)lib/huawei_libc/mq/mqueue.cNINT32 ConvertTimeout(long flags, const timespec * absTimeout, UINT64 * ticks)!lib/huawei_libc/include/mqueue.hcall to ConvertTimeoutmq_timedsendˆé™æ€æ–¹æ³• 'ConvertTimeout' çš„å‚æ•° 'ticks' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'mq_timedsend' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥uint mq_timedsend(mqd_t personal, const char * msg, size_t msgLen, unsigned int msgPrio, const timespec * absTimeout)OsSetTimeOfDay3/home/jf/codeql/LiteOS/lib/huawei_libc/time/time.csettimeofday…é™æ€æ–¹æ³• 'OsSetTimeOfDay' çš„å‚æ•° 'tv' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'settimeofday' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥:int settimeofday(const timeval * tv, const timezone * tz)lib/huawei_libc/time/time.c@INT32 OsSetTimeOfDay(const timeval64 * tv, const timezone * tz)lib/libc/include/sys/time.hcall to OsSetTimeOfDayprintf_core5/home/jf/codeql/LiteOS/lib/libc/src/stdio/vfprintf.c	vfprintf~é™æ€æ–¹æ³• 'printf_core' çš„å‚æ•° 'ap' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'vfprintf' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Tint vfprintf(FILE *__restrict__ f, const char *__restrict__ fmt, __isoc_va_list ap)lib/libc/src/stdio/vfprintf.cWint printf_core(FILE * f, const char * fmt, va_list * ap, arg * nl_arg, int * nl_type)lib/libc/include/stdio.hcall to printf_corewprintf_core6/home/jf/codeql/LiteOS/lib/libc/src/stdio/vfwprintf.c
+vfwprintf€é™æ€æ–¹æ³• 'wprintf_core' çš„å‚æ•° 'ap' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'vfwprintf' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Xint vfwprintf(FILE *__restrict__ f, const wchar_t *__restrict__ fmt, __isoc_va_list ap)lib/libc/src/stdio/vfwprintf.c[int wprintf_core(FILE * f, const wchar_t * fmt, va_list * ap, arg * nl_arg, int * nl_type)lib/libc/include/wchar.hcall to wprintf_core	sw_write6/home/jf/codeql/LiteOS/lib/libc/src/stdio/vswprintf.c
+vswprintf{é™æ€æ–¹æ³• 'sw_write' çš„å‚æ•° 's' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'vswprintf' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥eint vswprintf(wchar_t *__restrict__ s, size_t n, const wchar_t *__restrict__ fmt, __isoc_va_list ap)lib/libc/src/stdio/vswprintf.c=size_t sw_write(FILE * f, const unsigned char * s, size_t l)call to sw_writeSecSkipSpaceChar0/home/jf/codeql/LiteOS/lib/libsec/src/input.inl
+SecInputS‰é™æ€æ–¹æ³• 'SecSkipSpaceChar' çš„å‚æ•° 'counter' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Mint SecInputS(SecFileStream * stream, const char * cFormat, va_list argList)lib/libsec/src/input.inl?SecInt SecSkipSpaceChar(SecFileStream * stream, int * counter)lib/libsec/src/secinput.hcall to SecSkipSpaceCharSecGetCharƒé™æ€æ–¹æ³• 'SecGetChar' çš„å‚æ•° 'counter' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥9SecInt SecGetChar(SecFileStream * stream, int * counter)call to SecGetCharSecUnGetChar…é™æ€æ–¹æ³• 'SecUnGetChar' çš„å‚æ•° 'counter' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Dvoid SecUnGetChar(SecInt ch, SecFileStream * stream, int * counter)call to SecUnGetCharSecSkipSpaceFormatŠé™æ€æ–¹æ³• 'SecSkipSpaceFormat' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥9void SecSkipSpaceFormat(const SecUnsignedChar ** format)call to SecSkipSpaceFormatSecDecodeScanFlagSecClearDestBufé™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecClearDestBuf' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Pvoid SecClearDestBuf(const char * buffer, const char * format, va_list argList)Kint SecDecodeScanFlag(const SecUnsignedChar ** format, SecScanSpec * spec)call to SecDecodeScanFlagé™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecClearDestBuf' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‰é™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‡é™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥SecSetupBracketTableŒé™æ€æ–¹æ³• 'SecSetupBracketTable' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Zint SecSetupBracketTable(const SecUnsignedChar ** format, SecBracketTable * bracketTable)call to SecSetupBracketTable’é™æ€æ–¹æ³• 'SecSetupBracketTable' çš„å‚æ•° 'bracketTable' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥SecInputStringŒé™æ€æ–¹æ³• 'SecInputString' çš„å‚æ•° 'bracketTable' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥vint SecInputString(SecFileStream * stream, SecScanSpec * spec, const SecBracketTable * bracketTable, int * doneCount)call to SecInputString‰é™æ€æ–¹æ³• 'SecInputString' çš„å‚æ•° 'doneCount' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥SecAssignFloat‰é™æ€æ–¹æ³• 'SecAssignFloat' çš„å‚æ•° 'floatSpec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Mint SecAssignFloat(const SecFloatSpec * floatSpec, const SecScanSpec * spec)call to SecAssignFloat„é™æ€æ–¹æ³• 'SecAssignFloat' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥SecFreeFloatSpec‹é™æ€æ–¹æ³• 'SecFreeFloatSpec' çš„å‚æ•° 'doneCount' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputS' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Avoid SecFreeFloatSpec(SecFloatSpec * floatSpec, int * doneCount)call to SecFreeFloatSpecSecInputSWŒé™æ€æ–¹æ³• 'SecFreeFloatSpec' çš„å‚æ•° 'doneCount' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Qint SecInputSW(SecFileStream * stream, const wchar_t * cFormat, va_list argList)SecDecodeClearArgé™æ€æ–¹æ³• 'SecDecodeClearArg' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecClearDestBuf' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥<void SecDecodeClearArg(SecScanSpec * spec, va_list argList)call to SecDecodeClearArgSecClearDestBufWé™æ€æ–¹æ³• 'SecDecodeClearArg' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecClearDestBufW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Wvoid SecClearDestBufW(const wchar_t * buffer, const wchar_t * format, va_list argList)Šé™æ€æ–¹æ³• 'SecSkipSpaceChar' çš„å‚æ•° 'counter' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥„é™æ€æ–¹æ³• 'SecGetChar' çš„å‚æ•° 'counter' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥†é™æ€æ–¹æ³• 'SecUnGetChar' çš„å‚æ•° 'counter' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥‹é™æ€æ–¹æ³• 'SecSkipSpaceFormat' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecClearDestBufW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecClearDestBufW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Šé™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥ˆé™æ€æ–¹æ³• 'SecDecodeScanFlag' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'SecSetupBracketTable' çš„å‚æ•° 'format' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥“é™æ€æ–¹æ³• 'SecSetupBracketTable' çš„å‚æ•° 'bracketTable' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥é™æ€æ–¹æ³• 'SecInputString' çš„å‚æ•° 'bracketTable' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Šé™æ€æ–¹æ³• 'SecInputString' çš„å‚æ•° 'doneCount' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Šé™æ€æ–¹æ³• 'SecAssignFloat' çš„å‚æ•° 'floatSpec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥…é™æ€æ–¹æ³• 'SecAssignFloat' çš„å‚æ•° 'spec' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecInputSW' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥
+SecOutput1/home/jf/codeql/LiteOS/lib/libsec/src/output.inlSecVsnprintfImplˆé™æ€æ–¹æ³• 'SecOutput' çš„å‚æ•° 'stream' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecVsnprintfImpl' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Xint SecVsnprintfImpl(char * string, size_t count, const char * format, va_list argList)lib/libsec/src/output.inlRint SecOutput(SecPrintfStream * stream, const SecChar * cFormat, va_list argList)#lib/libsec/src/secureprintoutput.hcall to SecOutputSecVswprintfImplˆé™æ€æ–¹æ³• 'SecOutput' çš„å‚æ•° 'stream' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'SecVswprintfImpl' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥^int SecVswprintfImpl(wchar_t * string, size_t count, const wchar_t * format, va_list argList)updatewindow./home/jf/codeql/LiteOS/lib/zlib/src/inflate.cinflateSetDictionaryŒé™æ€æ–¹æ³• 'updatewindow' çš„å‚æ•° 'end' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'inflateSetDictionary' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Tint inflateSetDictionary(z_streamp strm, const Bytef * dictionary, uInt dictLength)lib/zlib/src/inflate.cGint updatewindow(z_streamp strm, const Bytef * end, unsigned int copy)lib/zlib/include/zlib.hcall to updatewindowbuild_tree,/home/jf/codeql/LiteOS/lib/zlib/src/trees.c_tr_flush_block†é™æ€æ–¹æ³• 'build_tree' çš„å‚æ•° 'desc' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… '_tr_flush_block' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥Ovoid _tr_flush_block(deflate_state * s, charf * buf, ulg stored_len, int last)lib/zlib/src/trees.c5void build_tree(deflate_state * s, tree_desc * desc)lib/zlib/include/deflate.hcall to build_treeShellMsgNameGetAndExec./home/jf/codeql/LiteOS/shell/src/base/shmsg.cShellMsgParse•é™æ€æ–¹æ³• 'ShellMsgNameGetAndExec' çš„å‚æ•° 'cmdParsed' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'ShellMsgParse' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥'UINT32 ShellMsgParse(const void * msg)shell/src/base/shmsg.cVUINT32 ShellMsgNameGetAndExec(CmdParsed * cmdParsed, const CHAR * output, UINT32 len)shell/include/shmsg.hcall to ShellMsgNameGetAndExecOsFormatPrintTime3/home/jf/codeql/LiteOS/shell/src/cmds/date_shell.cOsShellCmdDate‘é™æ€æ–¹æ³• 'OsFormatPrintTime' çš„å‚æ•° 'formatStr' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsShellCmdDate' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥5INT32 OsShellCmdDate(INT32 argc, const CHAR ** argv)shell/src/cmds/date_shell.c0INT32 OsFormatPrintTime(const CHAR * formatStr)call to OsFormatPrintTimeOsDateSetTime‹é™æ€æ–¹æ³• 'OsDateSetTime' çš„å‚æ•° 'timeStr' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡ŒNULLæ£€æŸ¥ï¼Œä¸”è°ƒç”¨è€… 'OsShellCmdDate' ä¹Ÿæœªè¿›è¡ŒNULLæ£€æŸ¥*INT32 OsDateSetTime(const CHAR * timeStr)call to OsDateSetTime¢’#select†static_methodeicaller_nameei	bug_infosfirst_func_infosfirst_func_block_start_lineifirst_func_block_end_lineifirst_func_pathsstaticMethod_func_infos#staticMethod_func_block_start_linei!staticMethod_func_block_end_lineistaticMethod_func_pathscaller_headerfiles
+focusLineinotStaticFuncCallPointeinotStaticFunc_CallPointiÕJ –+–?Ï@KZ““&•¦”¬Õù—š¸Ö˜øÃ…øòZ©©©ÕJ –+–?ËB¤ĞĞ1àöÑùù—š¸Ã˜¡Œ…øò¤õõõÕJ –+–?ÍBß¤©©,îÿª¾ù—š¸Ã˜Ñ…øò¤»»»ÕJ –+–?ŞBÄ¤(Öê	ŸÖù—š¸Ã˜·¡…øò¤ÒÒÒÕJ –+–?âB®
+¤ãã+½
+Îä†ù—š¸Ã˜‚˜…øò¤ÕJ –+–?éBŠ¤ÿÿ#—¦€œù—š¸Ã˜¸¢…øò¤˜˜˜ÕJ –+–?ìBÔ¤ŞŞ(àîßıù—š¸Ã˜£¤…øò¤î	îîÕJ –+–?ìBÔ¤ŞŞ(àîßıù—š¸Ã˜Á¤…øò¤ô	ôôÕJ –+–?ìBÔ¤ŞŞ(àîßıù—š¸Ã˜Ò¤…øò¤ùùùÕJ –+–?£R›°““2ìƒ”Ê®ù—š¸Ó˜¥ò…øò°¼¼%¼ÕJ –+–?Ü“ö„êê%³Ãëø‰ù—š¸¡˜ıƒøò„öööÕJ –+–?ğ—¼Ëøø+ùŠù²¯ù—š¸Æ˜Ãè„øòË°°°ÕJ –+–?ò—àË		,ğ‚‘	Ä	¯ù—š¸Æ˜Œâ„øòËÂ	Â	Â	ÕJ –+–?ö÷¨´’’#áï“Î¤ù—š¸º˜ÇÖƒøò´ÉÉÉÕJ –+–?›øÓ´††#ßí‡¯¤ù—š¸º˜ëÎƒøò´˜	˜!˜ÕJ –+–?›øÓ´††#ßí‡¯¤ù—š¸º˜Ïƒøò´	!ÕJ –+–?›øÓ´††#ßí‡¯¤ù—š¸º˜‰Ğƒøò´£	£!£ÕJ –+–?›øÓ´††#ßí‡¯¤ù—š¸º˜œĞƒøò´¨¨¨ÕJ –+–?Ş¯’„··+¦¼¹Í‰ù—š¸³˜³œƒøò„ËËËÕJ –+–?ÈÙ×æıı&•¦ ş§Ì ù—š¸ä ˜ç¿„øòæ	ÕJ –+–?ÈÙ×æıı&•¦ ş§Ì ù—š¸ä ˜œÁ„øòæ¤¤¤ÕJ –+–?Àâÿ ´øø#‹!™"ú¤ù—š¸ú"˜Ñ×ƒøò´ƒƒƒÕJ –+–?‰˜œ#¨#€€#Õ#ã$®ˆ%ù—š¸%˜­‘„øò¨#£	£!£ÕJ –+–?‰˜œ#¨#€€#Õ#ã$®ˆ%ù—š¸%˜Ó‘„øò¨#¬¬¬ÕJ –+–?¨™·%¨#¼¼#Ã%Ñ&½şˆ%ù—š¸%˜¨”„øò¨#òòòÕJ –+–?¨™·%¨#¼¼#Ã%Ñ&½şˆ%ù—š¸%˜û”„øò¨#üüüÕJ –+–?Ìš†'¨#——*”'¤(˜ºˆ%ù—š¸%˜À–„øò¨#¶¶¶ÕJ –+–?İ¨Ë(æúú'Û(í)û Ì ù—š¸ä ˜·„øòæŠ	ŠŠÕJ –+–?İ¨Ë(æúú'Û(í)û Ì ù—š¸ä ˜¶¸„øòæÕJ –+–?Ù©”*æÑÑ(¥*¸+ÒøÌ ù—š¸ä ˜€º„øòæå	ååÕJ –+–?Ù©”*æÑÑ(¥*¸+ÒøÌ ù—š¸ä ˜è»„øòæöööÕJ –+–?Òªï+æ©©%ı+-ªÏÌ ù—š¸ä ˜ô¼„øòæ¹	¹¹ÕJ –+–?Òªï+æ©©%ı+-ªÏÌ ù—š¸ä ˜Ø¾„øòæÌÌÌÕJ –+–?Öö²-Å-İİ„.™/Şüğ/ù—š¸˜0˜‡øòÅ-ùùùâJ³0Ó+Ó8‹RÂ0Ëää&Î0Õ1å¯õ1ÔÚ¸ÓÖ€ù„ø2ËğğğâJ³0Ó+Ó8ª®´2æÔÔ!À2Ç3Õ’Ì õ1ÔÚ¸Ú3ÖÇÆ„ø2æå	ååâJ³0Ó+Ó8ª®´2æÔÔ!À2Ç3Õ’Ì õ1ÔÚ¸Ú3ÖƒÈ„ø2æâJ³0Ó+Ó8ª®´2æÔÔ!À2Ç3Õ’Ì õ1ÔÚ¸Ú3Ö²È„ø2æ‘‘‘ïJş3ø+ø:Ï@KZ““&4¦”¬Õ›5ùü¸Öû³Ã…ø×5ZïJş3ø+ø:Ï@KZ““&ğ5¦”¬Õ›5ùü¸Öú³Ã…ø×5ZïJş3ø+ø:ËB¤ĞĞ1ÿ6öÑù›5ùü¸ÃûÑŠ…ø×5¤ßßßïJş3ø+ø:ËB¤ĞĞ18öÑù›5ùü¸ÃúÑŠ…ø×5¤ßßßïJş3ø+ø:ÍBß¤©©,¤9ÿª¾›5ùü¸ÃûÂ…ø×5¤¹¹¹ïJş3ø+ø:ÍBß¤©©,°:ÿª¾›5ùü¸ÃúÂ…ø×5¤¹¹¹ïJş3ø+ø:ŞBÄ¤(¿;ê	ŸÖ›5ùü¸Ãû† …ø×5¤¬¬¬ïJş3ø+ø:ŞBÄ¤(Î<ê	ŸÖ›5ùü¸Ãú† …ø×5¤¬¬¬ïJş3ø+ø:âB®
+¤ãã+à=Îä†›5ùü¸Ãûà—…ø×5¤÷÷÷ïJş3ø+ø:âB®
+¤ãã+ì>Îä†›5ùü¸Ãúà—…ø×5¤÷÷÷ïJş3ø+ø:éBŠ¤ÿÿ#û?¦€œ›5ùü¸Ãûş¡…ø×5¤ŒŒŒïJş3ø+ø:éBŠ¤ÿÿ#…A¦€œ›5ùü¸Ãúş¡…ø×5¤ŒŒŒïJş3ø+ø:ìBÔ¤ŞŞ(’Bîßı›5ùü¸Ãû–¤…ø×5¤ìììïJş3ø+ø:ìBÔ¤ŞŞ(›Cîßı›5ùü¸Ãú–¤…ø×5¤ìììïJş3ø+ø:£R›°““2§Dƒ”Ê®›5ùü¸Óûôñ…ø×5°««#«ïJş3ø+ø:£R›°““2¹Eƒ”Ê®›5ùü¸Óúôñ…ø×5°««#«ïJş3ø+ø:Ü“ö„êê%ÎFÃëø‰›5ùü¸¡ûîƒø×5„ôôôïJş3ø+ø:Ü“ö„êê%ÙGÃëø‰›5ùü¸¡úîƒø×5„ôôôïJş3ø+ø:ğ—¼Ëøø+çHŠù²¯›5ùü¸Æû…ç„ø×5ËˆˆˆïJş3ø+ø:ğ—¼Ëøø+óIŠù²¯›5ùü¸Æú…ç„ø×5ËˆˆˆïJş3ø+ø:ò—àË		,‚K‚‘	Ä	¯›5ùü¸ÆûĞà„ø×5Ë¡	¡	¡	ïJş3ø+ø:ò—àË		,L‚‘	Ä	¯›5ùü¸ÆúĞà„ø×5Ë¡	¡	¡	ïJş3ø+ø:ö÷¨´’’#ŸMï“Î¤›5ùü¸ºûŠÕƒø×5´§§§ïJş3ø+ø:ö÷¨´’’#¨Nï“Î¤›5ùü¸ºúŠÕƒø×5´§§§ïJş3ø+ø:›øÓ´††#´Oí‡¯¤›5ùü¸ºûÔÎƒø×5´”””ïJş3ø+ø:›øÓ´††#½Pí‡¯¤›5ùü¸ºúÔÎƒø×5´”””ïJş3ø+ø:Ş¯’„··+ÉQ¼¹Í‰›5ùü¸³ûœƒø×5„ÂÂÂïJş3ø+ø:Ş¯’„··+ÚR¼¹Í‰›5ùü¸³úœƒø×5„ÂÂÂïJş3ø+ø:ÈÙ×æıı&îS¦ ş§Ì ›5ùü¸ä ûÃ¿„ø×5æˆˆˆïJş3ø+ø:ÈÙ×æıı&úT¦ ş§Ì ›5ùü¸ä úÃ¿„ø×5æˆˆˆïJş3ø+ø:Àâÿ ´øø#‰V™"ú¤›5ùü¸ú"ûØ×ƒø×5´„„„ïJş3ø+ø:‰˜œ#¨#€€#’Wã$®ˆ%›5ùü¸%û‚„ø×5¨#ïJş3ø+ø:‰˜œ#¨#€€#›Xã$®ˆ%›5ùü¸%ú‚„ø×5¨#ïJş3ø+ø:¨™·%¨#¼¼#§YÑ&½şˆ%›5ùü¸%ûµ“„ø×5¨#×××ïJş3ø+ø:¨™·%¨#¼¼#§YÑ&½şˆ%›5ùü¸%û®”„ø×5¨#óóóïJş3ø+ø:¨™·%¨#¼¼#°ZÑ&½şˆ%›5ùü¸%úµ“„ø×5¨#×××ïJş3ø+ø:¨™·%¨#¼¼#°ZÑ&½şˆ%›5ùü¸%ú®”„ø×5¨#óóóïJş3ø+ø:Ìš†'¨#——*¼[¤(˜ºˆ%›5ùü¸%û§•„ø×5¨#¢¢¢ïJş3ø+ø:Ìš†'¨#——*Ç\¤(˜ºˆ%›5ùü¸%ú§•„ø×5¨#¢¢¢ïJş3ø+ø:İ¨Ë(æúú'Õ]í)û Ì ›5ùü¸ä ûİ¶„ø×5æ………ïJş3ø+ø:İ¨Ë(æúú'â^í)û Ì ›5ùü¸ä úİ¶„ø×5æ………ïJş3ø+ø:Ù©”*æÑÑ(ò_¸+ÒøÌ ›5ùü¸ä ûÜ¹„ø×5æàààïJş3ø+ø:Ù©”*æÑÑ(€a¸+ÒøÌ ›5ùü¸ä úÜ¹„ø×5æàààïJş3ø+ø:Òªï+æ©©%‘b-ªÏÌ ›5ùü¸ä ûĞ¼„ø×5æ´´´ïJş3ø+ø:Òªï+æ©©%œc-ªÏÌ ›5ùü¸ä úĞ¼„ø×5æ´´´ïJş3ø+ø:Öö²-Å-İİªd™/Şüğ/›5ùü¸˜0ûï€‡ø×5Å-õõõïJş3ø+ø:Öö²-Å-İİºe™/Şüğ/›5ùü¸˜0úï€‡ø×5Å-õõõ‚KÍf‰+‰6ª®´2æÔÔ!ÚfÇ3Õ’Ì ßgŠ•¸Ú3“ÀÆ„ø…hæâââ‚KÍf‰+‰6ª®´2æÔÔ!ÚfÇ3Õ’Ì ßgŠ•¸Ú3“ŒÈ„ø…hæ††† ¾šh¥h!!ñº÷h¥hÀÀ†ijÁÕ°jëj"5°j¥k&ç£€øàk¥hÎÎÎ ¾šh¥h!!ñº÷h¥hÀÀ†ijÁÕ°jëj"5°j¥k(ç£€øàk¥hÎÎÎ ¾šh¥h!!÷ºók¥hÓÓƒl‹mÔü°jëj"5°j¥k&ÿ¦€øàk¥hæææ ¾šh¥h!!÷ºók¥hÓÓƒl‹mÔü°jëj"5°j¥k(ÿ¦€øàk¥hæææ ¾šh¥h!!€»Ém¥h››âmónÈ°jëj"5°j¥k&¼¨€øàk¥h°°° ¾šh¥h!!€»Ém¥h››âmónÈ°jëj"5°j¥k(¼¨€øàk¥h°°° ¾šh¥h!!¶»úo¥hÿÿ†pŠq€½°jëj"5°j¥k&Š¥€øàk¥hššš ¾šh¥h!!¶»úo¥hÿÿ†pŠq€½°jëj"5°j¥k(Š¥€øàk¥hššš ¾šh¥h!!Í»Ùq¥h²²ğqÿr³æ°jëj"5°j¥k&ü¬€øàk¥hÊÊÊ ¾šh¥h!!Í»Ùq¥h²²ğqÿr³æ°jëj"5°j¥k(ü¬€øàk¥hÊÊÊ ¾šh¥h!!­Æäs¥h„„	êsçt…á°jëj"5°ju&Ö°€øàk¥h°°° ¾šh¥h!!­Æäs¥h„„	êsçt…á°jëj"5°ju&Â±€øàk¥hÅÅÅ ¾šh¥h!!­Æäs¥h„„	êsçt…á°jëj"5°ju(Ö°€øàk¥h°°° ¾šh¥h!!­Æäs¥h„„	êsçt…á°jëj"5°ju(Â±€øàk¥hÅÅÅ ¾šh¥h!!îÉãu¥h××íuïvØï°jëj"5°ju&˜³€øàk¥hè"è+è ¾šh¥h!!îÉãu¥h××íuïvØï°jëj"5°ju(˜³€øàk¥hè"è+èÏ¨w—wŠŠÌ*Õw—w¦¦àwâx§ªŸyÆy‹šŸyzŒş–ƒøz—w¨¨¨ó±¯z„~ ~-Ş¯’„··+¾z¼¹Í‰Ğ{€§‰³œ¦œƒøÇ|„ÉÉÉó±¯z„~ ~-Ş¯’„··+¾z¼¹Í‰Ğ{€§‰³¦œƒøÇ|„ÉÉÉ‚‹Ş|í|ÔÔ¸¨œ}í|¶¶*¯}Ã~ºÅ£»Õ’£­€ßí÷ƒøÈ€í|ÄÄÄ‚‹Ş|í|ÔÔ¸¨œ}í|¶¶*¯}Ã~ºÅ£»Õ’£­€€í÷ƒøÈ€í|ÄÄÄ‚‹Ş|í|ÔÔ›ÿß€í|¥¥.ö€‚©´£»Õ’£­€ß§øƒøÈ€í|³³³‚‹Ş|í|ÔÔ›ÿß€í|¥¥.ö€‚©´£»Õ’£­€€§øƒøÈ€í|³³³ê¢ò‚‚ƒnn,Ôœ´ƒ‚ƒ~~&ÅƒÖ„¯…Ê…o|¯…›†pä¥„øÂ†‚ƒˆˆˆê¢ò‚‚ƒnn,Ôœ´ƒ‚ƒ~~&ÅƒÖ„¯…Ê…o|¯…›†sä¥„øÂ†‚ƒˆˆˆ±ÃÚ†Ëó#ó9ò—àË		,ò†‚‘	Ä	¯…ˆô	¯Æö×á„øÄˆË®	
+®	 ®	±ÃÚ†Ëó#ó9ò—àË		,ò†‚‘	Ä	¯…ˆô	¯Æƒ	×á„øÄˆË®	
+®	 ®	éÅäˆË‹#‹8ğ—¼Ëøø+ûˆŠù²¯ŒŠŒ¯¯ÆÒç„øÊŠË
+éÅäˆË‹#‹8ğ—¼Ëøø+ûˆŠù²¯ŒŠŒ¯¯ÆšÒç„øÊŠË
+éÅäˆË‹#‹8ğ—¼Ëøø+ûˆŠù²¯ŒŠŒ¯¯Æ¡Òç„øÊŠË
+úÆéŠË÷÷û—úŠËåå/‹¡Œæè¯êŒøµ¯Æ˜ìè„øÔËçççúÆéŠË÷÷û—úŠËåå/‹¡Œæè¯êŒøµ¯Æ™ìè„øÔËçççúÆéŠË÷÷û—úŠËåå/‹¡Œæè¯êŒøµ¯ÆŸìè„øÔËçççúÆéŠË÷÷û—úŠËåå/‹¡Œæè¯êŒøµ¯Æ ìè„øÔËççç‚åí¤í	í	ÂMú¤˜
+˜
+‰—™
+µ
+¾î	–
+‡Œ
+ªª…ø¬¤
+	
+
+‚åí¤í	í	ÂMú¤˜
+˜
+‰—™
+µ
+¾î	–
+‡
+ªª…ø¬¤
+	
+
+‚åí¤í	í	ÂMú¤˜
+˜
+‰—™
+µ
+¾î	–
+‡
+ªª…ø¬¤
+	
+
+‚åí¤í	í	ÂMú¤˜
+˜
+‰—™
+µ
+¾î	–
+‡
+ªª…ø¬¤
+	
+
+‚åí¤í	í	ÂMú¤˜
+˜
+‰—™
+µ
+¾î	–
+‡
+ªª…ø¬¤
+	
+
+‚åí¤í	í	ÂMú¤˜
+˜
+‰—™
+µ
+¾î	–
+‡’
+ªª…ø¬¤
+	
+
+’ÂÁĞŸŸó¼ƒ‘Ğù	ù“‘Ÿ’û¯—“³“ ²—“”¢ñ®†ø¢”Ğœ	œœ’ÂÁĞŸŸó¼ƒ‘Ğù	ù“‘Ÿ’û¯—“³“ ²—“”§ñ®†ø¢”Ğœ	œœ’ÂÁĞŸŸó¼ƒ‘Ğù	ù“‘Ÿ’û¯—“³“ ²—“”°ñ®†ø¢”Ğœ	œœ’ÂÁĞŸŸ…½¹”ĞÂÂÆ”Ï•Ä÷—“³“ ²—“”¢Ş°†ø¢”Ğæ	ææ’ÂÁĞŸŸ…½¹”ĞÂÂÆ”Ï•Ä÷—“³“ ²—“”§Ş°†ø¢”Ğæ	ææ’ÂÁĞŸŸ…½¹”ĞÂÂÆ”Ï•Ä÷—“³“ ²—“”°Ş°†ø¢”Ğæ	ææ¢Ÿ	Ä–Ó–€€Š	†—Ó–  “—™˜¡¬Ó˜ï˜Ó˜¯™‹Â‡øË™Ó–«««¢Ÿ	Ä–Ó–€€Š	†—Ó–  “—™˜¡¬Ó˜ï˜Ó˜¯™ŒÂ‡øË™Ó–«««–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœî™ªøŒî™¥¥¥–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœî”«øŒî™´´´–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœû™ªøŒî™¥¥¥–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœû”«øŒî™´´´–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœ–™ªøŒî™¥¥¥–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœ–”«øŒî™´´´–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœ™ªøŒî™¥¥¥–µâ™î™¸¸ós£šî™šš¬šª››Áş›œœ¹˜ş›óœ”«øŒî™´´´¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ÈÈìøÙ ­ŞŞŞ¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ÈíøÙ ­ççç¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ÕÈìøÙ ­ŞŞŞ¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ÕíøÙ ­ççç¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ğÈìøÙ ­ŞŞŞ¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ğíøÙ ­ççç¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ÇÈìøÙ ­ŞŞŞ¸ß ­’’Áªã­ÔÔíîÕíÆŸåŸ“ÒÆŸÀ ÇíøÙ ­çççÍúî ÷ ¼ª­¡÷ %%·¡²¢&<—£¶£#—£À Å—øó£÷ ::	:Íúî ÷ ¼ª­¡÷ %%·¡²¢&<—£¶£#—£À Å—øó£÷ ::	:Íúî ÷ ¼ª­¡÷ %%·¡²¢&<—£¶£#—£À Å—øó£÷ ::	:È’„¤•¤©©&úÅ¤•¤  Ï¤Ù¥¢˜¦¦¿¦ª³¦¦ş¦­Ğ‘ø˜§•¤··&·È’„¤•¤©©&úÅ¤•¤  Ï¤Ù¥¢˜¦¦¿¦ª³¦¦ş¦­ªÑ‘ø˜§•¤ãã*ãã’±§•¤íí úÅ¤•¤  ¼§Ù¥¢˜¦¦À¨îÿ¦¦ş¦ï£Ğ‘øù¨•¤ÀÀ Àã’±§•¤íí úÅ¤•¤  ¼§Ù¥¢˜¦¦À¨îÿ¦¦ş¦ïµÑ‘øù¨•¤åå$åõ’Œ©•¤ úÅ¤•¤  ™©Ù¥¢˜¦¦ŸªŸ¤¦¦ş¦ ‰Ğ‘øãª•¤ºººõ’Œ©•¤ úÅ¤•¤  ™©Ù¥¢˜¦¦ŸªŸ¤¦¦ş¦ µĞ‘øãª•¤ÂÂÂõ’Œ©•¤ úÅ¤•¤  ™©Ù¥¢˜¦¦ŸªŸ¤¦¦ş¦ íÑ‘øãª•¤ùùùõ’Œ©•¤ úÅ¤•¤  ™©Ù¥¢˜¦¦ŸªŸ¤¦¦ş¦ ÓÓ‘øãª•¤¼¼¼õ’Œ©•¤ úÅ¤•¤  ™©Ù¥¢˜¦¦ŸªŸ¤¦¦ş¦ ÙÔ‘øãª•¤İİİõ’Œ©•¤ úÅ¤•¤  ™©Ù¥¢˜¦¦ŸªŸ¤¦¦ş¦ ²Õ‘øãª•¤÷÷ ÷Ò—øª•¤ş
+ş
+&úÅ¤•¤  ‹«Ù¥¢˜¦¦–¬ÿ
+…¦¦ş¦€’Ğ‘øÏ¬•¤»»»Ò—øª•¤ş
+ş
+&úÅ¤•¤  ‹«Ù¥¢˜¦¦–¬ÿ
+…¦¦ş¦„’Ğ‘øÏ¬•¤»»»˜ê¬•¤$îü¬•¤ğğŒ­œ®ò¦¦ì®‘Ÿ¦¦ş¦’êì‘ø·¯•¤€	€€˜ê¬•¤$îü¬•¤ğğŒ­œ®ò¦¦ì®‘Ÿ¦¦ş¦êì‘ø·¯•¤€	€€˜ê¬•¤$îü¬•¤ğğÑ¯œ®ò¦¦ì®‘Ÿ¦¦ş¦˜êì‘ø·¯•¤€	€€˜ê¬•¤$îü¬•¤ğğÑ¯œ®ò¦¦ì®‘Ÿ¦¦ş¦›êì‘ø·¯•¤€	€€˜ê¬•¤$úÅ¤•¤  ß°Ù¥¢˜¦¦ì®‘Ÿ¦¦ş¦’ÉĞ‘ø·¯•¤ÑÑÑ˜ê¬•¤$úÅ¤•¤  ß°Ù¥¢˜¦¦ì®‘Ÿ¦¦ş¦ÉĞ‘ø·¯•¤ÑÑÑ˜ê¬•¤$úÅ¤•¤  é±Ù¥¢˜¦¦ì®‘Ÿ¦¦ş¦˜ÉĞ‘ø·¯•¤ÑÑÑ˜ê¬•¤$úÅ¤•¤  é±Ù¥¢˜¦¦ì®‘Ÿ¦¦ş¦›ÉĞ‘ø·¯•¤ÑÑÑÛ™ñ²•¤ÉÉ'úÅ¤•¤  †³Ù¥¢˜¦¦“´Êú¦¦ş¦Ë„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  †³Ù¥¢˜¦¦“´Êú¦¦ş¦ø„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦Ô„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦×„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦Ü„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦ä„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦ê„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦ñ„Ó‘øí´•¤››,›Û™ñ²•¤ÉÉ'úÅ¤•¤  ŠµÙ¥¢˜¦¦“´Êú¦¦ş¦ò„Ó‘øí´•¤››,›‡š¶•¤½½!úÅ¤•¤  ¬¶Ù¥¢˜¦¦¹·¿ø¦¦ş¦Í¨Ó‘ø¯¸•¤ªª"ª‡š¶•¤½½!úÅ¤•¤  Æ¸Ù¥¢˜¦¦¹·¿ø¦¦ş¦õ¨Ó‘ø¯¸•¤ªª"ª×›Ğ¹•¤şş!úÅ¤•¤  ß¹Ù¥¢˜¦¦éºÿ…¦¦ş¦ƒ“Õ‘ø¶»•¤êê&ê×›Ğ¹•¤şş!úÅ¤•¤  Í»Ù¥¢˜¦¦éºÿ…¦¦ş¦ƒ“Õ‘ø¶»•¤êê&ê›œÒ¼•¤’’$úÅ¤•¤  ã¼Ù¥¢˜¦¦ï½“¢¦¦ş¦–×Õ‘ø°¾•¤‰‰‰›œÒ¼•¤’’$úÅ¤•¤  ã¼Ù¥¢˜¦¦ï½“¢¦¦ş¦œ×Õ‘ø°¾•¤‰‰‰›œÒ¼•¤’’$òÇÉ¾•¤››Ô¾á¿¢˜¦¦ï½“¢¦¦ş¦–è’’ø°¾•¤‰‰‰›œÒ¼•¤’’$òÇÉ¾•¤››Ô¾á¿¢˜¦¦ï½“¢¦¦ş¦œè’’ø°¾•¤‰‰‰Ğ­²À•¤ÓÓ%îü¬•¤ğğÄÀœ®ò¦¦ÒÁÔå¦¦ş¦ŞŸí‘øÂ•¤–––Ğ­²À•¤ÓÓ%îü¬•¤ğğÄÀœ®ò¦¦ÒÁÔå¦¦ş¦áŸí‘øÂ•¤–––Ğ­²À•¤ÓÓ%æÇ¨Â•¤ëë¹ÂÈÃò¦¦ÒÁÔå¦¦ş¦Ş“ª’øÂ•¤–––Ğ­²À•¤ÓÓ%æÇ¨Â•¤ëë¹ÂÈÃò¦¦ÒÁÔå¦¦ş¦á“ª’øÂ•¤–––¿É„¤•¤©©&òÇÉ¾•¤››ŸÄá¿¢˜¦¦¿¦ª³¦¦ş¦­‡’ø˜§•¤··&·¿É„¤•¤©©&òÇÉ¾•¤››ŸÄá¿¢˜¦¦¿¦ª³¦¦ş¦­°’ø˜§•¤ãã*ãÍÉ±§•¤íí òÇÉ¾•¤››ªÅá¿¢˜¦¦À¨îÿ¦¦ş¦ï©’øù¨•¤ÀÀ ÀÍÉ±§•¤íí òÇÉ¾•¤››ªÅá¿¢˜¦¦À¨îÿ¦¦ş¦ï»’øù¨•¤åå$åĞÉŒ©•¤ òÇÉ¾•¤››¯Æá¿¢˜¦¦ŸªŸ¤¦¦ş¦ ’øãª•¤ºººĞÉŒ©•¤ òÇÉ¾•¤››¯Æá¿¢˜¦¦ŸªŸ¤¦¦ş¦ »’øãª•¤ÂÂÂĞÉŒ©•¤ òÇÉ¾•¤››¯Æá¿¢˜¦¦ŸªŸ¤¦¦ş¦ ï’øãª•¤ùùùĞÉŒ©•¤ òÇÉ¾•¤››¯Æá¿¢˜¦¦ŸªŸ¤¦¦ş¦ à’øãª•¤¼¼¼ĞÉŒ©•¤ òÇÉ¾•¤››¯Æá¿¢˜¦¦ŸªŸ¤¦¦ş¦ æ‘’øãª•¤İİİĞÉŒ©•¤ òÇÉ¾•¤››¯Æá¿¢˜¦¦ŸªŸ¤¦¦ş¦ ¿’’øãª•¤÷÷ ÷½Êøª•¤ş
+ş
+&òÇÉ¾•¤››¶Çá¿¢˜¦¦–¬ÿ
+…¦¦ş¦€˜’øÏ¬•¤»»»½Êøª•¤ş
+ş
+&òÇÉ¾•¤››¶Çá¿¢˜¦¦–¬ÿ
+…¦¦ş¦„˜’øÏ¬•¤»»»ÇÊê¬•¤$æÇ¨Â•¤ëëÂÈÈÃò¦¦ì®‘Ÿ¦¦ş¦’Ş©’ø·¯•¤€	€€ÇÊê¬•¤$æÇ¨Â•¤ëëÂÈÈÃò¦¦ì®‘Ÿ¦¦ş¦Ş©’ø·¯•¤€	€€ÇÊê¬•¤$æÇ¨Â•¤ëëÓÉÈÃò¦¦ì®‘Ÿ¦¦ş¦˜Ş©’ø·¯•¤€	€€ÇÊê¬•¤$æÇ¨Â•¤ëëÓÉÈÃò¦¦ì®‘Ÿ¦¦ş¦›Ş©’ø·¯•¤€	€€ÇÊê¬•¤$òÇÉ¾•¤››âÊá¿¢˜¦¦ì®‘Ÿ¦¦ş¦’Ï’ø·¯•¤ÑÑÑÇÊê¬•¤$òÇÉ¾•¤››âÊá¿¢˜¦¦ì®‘Ÿ¦¦ş¦Ï’ø·¯•¤ÑÑÑÇÊê¬•¤$òÇÉ¾•¤››íËá¿¢˜¦¦ì®‘Ÿ¦¦ş¦˜Ï’ø·¯•¤ÑÑÑÇÊê¬•¤$òÇÉ¾•¤››íËá¿¢˜¦¦ì®‘Ÿ¦¦ş¦›Ï’ø·¯•¤ÑÑÑåÊñ²•¤ÉÉ'òÇÉ¾•¤››öÌá¿¢˜¦¦“´Êú¦¦ş¦Ë‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››öÌá¿¢˜¦¦“´Êú¦¦ş¦ø‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦Ô‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦×‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦Ü‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦ä‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦ê‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦ñ‘’øí´•¤››,›åÊñ²•¤ÉÉ'òÇÉ¾•¤››„Îá¿¢˜¦¦“´Êú¦¦ş¦ò‘’øí´•¤››,›îÊ¶•¤½½!òÇÉ¾•¤››˜Ïá¿¢˜¦¦¹·¿ø¦¦ş¦Íµ’ø¯¸•¤ªª"ªîÊ¶•¤½½!òÇÉ¾•¤››¦Ğá¿¢˜¦¦¹·¿ø¦¦ş¦õµ’ø¯¸•¤ªª"ªşÊĞ¹•¤şş!òÇÉ¾•¤››±Ñá¿¢˜¦¦éºÿ…¦¦ş¦ ’’ø¶»•¤êê&êşÊĞ¹•¤şş!òÇÉ¾•¤››¼Òá¿¢˜¦¦éºÿ…¦¦ş¦ ’’ø¶»•¤êê&ê¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖ×Ï¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖ†Ï¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖ»Ï¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖ÷Ï¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖøÏ¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖùÏ¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖúÏ¿’øşÖÌÓ©©©¡×ÂÓÌÓ¶¶ÔıÓÌÓ  Ô—Õ¢¶ïÕ‰Ö·‰ïÕÛÖûÏ¿’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖ×“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖ†“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖ»“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖ÷“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖø“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖù“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖú“í’øşÖÌÓ©©©˜ƒÂÓÌÓ¶¶Š‚×ÌÓ¡×ªØ¢¶ïÕ‰Ö·‰ïÕÛÖû“í’øşÖÌÓ©©©íæˆÙ•ÙŒŒ®±ÃÙ•Ù¢
+¢
+ ØÙåÚ¦
+Ã
+¹ÛĞÛ¼¹Û—Ü§—½•ø¯Ü•Ù»
+»
+»
+íæˆÙ•ÙŒŒ®±ÃÙ•Ù¢
+¢
+ ØÙåÚ¦
+Ã
+¹ÛĞÛ¼¹Û—Ü®—½•ø¯Ü•Ù»
+»
+»
+íæˆÙ•ÙŒŒ®±ÃÙ•Ù¢
+¢
+ ØÙåÚ¦
+Ã
+¹ÛĞÛ¼¹Û—Ü±—½•ø¯Ü•Ù»
+»
+»
+ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßëĞ––øÆßÏÜ 	  ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßëÚ––øÆßÏÜ¤	¤¤ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßìĞ––øÆßÏÜ 	  ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßìÚ––øÆßÏÜ¤	¤¤ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßíĞ––øÆßÏÜ 	  ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßíÚ––øÆßÏÜ¤	¤¤ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßĞ––øÆßÏÜ 	  ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßÚ––øÆßÏÜ¤	¤¤ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßµĞ––øÆßÏÜ 	  ø—ÄÜÏÜççÅÏûÜÏÜ"‹İ’Ş”ğáŞöŞê¹áŞ«ßµÚ––øÆßÏÜ¤	¤¤”åÙßğßşş$’ààğß¨¨+¬àÂá©Èéá€âÿ¦éáÖâÜ‹—øìâğßÂÂ Â”åÙßğßşş$’ààğß¨¨+¬àÂá©Èéá€âÿ¦éáÖâ¢Ü‹—øìâğßÂÂ Âˆò‹ãã««¼ñĞãã„„ßãñä…§¦åÂå¬Å¦åu±Ğ¨—øòåã––$–ˆò‹ãã««¼ñĞãã„„ßãñä…§¦åÂå¬Å¦åu¾Ğ¨—øòåã––$–œòŒæãÇÇ¼ñĞãã„„šæñä…§¦å¦çÈæ¦åuÕé¨—øĞçãœœ œ‰÷ ---
+run:
+  queries:
+   -
+    pack: getting-started/codeql-extra-queries-cpp#2
+    relativeQueryPath: over/queryStaticFuncNullRef2.ql
+    relativeBqrsPath: getting-started/codeql-extra-queries-cpp/over/queryStaticFuncNullRef2.bqrs
+    metadata: {}
+  extensionPacks: []
+  packs:
+    codeql/util#1:
+      name: codeql/util
+      version: 2.0.20
+      isLibrary: true
+      isExtensionPack: false
+      localPath: file:///C:/Users/36132/.codeql/packages/codeql/util/2.0.20/
+      localPackDefinitionFile: file:///C:/Users/36132/.codeql/packages/codeql/util/2.0.20/qlpack.yml
+      headSha: aa3000df1310b332ba1c84afec3bacb0aeb4dbbd
+      runDataExtensions: []
+    getting-started/codeql-extra-queries-cpp#2:
+      name: getting-started/codeql-extra-queries-cpp
+      version: 1.0.0
+      isLibrary: false
+      isExtensionPack: false
+      localPath: file:///C:/Users/36132/Desktop/ä¿¡å·¥æ‰€ç ”ç©¶/liteOSæ–‡æ¡£/dadapreprogress/codeql-custom-queries-cpp/
+      localPackDefinitionFile: file:///C:/Users/36132/Desktop/ä¿¡å·¥æ‰€ç ”ç©¶/liteOSæ–‡æ¡£/dadapreprogress/codeql-custom-queries-cpp/codeql-pack.yml
+      runDataExtensions:
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Boost.Asio.model.yml
+        index: 0
+        firstRowId: 0
+        rowCount: 6
+        locations:
+          lineNumbers: A=7+1*5
+          columnNumbers: A=9*6
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Boost.Asio.model.yml
+        index: 1
+        firstRowId: 6
+        rowCount: 4
+        locations:
+          lineNumbers: A=17+1*3
+          columnNumbers: A=9*4
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Boost.Asio.model.yml
+        index: 2
+        firstRowId: 10
+        rowCount: 1
+        locations:
+          lineNumbers: A=25
+          columnNumbers: A=9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CA2CAEX.model.yml
+        index: 0
+        firstRowId: 11
+        rowCount: 13
+        locations:
+          lineNumbers: A=6+1*12
+          columnNumbers: A=9*13
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlArray.model.yml
+        index: 0
+        firstRowId: 24
+        rowCount: 10
+        locations:
+          lineNumbers: A=6+1*9
+          columnNumbers: A=9*10
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlFile.model.yml
+        index: 0
+        firstRowId: 34
+        rowCount: 4
+        locations:
+          lineNumbers: A=6+1*3
+          columnNumbers: A=9*4
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlFileMappingBase.model.yml
+        index: 0
+        firstRowId: 38
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlList.model.yml
+        index: 0
+        firstRowId: 47
+        rowCount: 10
+        locations:
+          lineNumbers: A=6+1*9
+          columnNumbers: A=9*10
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlTemporaryFile.model.yml
+        index: 0
+        firstRowId: 57
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CComBSTR.model.yml
+        index: 0
+        firstRowId: 60
+        rowCount: 28
+        locations:
+          lineNumbers: A=6+1*27
+          columnNumbers: A=9*28
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CComSafeArray.model.yml
+        index: 0
+        firstRowId: 88
+        rowCount: 21
+        locations:
+          lineNumbers: A=6+1*20
+          columnNumbers: A=9*21
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CPathT.model.yml
+        index: 0
+        firstRowId: 109
+        rowCount: 15
+        locations:
+          lineNumbers: A=6+1*10+4+1*3
+          columnNumbers: A=9*15
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CRegKey.model.yml
+        index: 0
+        firstRowId: 124
+        rowCount: 15
+        locations:
+          lineNumbers: A=6+1*14
+          columnNumbers: A=9*15
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CSimpleArray.model.yml
+        index: 0
+        firstRowId: 139
+        rowCount: 7
+        locations:
+          lineNumbers: A=6+1*6
+          columnNumbers: A=9*7
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CSimpleMap.model.yml
+        index: 0
+        firstRowId: 146
+        rowCount: 8
+        locations:
+          lineNumbers: A=6+1*7
+          columnNumbers: A=9*8
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CSimpleStringT.model.yml
+        index: 0
+        firstRowId: 154
+        rowCount: 37
+        locations:
+          lineNumbers: A=6+1*36
+          columnNumbers: A=9*37
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CStrBufT.model.yml
+        index: 0
+        firstRowId: 191
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CStringData.model.yml
+        index: 0
+        firstRowId: 194
+        rowCount: 1
+        locations:
+          lineNumbers: A=6
+          columnNumbers: A=9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CStringT.model.yml
+        index: 0
+        firstRowId: 195
+        rowCount: 113
+        locations:
+          lineNumbers: A=6+1*112
+          columnNumbers: A=9*113
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CUrl.model.yml
+        index: 0
+        firstRowId: 308
+        rowCount: 17
+        locations:
+          lineNumbers: A=6+1*16
+          columnNumbers: A=9*17
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/ComPtr.model.yml
+        index: 0
+        firstRowId: 325
+        rowCount: 26
+        locations:
+          lineNumbers: A=6+1*25
+          columnNumbers: A=9*26
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/ComPtrRef.model.yml
+        index: 0
+        firstRowId: 351
+        rowCount: 5
+        locations:
+          lineNumbers: A=6+1+2*2+1
+          columnNumbers: A=9*5
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Oracle.oci.model.yml
+        index: 0
+        firstRowId: 356
+        rowCount: 2
+        locations:
+          lineNumbers: A=7+1
+          columnNumbers: A=9*2
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Windows.model.yml
+        index: 0
+        firstRowId: 358
+        rowCount: 16
+        locations:
+          lineNumbers: A=8+1*5+2+1+2+1*6+2
+          columnNumbers: A=9*16
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Windows.model.yml
+        index: 1
+        firstRowId: 374
+        rowCount: 14
+        locations:
+          lineNumbers: A=32+1+2*2+1*2+2+1*6+2
+          columnNumbers: A=9*14
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Bsd.allocation.model.yml
+        index: 0
+        firstRowId: 388
+        rowCount: 2
+        locations:
+          lineNumbers: A=6+1
+          columnNumbers: A=9*2
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Glibc.allocation.model.yml
+        index: 0
+        firstRowId: 390
+        rowCount: 2
+        locations:
+          lineNumbers: A=6+1
+          columnNumbers: A=9*2
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/OpenSSL.allocation.model.yml
+        index: 0
+        firstRowId: 392
+        rowCount: 4
+        locations:
+          lineNumbers: A=6+1*3
+          columnNumbers: A=9*4
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Std.allocation.model.yml
+        index: 0
+        firstRowId: 396
+        rowCount: 10
+        locations:
+          lineNumbers: A=6+1*9
+          columnNumbers: A=9*10
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Windows.allocation.model.yml
+        index: 0
+        firstRowId: 406
+        rowCount: 24
+        locations:
+          lineNumbers: A=6+1*23
+          columnNumbers: A=9*24
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.array.model.yml
+        index: 0
+        firstRowId: 430
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.deque.model.yml
+        index: 0
+        firstRowId: 439
+        rowCount: 69
+        locations:
+          lineNumbers: A=6+1*68
+          columnNumbers: A=9*69
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.forward_list.model.yml
+        index: 0
+        firstRowId: 508
+        rowCount: 52
+        locations:
+          lineNumbers: A=6+1*51
+          columnNumbers: A=9*52
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.list.model.yml
+        index: 0
+        firstRowId: 560
+        rowCount: 67
+        locations:
+          lineNumbers: A=6+1*66
+          columnNumbers: A=9*67
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.vector.model.yml
+        index: 0
+        firstRowId: 627
+        rowCount: 56
+        locations:
+          lineNumbers: A=6+1*55
+          columnNumbers: A=9*56
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/deallocation/Bsd.deallocation.model.yml
+        index: 0
+        firstRowId: 683
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/deallocation/Std.deallocation.model.yml
+        index: 0
+        firstRowId: 686
+        rowCount: 37
+        locations:
+          lineNumbers: A=6+1*36
+          columnNumbers: A=9*37
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/deallocation/Windows.deallocation.model.yml
+        index: 0
+        firstRowId: 723
+        rowCount: 36
+        locations:
+          lineNumbers: A=6+1*35
+          columnNumbers: A=9*36
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/brotli/brotli.model.yml
+        index: 0
+        firstRowId: 759
+        rowCount: 474
+        locations:
+          lineNumbers: A=7+1*473
+          columnNumbers: A=9*474
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/curl/curl.model.yml
+        index: 0
+        firstRowId: 1233
+        rowCount: 953
+        locations:
+          lineNumbers: A=7+1*952
+          columnNumbers: A=9*953
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/glibc/glibc.model.yml
+        index: 0
+        firstRowId: 2186
+        rowCount: 5488
+        locations:
+          lineNumbers: A=7+1*5487
+          columnNumbers: A=9*5488
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/libidn2/libidn2.model.yml
+        index: 0
+        firstRowId: 7674
+        rowCount: 142
+        locations:
+          lineNumbers: A=7+1*141
+          columnNumbers: A=9*142
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/libssh2/libssh2.model.yml
+        index: 0
+        firstRowId: 7816
+        rowCount: 511
+        locations:
+          lineNumbers: A=7+1*510
+          columnNumbers: A=9*511
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/libuv/libuv.model.yml
+        index: 0
+        firstRowId: 8327
+        rowCount: 640
+        locations:
+          lineNumbers: A=7+1*639
+          columnNumbers: A=9*640
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/nghttp2/nghttp2.model.yml
+        index: 0
+        firstRowId: 8967
+        rowCount: 565
+        locations:
+          lineNumbers: A=7+1*564
+          columnNumbers: A=9*565
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/openssl/openssl.model.yml
+        index: 0
+        firstRowId: 9532
+        rowCount: 21578
+        locations:
+          lineNumbers: A=7+1*21577
+          columnNumbers: A=9*21578
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/sqlite/sqlite.model.yml
+        index: 0
+        firstRowId: 31110
+        rowCount: 942
+        locations:
+          lineNumbers: A=7+1*941
+          columnNumbers: A=9*942
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/zlib/zlib.model.yml
+        index: 0
+        firstRowId: 32052
+        rowCount: 162
+        locations:
+          lineNumbers: A=7+1*161
+          columnNumbers: A=9*162
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/oleauto.model.yml
+        index: 0
+        firstRowId: 32214
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/pthread.model.yml
+        index: 0
+        firstRowId: 32217
+        rowCount: 1
+        locations:
+          lineNumbers: A=6
+          columnNumbers: A=9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.array.model.yml
+        index: 0
+        firstRowId: 32218
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.deque.model.yml
+        index: 0
+        firstRowId: 32227
+        rowCount: 69
+        locations:
+          lineNumbers: A=6+1*68
+          columnNumbers: A=9*69
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.format.model.yml
+        index: 0
+        firstRowId: 32296
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.forward_list.model.yml
+        index: 0
+        firstRowId: 32305
+        rowCount: 52
+        locations:
+          lineNumbers: A=6+1*51
+          columnNumbers: A=9*52
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.iterator.model.yml
+        index: 0
+        firstRowId: 32357
+        rowCount: 6
+        locations:
+          lineNumbers: A=6+1*5
+          columnNumbers: A=9*6
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.list.model.yml
+        index: 0
+        firstRowId: 32363
+        rowCount: 67
+        locations:
+          lineNumbers: A=6+1*66
+          columnNumbers: A=9*67
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.thread.model.yml
+        index: 0
+        firstRowId: 32430
+        rowCount: 5
+        locations:
+          lineNumbers: A=6+1*4
+          columnNumbers: A=9*5
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.vector.model.yml
+        index: 0
+        firstRowId: 32435
+        rowCount: 56
+        locations:
+          lineNumbers: A=6+1*55
+          columnNumbers: A=9*56
+    codeql/cpp-all#0:
+      name: codeql/cpp-all
+      version: 6.0.0
+      isLibrary: true
+      isExtensionPack: false
+      localPath: file:///C:/Users/36132/.codeql/packages/codeql/cpp-all/6.0.0/
+      localPackDefinitionFile: file:///C:/Users/36132/.codeql/packages/codeql/cpp-all/6.0.0/qlpack.yml
+      headSha: aa3000df1310b332ba1c84afec3bacb0aeb4dbbd
+      runDataExtensions: []
+metadata: {}

@@ -1,0 +1,43 @@
+LOS_TaskDelete(0x12f18) 
+<<<跳转指令: 0001312c: bl	#0x117f8,跳转指令上下文: 00013104: beq	#0x13118
+00013108: bl	#0x1773c
+0001310c: b	#0x1311c
+00013110: nop	
+00013114: b	#0x1311c
+00013118: nop	
+0001311c: ldr	r3, [fp, #-0x10]
+00013120: mov	r1, r3
+00013124: movw	r0, #0x4b40
+00013128: movt	r0, #4
+0001312c: bl	#0x117f8
+00013130: ldr	r3, [fp, #-0x14]
+00013134: mov	r0, r3
+00013138: sub	sp, fp, #4
+0001313c: pop	{fp, pc}
+00013140: push	{r4, fp, lr}
+00013144: add	fp, sp, #8
+00013148: sub	sp, sp, #0xc
+0001314c: str	r0, [fp, #-0x10]
+00013150: str	r1, [fp, #-0x14]>>>
+  LOS_SpinUnlockRestore(0x117f8) 
+<<<跳转指令: 00011818: bl	#0x115ec,跳转指令上下文: 000117f0: sub	sp, fp, #4
+000117f4: pop	{fp, pc}
+000117f8: push	{fp, lr}
+000117fc: add	fp, sp, #4
+00011800: sub	sp, sp, #8
+00011804: str	r0, [fp, #-8]
+00011808: str	r1, [fp, #-0xc]
+0001180c: ldr	r0, [fp, #-8]
+00011810: bl	#0x11794
+00011814: ldr	r0, [fp, #-0xc]
+00011818: bl	#0x115ec
+0001181c: nop	
+00011820: sub	sp, fp, #4
+00011824: pop	{fp, pc}
+00011828: str	fp, [sp, #-4]!
+0001182c: add	fp, sp, #0
+00011830: sub	sp, sp, #0xc
+00011834: str	r0, [fp, #-8]
+00011838: ldr	r3, [fp, #-8]
+0001183c: ldr	r3, [r3]>>>
+  LOS_IntRestore(0x115ec)

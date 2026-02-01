@@ -1,0 +1,49 @@
+=== 函数内容 ===
+int RamfsMount(const char *path, size_t blockSize)      //line 562
+{      //line 563
+    struct ramfs_mount_point *rmp;      //line 564
+      //line 565
+    if (strlen(path) >= LOS_MAX_FILE_NAME_LEN) {      //line 566
+        return LOS_NOK;      //line 567
+    }      //line 568
+      //line 569
+    rmp = (struct ramfs_mount_point *)malloc(sizeof(struct ramfs_mount_point));      //line 570
+    if (rmp == NULL) {      //line 571
+        PRINT_ERR("Fail to malloc memory in ramfs.\n");      //line 572
+        return LOS_NOK;      //line 573
+    }      //line 574
+      //line 575
+    (void)memset_s(rmp, sizeof(struct ramfs_mount_point), 0, sizeof(struct ramfs_mount_point));      //line 576
+    rmp->root.type = RAMFS_TYPE_DIR;      //line 577
+    strncpy_s(rmp->root.name, LOS_MAX_FILE_NAME_LEN, path, LOS_MAX_FILE_NAME_LEN);      //line 578
+    rmp->memory = malloc(blockSize);      //line 579
+      //line 580
+    if (rmp->memory == NULL) {      //line 581
+        PRINT_ERR("Fail to malloc memory in ramfs.\n");      //line 582
+        return LOS_NOK;      //line 583
+    }      //line 584
+      //line 585
+    if (LOS_MemInit(rmp->memory, blockSize) != LOS_OK) {      //line 586
+        PRINT_ERR("Failed to init pool.\n");      //line 587
+        free(rmp->memory);      //line 588
+        return LOS_NOK;      //line 589
+    }      //line 590
+      //line 591
+    if (LOS_FsMount("ramfs", path, rmp) == LOS_OK) {      //line 592
+        PRINT_INFO("Ramfs mount at %s done.\n", path);      //line 593
+        return LOS_OK;      //line 594
+    }      //line 595
+      //line 596
+    PRINT_ERR("Failed to register fs.\n");      //line 597
+      //line 598
+    free(rmp->memory);      //line 599
+    free(rmp);      //line 600
+      //line 601
+    return LOS_NOK;      //line 602
+}      //line 603
+
+=== 不安全信息 ===
+Function RamfsMount has malloc at line 579 that may not be freed before return at line 583
+
+=== 分析结果 ===
+不是漏洞(误报)。分析：line579的malloc仅当返回NULL（分配失败）时才会触发line583的返回，此时无有效内存分配，无需释放；若分配成功则不会进入该返回分支，后续会通过line598或599释放。故不存在该漏洞描述的未释放问题。

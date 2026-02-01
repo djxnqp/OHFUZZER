@@ -1,0 +1,64 @@
+LOS_QueueWriteCopy(0x1cd60) 
+<<<跳转指令: 0001cdcc: bl	#0x1c9c8,跳转指令上下文: 0001cda4: b	#0x1cdd4
+0001cda8: mov	r3, #3
+0001cdac: str	r3, [fp, #-0xc]
+0001cdb0: sub	r2, fp, #0x18
+0001cdb4: ldr	r3, [fp, #-0x1c]
+0001cdb8: str	r3, [sp]
+0001cdbc: mov	r3, r2
+0001cdc0: ldr	r2, [fp, #-0x14]
+0001cdc4: ldr	r1, [fp, #-0xc]
+0001cdc8: ldr	r0, [fp, #-0x10]
+0001cdcc: bl	#0x1c9c8
+0001cdd0: mov	r3, r0
+0001cdd4: mov	r0, r3
+0001cdd8: sub	sp, fp, #4
+0001cddc: pop	{fp, pc}
+0001cde0: str	fp, [sp, #-4]!
+0001cde4: add	fp, sp, #0
+0001cde8: sub	sp, sp, #0xc
+0001cdec: str	r0, [fp, #-8]
+0001cdf0: ldr	r3, [fp, #-8]>>>
+  OsQueueOperate(0x1c9c8) 
+<<<跳转指令: 0001cab8: bl	#0x1bdf0,跳转指令上下文: 0001ca90: and	r3, r3, #1
+0001ca94: cmp	r3, #0
+0001ca98: bne	#0x1caa8
+0001ca9c: movw	r3, #0x61d
+0001caa0: movt	r3, #0x200
+0001caa4: b	#0x1cab0
+0001caa8: movw	r3, #0x616
+0001caac: movt	r3, #0x200
+0001cab0: str	r3, [fp, #-0xc]
+0001cab4: b	#0x1ccb8
+0001cab8: bl	#0x1bdf0
+0001cabc: mov	r3, r0
+0001cac0: cmp	r3, #0
+0001cac4: bne	#0x1cad8
+0001cac8: movw	r3, #0x606
+0001cacc: movt	r3, #0x200
+0001cad0: str	r3, [fp, #-0xc]
+0001cad4: b	#0x1ccb8
+0001cad8: ldr	r3, [fp, #-0x14]
+0001cadc: add	r3, r3, #3>>>
+  OsPreemptableInSched(0x1bdf0) 
+<<<跳转指令: 0001be30: bl	#0x1bdbc,跳转指令上下文: 0001be08: mov	r3, r0
+0001be0c: ldr	r3, [r3, #0x14]
+0001be10: cmp	r3, #1
+0001be14: moveq	r3, #1
+0001be18: movne	r3, #0
+0001be1c: uxtb	r3, r3
+0001be20: str	r3, [fp, #-8]
+0001be24: ldr	r3, [fp, #-8]
+0001be28: cmp	r3, #0
+0001be2c: bne	#0x1be40
+0001be30: bl	#0x1bdbc
+0001be34: mov	r3, r0
+0001be38: mov	r2, #1
+0001be3c: str	r2, [r3, #0x20]
+0001be40: ldr	r3, [fp, #-8]
+0001be44: mov	r0, r3
+0001be48: sub	sp, fp, #4
+0001be4c: pop	{fp, pc}
+0001be50: push	{fp, lr}
+0001be54: add	fp, sp, #4>>>
+  OsPercpuGet(0x1bdbc)

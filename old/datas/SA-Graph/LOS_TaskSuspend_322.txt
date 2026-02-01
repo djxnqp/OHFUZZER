@@ -1,0 +1,148 @@
+LOS_TaskSuspend(0x131fc) 
+<<<跳转指令: 0001338c: bl	#0x1773c,跳转指令上下文: 00013364: uxth	r2, r3
+00013368: ldr	r3, [fp, #-8]
+0001336c: strh	r2, [r3, #4]
+00013370: bl	#0x11860
+00013374: str	r0, [fp, #-0xc]
+00013378: ldr	r3, [fp, #-0xc]
+0001337c: ldr	r3, [r3, #0x14]
+00013380: ldr	r2, [fp, #-0x20]
+00013384: cmp	r2, r3
+00013388: bne	#0x1339c
+0001338c: bl	#0x1773c
+00013390: b	#0x133a0
+00013394: nop	
+00013398: b	#0x133a0
+0001339c: nop	
+000133a0: ldr	r3, [fp, #-0x14]
+000133a4: mov	r1, r3
+000133a8: movw	r0, #0x4b40
+000133ac: movt	r0, #4
+000133b0: bl	#0x117f8>>>
+  OsSchedResched(0x1773c) 
+<<<跳转指令: 000177fc: bl	#0x13e04,跳转指令上下文: 000177d4: movw	r0, #0x4a60
+000177d8: movt	r0, #3
+000177dc: bl	#0x13e04
+000177e0: movw	r3, #0x4aa0
+000177e4: movt	r3, #3
+000177e8: mov	r2, #0x3d
+000177ec: movw	r1, #0x4a68
+000177f0: movt	r1, #3
+000177f4: movw	r0, #0x4a84
+000177f8: movt	r0, #3
+000177fc: bl	#0x13e04
+00017800: b	#0x17800
+00017804: ldr	r3, [fp, #-0x14]
+00017808: ldrh	r3, [r3, #4]
+0001780c: bic	r3, r3, #4
+00017810: uxth	r2, r3
+00017814: ldr	r3, [fp, #-0x14]
+00017818: strh	r2, [r3, #4]
+0001781c: ldr	r2, [fp, #-0x10]
+00017820: ldr	r3, [fp, #-0x14]>>>
+  dprintf(0x13e04) 
+<<<跳转指令: 00013e28: bl	#0x13c00,跳转指令上下文: 00013e00: pop	{fp, pc}
+00013e04: push	{r0, r1, r2, r3}
+00013e08: push	{fp, lr}
+00013e0c: add	fp, sp, #4
+00013e10: sub	sp, sp, #8
+00013e14: add	r3, fp, #8
+00013e18: str	r3, [fp, #-8]
+00013e1c: mov	r2, #2
+00013e20: ldr	r1, [fp, #-8]
+00013e24: ldr	r0, [fp, #4]
+00013e28: bl	#0x13c00
+00013e2c: nop	
+00013e30: sub	sp, fp, #4
+00013e34: pop	{fp, lr}
+00013e38: add	sp, sp, #0x10
+00013e3c: bx	lr
+00013e40: push	{r0, r1, r2, r3}
+00013e44: push	{fp, lr}
+00013e48: add	fp, sp, #4
+00013e4c: sub	sp, sp, #8>>>
+  OsVprintf(0x13c00) 
+<<<跳转指令: 00013d84: bl	#0x13ad0,跳转指令上下文: 00013d5c: ldr	r3, [fp, #-0xc]
+00013d60: ldrb	r3, [r3]
+00013d64: cmp	r3, #0
+00013d68: bne	#0x13d8c
+00013d6c: movw	r3, #0x4c68
+00013d70: movt	r3, #4
+00013d74: ldr	r3, [r3]
+00013d78: ldr	r1, [fp, #-0xc]
+00013d7c: mov	r0, r3
+00013d80: bl	#0x195f8
+00013d84: bl	#0x13ad0
+00013d88: b	#0x13dcc
+00013d8c: ldr	r3, [fp, #-8]
+00013d90: cmn	r3, #1
+00013d94: beq	#0x13cac
+00013d98: ldr	r3, [fp, #-8]
+00013d9c: ldr	r2, [fp, #-0xc]
+00013da0: add	r3, r2, r3
+00013da4: mov	r2, #0
+00013da8: strb	r2, [r3]>>>
+  ErrorMsg(0x13ad0) 
+<<<跳转指令: 00013b00: bl	#0x2084c,跳转指令上下文: 00013ad8: sub	sp, sp, #8
+00013adc: movw	r3, #0x411c
+00013ae0: movt	r3, #3
+00013ae4: str	r3, [fp, #-8]
+00013ae8: ldr	r0, [fp, #-8]
+00013aec: bl	#0x1e920
+00013af0: mov	r3, r0
+00013af4: mov	r2, #1
+00013af8: mov	r1, r3
+00013afc: ldr	r0, [fp, #-8]
+00013b00: bl	#0x2084c
+00013b04: nop	
+00013b08: sub	sp, fp, #4
+00013b0c: pop	{fp, pc}
+00013b10: push	{fp, lr}
+00013b14: add	fp, sp, #4
+00013b18: sub	sp, sp, #0x10
+00013b1c: str	r0, [fp, #-8]
+00013b20: str	r1, [fp, #-0xc]
+00013b24: str	r2, [fp, #-0x10]>>>
+  UartPuts(0x2084c) 
+<<<跳转指令: 00020878: bl	#0x207ac,跳转指令上下文: 00020850: add	fp, sp, #4
+00020854: sub	sp, sp, #0x10
+00020858: str	r0, [fp, #-8]
+0002085c: str	r1, [fp, #-0xc]
+00020860: str	r2, [fp, #-0x10]
+00020864: ldr	r3, [fp, #-0x10]
+00020868: ldr	r2, [fp, #-0xc]
+0002086c: ldr	r1, [fp, #-8]
+00020870: mov	r0, #0x9000
+00020874: movt	r0, #0x1000
+00020878: bl	#0x207ac
+0002087c: nop	
+00020880: sub	sp, fp, #4
+00020884: pop	{fp, pc}
+00020888: push	{fp, lr}
+0002088c: add	fp, sp, #4
+00020890: sub	sp, sp, #8
+00020894: mov	r3, #0x9000
+00020898: movt	r3, #0x1000
+0002089c: ldr	r3, [r3]>>>
+  UartPutsReg(0x207ac) 
+<<<跳转指令: 00020810: bl	#0x20708,跳转指令上下文: 000207e8: cmp	r3, #0
+000207ec: beq	#0x2082c
+000207f0: sub	r3, fp, #8
+000207f4: mov	r1, r3
+000207f8: movw	r0, #0x54d8
+000207fc: movt	r0, #4
+00020800: bl	#0x20650
+00020804: ldr	r2, [fp, #-0x18]
+00020808: ldr	r1, [fp, #-0x14]
+0002080c: ldr	r0, [fp, #-0x10]
+00020810: bl	#0x20708
+00020814: ldr	r3, [fp, #-8]
+00020818: mov	r1, r3
+0002081c: movw	r0, #0x54d8
+00020820: movt	r0, #4
+00020824: bl	#0x20688
+00020828: b	#0x2083c
+0002082c: ldr	r2, [fp, #-0x18]
+00020830: ldr	r1, [fp, #-0x14]
+00020834: ldr	r0, [fp, #-0x10]>>>
+  UartPutStr(0x20708)

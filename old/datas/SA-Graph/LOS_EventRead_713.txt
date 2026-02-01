@@ -1,0 +1,64 @@
+LOS_EventRead(0x296d8) 
+<<<跳转指令: 0002970c: bl	#0x2947c,跳转指令上下文: 000296e4: str	r0, [fp, #-8]
+000296e8: str	r1, [fp, #-0xc]
+000296ec: str	r2, [fp, #-0x10]
+000296f0: str	r3, [fp, #-0x14]
+000296f4: mov	r3, #0
+000296f8: str	r3, [sp]
+000296fc: ldr	r3, [fp, #-0x14]
+00029700: ldr	r2, [fp, #-0x10]
+00029704: ldr	r1, [fp, #-0xc]
+00029708: ldr	r0, [fp, #-8]
+0002970c: bl	#0x2947c
+00029710: mov	r3, r0
+00029714: mov	r0, r3
+00029718: sub	sp, fp, #4
+0002971c: pop	{fp, pc}
+00029720: push	{fp, lr}
+00029724: add	fp, sp, #4
+00029728: sub	sp, sp, #8
+0002972c: str	r0, [fp, #-8]
+00029730: str	r1, [fp, #-0xc]>>>
+  OsEventRead(0x2947c) 
+<<<跳转指令: 0002950c: bl	#0x28f9c,跳转指令上下文: 000294e4: ldr	r3, [fp, #-0x1c]
+000294e8: ldr	r2, [fp, #-0x18]
+000294ec: ldr	r1, [fp, #-0x14]
+000294f0: ldr	r0, [fp, #-0x10]
+000294f4: bl	#0x29334
+000294f8: str	r0, [fp, #-8]
+000294fc: ldr	r3, [fp, #-0xc]
+00029500: mov	r1, r3
+00029504: movw	r0, #0x4b40
+00029508: movt	r0, #4
+0002950c: bl	#0x28f9c
+00029510: ldr	r3, [fp, #-8]
+00029514: mov	r0, r3
+00029518: sub	sp, fp, #4
+0002951c: pop	{fp, pc}
+00029520: push	{fp, lr}
+00029524: add	fp, sp, #4
+00029528: sub	sp, sp, #0x20
+0002952c: str	r0, [fp, #-0x18]
+00029530: str	r1, [fp, #-0x1c]>>>
+  LOS_SpinUnlockRestore(0x28f9c) 
+<<<跳转指令: 00028fbc: bl	#0x28df8,跳转指令上下文: 00028f94: sub	sp, fp, #4
+00028f98: pop	{fp, pc}
+00028f9c: push	{fp, lr}
+00028fa0: add	fp, sp, #4
+00028fa4: sub	sp, sp, #8
+00028fa8: str	r0, [fp, #-8]
+00028fac: str	r1, [fp, #-0xc]
+00028fb0: ldr	r0, [fp, #-8]
+00028fb4: bl	#0x28f38
+00028fb8: ldr	r0, [fp, #-0xc]
+00028fbc: bl	#0x28df8
+00028fc0: nop	
+00028fc4: sub	sp, fp, #4
+00028fc8: pop	{fp, pc}
+00028fcc: str	fp, [sp, #-4]!
+00028fd0: add	fp, sp, #0
+00028fd4: sub	sp, sp, #0xc
+00028fd8: str	r0, [fp, #-8]
+00028fdc: ldr	r3, [fp, #-8]
+00028fe0: ldr	r3, [r3]>>>
+  LOS_IntRestore(0x28df8)

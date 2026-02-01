@@ -1,0 +1,1006 @@
+##################目标行:196########################
+double __lgamma_r(double x, int *signgamp)      //line 170
+{      //line 171
+	union {double f; uint64_t i;} u = {x};      //line 172
+	double_t t,y,z,nadj = 0,p,p1,p2,p3,q,r,w;      //line 173
+	uint32_t ix;      //line 174
+	int sign,i;      //line 175
+      //line 176
+	/* purge off +-inf, NaN, +-0, tiny and negative arguments */      //line 177
+	*signgamp = 1;      //line 178
+	sign = u.i>>63;      //line 179
+	ix = u.i>>32 & 0x7fffffff;      //line 180
+	if (ix >= 0x7ff00000)      //line 181
+		return x*x;      //line 182
+	if (ix < (0x3ff-70)<<20) {  /* |x|<2**-70, return -log(|x|) */      //line 183
+		if(sign) {      //line 184
+			x = -x;      //line 185
+			*signgamp = -1;      //line 186
+		}      //line 187
+		return -log(x);      //line 188
+	}      //line 189
+	if (sign) {      //line 190
+		x = -x;      //line 191
+		t = sin_pi(x);      //line 192
+		if (t == 0.0) /* -integer */      //line 193
+			return 1.0/(x-x);      //line 194
+		if (t > 0.0)      //line 195
+			*signgamp = -1;      //line 196
+		else      //line 197
+			t = -t;      //line 198
+		nadj = log(pi/(t*x));      //line 199
+	}      //line 200
+      //line 201
+	/* purge off 1 and 2 */      //line 202
+	if ((ix == 0x3ff00000 || ix == 0x40000000) && (uint32_t)u.i == 0)      //line 203
+		r = 0;      //line 204
+	/* for x < 2.0 */      //line 205
+	else if (ix < 0x40000000) {      //line 206
+		if (ix <= 0x3feccccc) {   /* lgamma(x) = lgamma(x+1)-log(x) */      //line 207
+			r = -log(x);      //line 208
+			if (ix >= 0x3FE76944) {      //line 209
+				y = 1.0 - x;      //line 210
+				i = 0;      //line 211
+			} else if (ix >= 0x3FCDA661) {      //line 212
+				y = x - (tc-1.0);      //line 213
+				i = 1;      //line 214
+			} else {      //line 215
+				y = x;      //line 216
+				i = 2;      //line 217
+			}      //line 218
+		} else {      //line 219
+			r = 0.0;      //line 220
+			if (ix >= 0x3FFBB4C3) {  /* [1.7316,2] */      //line 221
+				y = 2.0 - x;      //line 222
+				i = 0;      //line 223
+			} else if(ix >= 0x3FF3B4C4) {  /* [1.23,1.73] */      //line 224
+				y = x - tc;      //line 225
+				i = 1;      //line 226
+			} else {      //line 227
+				y = x - 1.0;      //line 228
+				i = 2;      //line 229
+			}      //line 230
+		}      //line 231
+		switch (i) {      //line 232
+		case 0:      //line 233
+			z = y*y;      //line 234
+			p1 = a0+z*(a2+z*(a4+z*(a6+z*(a8+z*a10))));      //line 235
+			p2 = z*(a1+z*(a3+z*(a5+z*(a7+z*(a9+z*a11)))));      //line 236
+			p = y*p1+p2;      //line 237
+			r += (p-0.5*y);      //line 238
+			break;      //line 239
+		case 1:      //line 240
+			z = y*y;      //line 241
+			w = z*y;      //line 242
+			p1 = t0+w*(t3+w*(t6+w*(t9 +w*t12)));    /* parallel comp */      //line 243
+			p2 = t1+w*(t4+w*(t7+w*(t10+w*t13)));      //line 244
+			p3 = t2+w*(t5+w*(t8+w*(t11+w*t14)));      //line 245
+			p = z*p1-(tt-w*(p2+y*p3));      //line 246
+			r += tf + p;      //line 247
+			break;      //line 248
+		case 2:      //line 249
+			p1 = y*(u0+y*(u1+y*(u2+y*(u3+y*(u4+y*u5)))));      //line 250
+			p2 = 1.0+y*(v1+y*(v2+y*(v3+y*(v4+y*v5))));      //line 251
+			r += -0.5*y + p1/p2;      //line 252
+		}      //line 253
+	} else if (ix < 0x40200000) {  /* x < 8.0 */      //line 254
+		i = (int)x;      //line 255
+		y = x - (double)i;      //line 256
+		p = y*(s0+y*(s1+y*(s2+y*(s3+y*(s4+y*(s5+y*s6))))));      //line 257
+		q = 1.0+y*(r1+y*(r2+y*(r3+y*(r4+y*(r5+y*r6)))));      //line 258
+		r = 0.5*y+p/q;      //line 259
+		z = 1.0;    /* lgamma(1+s) = log(s) + lgamma(s) */      //line 260
+		switch (i) {      //line 261
+		case 7: z *= y + 6.0;  /* FALLTHRU */      //line 262
+		case 6: z *= y + 5.0;  /* FALLTHRU */      //line 263
+		case 5: z *= y + 4.0;  /* FALLTHRU */      //line 264
+		case 4: z *= y + 3.0;  /* FALLTHRU */      //line 265
+		case 3: z *= y + 2.0;  /* FALLTHRU */      //line 266
+			r += log(z);      //line 267
+			break;      //line 268
+		}      //line 269
+	} else if (ix < 0x43900000) {  /* 8.0 <= x < 2**58 */      //line 270
+		t = log(x);      //line 271
+		z = 1.0/x;      //line 272
+		y = z*z;      //line 273
+		w = w0+z*(w1+y*(w2+y*(w3+y*(w4+y*(w5+y*w6)))));      //line 274
+		r = (x-0.5)*(t-1.0)+w;      //line 275
+	} else                         /* 2**58 <= x <= inf */      //line 276
+		r =  x*(log(x)-1.0);      //line 277
+	if (sign)      //line 278
+		r = nadj - r;      //line 279
+	return r;      //line 280
+}      //line 281
+
+##################目标行:153########################
+int MQTTDeserialize_connack(unsigned char *sessionPresent, unsigned char *connack_rc, unsigned char *buf, int buflen)      //line 133
+{      //line 134
+    MQTTHeader header = {0};      //line 135
+    unsigned char *curdata = buf;      //line 136
+    unsigned char *enddata = NULL;      //line 137
+    int rc = 0;      //line 138
+    int mylen;      //line 139
+    MQTTConnackFlags flags = {0};      //line 140
+      //line 141
+    FUNC_ENTRY;      //line 142
+    header.byte = readChar(&curdata);      //line 143
+    if (header.bits.type != CONNACK)      //line 144
+        goto exit;      //line 145
+      //line 146
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 147
+    enddata = curdata + mylen;      //line 148
+    if (enddata - curdata < 2)      //line 149
+        goto exit;      //line 150
+      //line 151
+    flags.all = readChar(&curdata);      //line 152
+    *sessionPresent = flags.bits.sessionpresent;      //line 153
+    *connack_rc = readChar(&curdata);      //line 154
+      //line 155
+    rc = 1;      //line 156
+exit:      //line 157
+    FUNC_EXIT_RC(rc);      //line 158
+    return rc;      //line 159
+}      //line 160
+
+##################目标行:64########################
+                            unsigned char **payload, int *payloadlen, unsigned char *buf, int buflen)      //line 37
+{      //line 38
+    MQTTHeader header = {0};      //line 39
+    unsigned char *curdata = buf;      //line 40
+    unsigned char *enddata = NULL;      //line 41
+    int rc = 0;      //line 42
+    int mylen = 0;      //line 43
+      //line 44
+    FUNC_ENTRY;      //line 45
+    header.byte = readChar(&curdata);      //line 46
+    if (header.bits.type != PUBLISH)      //line 47
+        goto exit;      //line 48
+    *dup = header.bits.dup;      //line 49
+    *qos = header.bits.qos;      //line 50
+    *retained = header.bits.retain;      //line 51
+      //line 52
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 53
+    enddata = curdata + mylen;      //line 54
+      //line 55
+    if (!readMQTTLenString(topicName, &curdata, enddata) ||      //line 56
+            ((enddata - curdata) <= 0)) /* do we have enough data to read the protocol version byte? */      //line 57
+        goto exit;      //line 58
+      //line 59
+    if (*qos > 0)      //line 60
+        *packetid = readInt(&curdata);      //line 61
+      //line 62
+    *payloadlen = enddata - curdata;      //line 63
+    *payload = curdata;      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:100########################
+int MQTTDeserialize_ack(unsigned char *packettype, unsigned char *dup, unsigned short *packetid, unsigned char *buf, int buflen)      //line 82
+{      //line 83
+    MQTTHeader header = {0};      //line 84
+    unsigned char *curdata = buf;      //line 85
+    unsigned char *enddata = NULL;      //line 86
+    int rc = 0;      //line 87
+    int mylen;      //line 88
+      //line 89
+    FUNC_ENTRY;      //line 90
+    header.byte = readChar(&curdata);      //line 91
+    *dup = header.bits.dup;      //line 92
+    *packettype = header.bits.type;      //line 93
+      //line 94
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 95
+    enddata = curdata + mylen;      //line 96
+      //line 97
+    if (enddata - curdata < 2)      //line 98
+        goto exit;      //line 99
+    *packetid = readInt(&curdata);      //line 100
+      //line 101
+    rc = 1;      //line 102
+exit:      //line 103
+    FUNC_EXIT_RC(rc);      //line 104
+    return rc;      //line 105
+}      //line 106
+
+##################目标行:92########################
+int MQTTDeserialize_ack(unsigned char *packettype, unsigned char *dup, unsigned short *packetid, unsigned char *buf, int buflen)      //line 82
+{      //line 83
+    MQTTHeader header = {0};      //line 84
+    unsigned char *curdata = buf;      //line 85
+    unsigned char *enddata = NULL;      //line 86
+    int rc = 0;      //line 87
+    int mylen;      //line 88
+      //line 89
+    FUNC_ENTRY;      //line 90
+    header.byte = readChar(&curdata);      //line 91
+    *dup = header.bits.dup;      //line 92
+    *packettype = header.bits.type;      //line 93
+      //line 94
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 95
+    enddata = curdata + mylen;      //line 96
+      //line 97
+    if (enddata - curdata < 2)      //line 98
+        goto exit;      //line 99
+    *packetid = readInt(&curdata);      //line 100
+      //line 101
+    rc = 1;      //line 102
+exit:      //line 103
+    FUNC_EXIT_RC(rc);      //line 104
+    return rc;      //line 105
+}      //line 106
+
+##################目标行:93########################
+int MQTTDeserialize_ack(unsigned char *packettype, unsigned char *dup, unsigned short *packetid, unsigned char *buf, int buflen)      //line 82
+{      //line 83
+    MQTTHeader header = {0};      //line 84
+    unsigned char *curdata = buf;      //line 85
+    unsigned char *enddata = NULL;      //line 86
+    int rc = 0;      //line 87
+    int mylen;      //line 88
+      //line 89
+    FUNC_ENTRY;      //line 90
+    header.byte = readChar(&curdata);      //line 91
+    *dup = header.bits.dup;      //line 92
+    *packettype = header.bits.type;      //line 93
+      //line 94
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 95
+    enddata = curdata + mylen;      //line 96
+      //line 97
+    if (enddata - curdata < 2)      //line 98
+        goto exit;      //line 99
+    *packetid = readInt(&curdata);      //line 100
+      //line 101
+    rc = 1;      //line 102
+exit:      //line 103
+    FUNC_EXIT_RC(rc);      //line 104
+    return rc;      //line 105
+}      //line 106
+
+##################目标行:201########################
+void writeMQTTString(unsigned char **pptr, MQTTString mqttstring)      //line 196
+{      //line 197
+    if (mqttstring.lenstring.len > 0)      //line 198
+    {      //line 199
+        writeInt(pptr, mqttstring.lenstring.len);      //line 200
+        memcpy(*pptr, mqttstring.lenstring.data, mqttstring.lenstring.len);      //line 201
+        *pptr += mqttstring.lenstring.len;      //line 202
+    }      //line 203
+    else if (mqttstring.cstring)      //line 204
+        writeCString(pptr, mqttstring.cstring);      //line 205
+    else      //line 206
+        writeInt(pptr, 0);      //line 207
+}      //line 208
+
+##################目标行:53########################
+                              int requestedQoSs[], unsigned char *buf, int buflen)      //line 36
+{      //line 37
+    MQTTHeader header = {0};      //line 38
+    unsigned char *curdata = buf;      //line 39
+    unsigned char *enddata = NULL;      //line 40
+    int rc = -1;      //line 41
+    int mylen = 0;      //line 42
+      //line 43
+    FUNC_ENTRY;      //line 44
+    header.byte = readChar(&curdata);      //line 45
+    if (header.bits.type != SUBSCRIBE)      //line 46
+        goto exit;      //line 47
+    *dup = header.bits.dup;      //line 48
+      //line 49
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 50
+    enddata = curdata + mylen;      //line 51
+      //line 52
+    *packetid = readInt(&curdata);      //line 53
+      //line 54
+    *count = 0;      //line 55
+    while (curdata < enddata)      //line 56
+    {      //line 57
+        if (!readMQTTLenString(&topicFilters[*count], &curdata, enddata))      //line 58
+            goto exit;      //line 59
+        if (curdata >= enddata) /* do we have enough data to read the req_qos version byte? */      //line 60
+            goto exit;      //line 61
+        requestedQoSs[*count] = readChar(&curdata);      //line 62
+        (*count)++;      //line 63
+        if (*count >= maxcount) {      //line 64
+	    goto exit;      //line 65
+        }      //line 66
+    }      //line 67
+      //line 68
+    rc = 1;      //line 69
+exit:      //line 70
+    FUNC_EXIT_RC(rc);      //line 71
+    return rc;      //line 72
+}      //line 73
+
+##################目标行:735########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:736########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:104########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:105########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:109########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:114########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:52########################
+void sincos(double x, double *sin, double *cos)      //line 16
+{      //line 17
+	double y[2], s, c;      //line 18
+	uint32_t ix;      //line 19
+	unsigned n;      //line 20
+      //line 21
+	GET_HIGH_WORD(ix, x);      //line 22
+	ix &= 0x7fffffff;      //line 23
+      //line 24
+	/* |x| ~< pi/4 */      //line 25
+	if (ix <= 0x3fe921fb) {      //line 26
+		/* if |x| < 2**-27 * sqrt(2) */      //line 27
+		if (ix < 0x3e46a09e) {      //line 28
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 29
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 30
+			*sin = x;      //line 31
+			*cos = 1.0;      //line 32
+			return;      //line 33
+		}      //line 34
+		*sin = __sin(x, 0.0, 0);      //line 35
+		*cos = __cos(x, 0.0);      //line 36
+		return;      //line 37
+	}      //line 38
+      //line 39
+	/* sincos(Inf or NaN) is NaN */      //line 40
+	if (ix >= 0x7ff00000) {      //line 41
+		*sin = *cos = x - x;      //line 42
+		return;      //line 43
+	}      //line 44
+      //line 45
+	/* argument reduction needed */      //line 46
+	n = __rem_pio2(x, y);      //line 47
+	s = __sin(y[0], y[1], 1);      //line 48
+	c = __cos(y[0], y[1]);      //line 49
+	switch (n&3) {      //line 50
+	case 0:      //line 51
+		*sin = s;      //line 52
+		*cos = c;      //line 53
+		break;      //line 54
+	case 1:      //line 55
+		*sin = c;      //line 56
+		*cos = -s;      //line 57
+		break;      //line 58
+	case 2:      //line 59
+		*sin = -s;      //line 60
+		*cos = -c;      //line 61
+		break;      //line 62
+	case 3:      //line 63
+	default:      //line 64
+		*sin = -c;      //line 65
+		*cos = s;      //line 66
+		break;      //line 67
+	}      //line 68
+}      //line 69
+
+##################目标行:53########################
+void sincos(double x, double *sin, double *cos)      //line 16
+{      //line 17
+	double y[2], s, c;      //line 18
+	uint32_t ix;      //line 19
+	unsigned n;      //line 20
+      //line 21
+	GET_HIGH_WORD(ix, x);      //line 22
+	ix &= 0x7fffffff;      //line 23
+      //line 24
+	/* |x| ~< pi/4 */      //line 25
+	if (ix <= 0x3fe921fb) {      //line 26
+		/* if |x| < 2**-27 * sqrt(2) */      //line 27
+		if (ix < 0x3e46a09e) {      //line 28
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 29
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 30
+			*sin = x;      //line 31
+			*cos = 1.0;      //line 32
+			return;      //line 33
+		}      //line 34
+		*sin = __sin(x, 0.0, 0);      //line 35
+		*cos = __cos(x, 0.0);      //line 36
+		return;      //line 37
+	}      //line 38
+      //line 39
+	/* sincos(Inf or NaN) is NaN */      //line 40
+	if (ix >= 0x7ff00000) {      //line 41
+		*sin = *cos = x - x;      //line 42
+		return;      //line 43
+	}      //line 44
+      //line 45
+	/* argument reduction needed */      //line 46
+	n = __rem_pio2(x, y);      //line 47
+	s = __sin(y[0], y[1], 1);      //line 48
+	c = __cos(y[0], y[1]);      //line 49
+	switch (n&3) {      //line 50
+	case 0:      //line 51
+		*sin = s;      //line 52
+		*cos = c;      //line 53
+		break;      //line 54
+	case 1:      //line 55
+		*sin = c;      //line 56
+		*cos = -s;      //line 57
+		break;      //line 58
+	case 2:      //line 59
+		*sin = -s;      //line 60
+		*cos = -c;      //line 61
+		break;      //line 62
+	case 3:      //line 63
+	default:      //line 64
+		*sin = -c;      //line 65
+		*cos = s;      //line 66
+		break;      //line 67
+	}      //line 68
+}      //line 69
+
+##################目标行:56########################
+void sincos(double x, double *sin, double *cos)      //line 16
+{      //line 17
+	double y[2], s, c;      //line 18
+	uint32_t ix;      //line 19
+	unsigned n;      //line 20
+      //line 21
+	GET_HIGH_WORD(ix, x);      //line 22
+	ix &= 0x7fffffff;      //line 23
+      //line 24
+	/* |x| ~< pi/4 */      //line 25
+	if (ix <= 0x3fe921fb) {      //line 26
+		/* if |x| < 2**-27 * sqrt(2) */      //line 27
+		if (ix < 0x3e46a09e) {      //line 28
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 29
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 30
+			*sin = x;      //line 31
+			*cos = 1.0;      //line 32
+			return;      //line 33
+		}      //line 34
+		*sin = __sin(x, 0.0, 0);      //line 35
+		*cos = __cos(x, 0.0);      //line 36
+		return;      //line 37
+	}      //line 38
+      //line 39
+	/* sincos(Inf or NaN) is NaN */      //line 40
+	if (ix >= 0x7ff00000) {      //line 41
+		*sin = *cos = x - x;      //line 42
+		return;      //line 43
+	}      //line 44
+      //line 45
+	/* argument reduction needed */      //line 46
+	n = __rem_pio2(x, y);      //line 47
+	s = __sin(y[0], y[1], 1);      //line 48
+	c = __cos(y[0], y[1]);      //line 49
+	switch (n&3) {      //line 50
+	case 0:      //line 51
+		*sin = s;      //line 52
+		*cos = c;      //line 53
+		break;      //line 54
+	case 1:      //line 55
+		*sin = c;      //line 56
+		*cos = -s;      //line 57
+		break;      //line 58
+	case 2:      //line 59
+		*sin = -s;      //line 60
+		*cos = -c;      //line 61
+		break;      //line 62
+	case 3:      //line 63
+	default:      //line 64
+		*sin = -c;      //line 65
+		*cos = s;      //line 66
+		break;      //line 67
+	}      //line 68
+}      //line 69
+
+##################目标行:57########################
+void sincos(double x, double *sin, double *cos)      //line 16
+{      //line 17
+	double y[2], s, c;      //line 18
+	uint32_t ix;      //line 19
+	unsigned n;      //line 20
+      //line 21
+	GET_HIGH_WORD(ix, x);      //line 22
+	ix &= 0x7fffffff;      //line 23
+      //line 24
+	/* |x| ~< pi/4 */      //line 25
+	if (ix <= 0x3fe921fb) {      //line 26
+		/* if |x| < 2**-27 * sqrt(2) */      //line 27
+		if (ix < 0x3e46a09e) {      //line 28
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 29
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 30
+			*sin = x;      //line 31
+			*cos = 1.0;      //line 32
+			return;      //line 33
+		}      //line 34
+		*sin = __sin(x, 0.0, 0);      //line 35
+		*cos = __cos(x, 0.0);      //line 36
+		return;      //line 37
+	}      //line 38
+      //line 39
+	/* sincos(Inf or NaN) is NaN */      //line 40
+	if (ix >= 0x7ff00000) {      //line 41
+		*sin = *cos = x - x;      //line 42
+		return;      //line 43
+	}      //line 44
+      //line 45
+	/* argument reduction needed */      //line 46
+	n = __rem_pio2(x, y);      //line 47
+	s = __sin(y[0], y[1], 1);      //line 48
+	c = __cos(y[0], y[1]);      //line 49
+	switch (n&3) {      //line 50
+	case 0:      //line 51
+		*sin = s;      //line 52
+		*cos = c;      //line 53
+		break;      //line 54
+	case 1:      //line 55
+		*sin = c;      //line 56
+		*cos = -s;      //line 57
+		break;      //line 58
+	case 2:      //line 59
+		*sin = -s;      //line 60
+		*cos = -c;      //line 61
+		break;      //line 62
+	case 3:      //line 63
+	default:      //line 64
+		*sin = -c;      //line 65
+		*cos = s;      //line 66
+		break;      //line 67
+	}      //line 68
+}      //line 69

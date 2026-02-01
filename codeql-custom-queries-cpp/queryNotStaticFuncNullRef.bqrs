@@ -1,0 +1,583 @@
+¦’mutexR/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTClient-C/src/MQTTClient.cQå‡½æ•° 'MQTTDisconnect' çš„æŒ‡é’ˆå‚æ•° 'c' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥#int MQTTDisconnect(MQTTClient * c);components/connectivity/mqtt/MQTTClient-C/src/MQTTClient.c;components/connectivity/mqtt/MQTTClient-C/src/MQTTClient.hcommand_timeout_msbuf	buf_sizeY/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTClient-C/src/liteOS/MQTTliteos.cSå‡½æ•° 'MutexDestory' çš„æŒ‡é’ˆå‚æ•° 'mutex' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥!void MutexDestory(Mutex * mutex)Bcomponents/connectivity/mqtt/MQTTClient-C/src/liteOS/MQTTliteos.cBcomponents/connectivity/mqtt/MQTTClient-C/src/liteOS/MQTTliteos.hRå‡½æ•° 'MutexUnlock' çš„æŒ‡é’ˆå‚æ•° 'mutex' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int MutexUnlock(Mutex * mutex)På‡½æ•° 'MutexLock' çš„æŒ‡é’ˆå‚æ•° 'mutex' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int MutexLock(Mutex * mutex)	end_timeRå‡½æ•° 'TimerLeftMS' çš„æŒ‡é’ˆå‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int TimerLeftMS(Timer * timer)Uå‡½æ•° 'TimerCountdown' çš„æŒ‡é’ˆå‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥9void TimerCountdown(Timer * timer, unsigned int timeout)Wå‡½æ•° 'TimerCountdownMS' çš„æŒ‡é’ˆå‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥;void TimerCountdownMS(Timer * timer, unsigned int timeout)Uå‡½æ•° 'TimerIsExpired' çš„æŒ‡é’ˆå‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥#char TimerIsExpired(Timer * timer)På‡½æ•° 'TimerInit' çš„æŒ‡é’ˆå‚æ•° 'timer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥void TimerInit(Timer * timer)* ...W/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTPacket/src/MQTTConnectClient.cgå‡½æ•° 'MQTTDeserialize_connack' çš„æŒ‡é’ˆå‚æ•° 'sessionPresent' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥yint MQTTDeserialize_connack(unsigned char * sessionPresent, unsigned char * connack_rc, unsigned char * buf, int buflen)@components/connectivity/mqtt/MQTTPacket/src/MQTTConnectClient.c:components/connectivity/mqtt/MQTTPacket/src/MQTTConnect.hcå‡½æ•° 'MQTTDeserialize_connack' çš„æŒ‡é’ˆå‚æ•° 'connack_rc' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥\/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTPacket/src/MQTTDeserializePublish.cXå‡½æ•° 'MQTTDeserialize_ack' çš„æŒ‡é’ˆå‚æ•° 'dup' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥…int MQTTDeserialize_ack(unsigned char * packettype, unsigned char * dup, unsigned short * packetid, unsigned char * buf, int buflen)Ecomponents/connectivity/mqtt/MQTTPacket/src/MQTTDeserializePublish.c9components/connectivity/mqtt/MQTTPacket/src/MQTTPacket.h_å‡½æ•° 'MQTTDeserialize_ack' çš„æŒ‡é’ˆå‚æ•° 'packettype' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥]å‡½æ•° 'MQTTDeserialize_ack' çš„æŒ‡é’ˆå‚æ•° 'packetid' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥\å‡½æ•° 'MQTTDeserialize_publish' çš„æŒ‡é’ˆå‚æ•° 'dup' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Öint MQTTDeserialize_publish(unsigned char * dup, int * qos, unsigned char * retained, unsigned short * packetid, MQTTString * topicName, unsigned char ** payload, int * payloadlen, unsigned char * buf, int buflen):components/connectivity/mqtt/MQTTPacket/src/MQTTPublish.haå‡½æ•° 'MQTTDeserialize_publish' çš„æŒ‡é’ˆå‚æ•° 'retained' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥aå‡½æ•° 'MQTTDeserialize_publish' çš„æŒ‡é’ˆå‚æ•° 'packetid' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥cå‡½æ•° 'MQTTDeserialize_publish' çš„æŒ‡é’ˆå‚æ•° 'payloadlen' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥`å‡½æ•° 'MQTTDeserialize_publish' çš„æŒ‡é’ˆå‚æ•° 'payload' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥P/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTPacket/src/MQTTPacket.cUå‡½æ•° 'writeMQTTString' çš„æŒ‡é’ˆå‚æ•° 'pptr' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Cvoid writeMQTTString(unsigned char ** pptr, MQTTString mqttstring)9components/connectivity/mqtt/MQTTPacket/src/MQTTPacket.cY/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTPacket/src/MQTTSubscribeClient.c`å‡½æ•° 'MQTTDeserialize_suback' çš„æŒ‡é’ˆå‚æ•° 'packetid' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥…int MQTTDeserialize_suback(unsigned short * packetid, int maxcount, int * count, int[] grantedQoSs, unsigned char * buf, int buflen)Bcomponents/connectivity/mqtt/MQTTPacket/src/MQTTSubscribeClient.c<components/connectivity/mqtt/MQTTPacket/src/MQTTSubscribe.hY/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTPacket/src/MQTTSubscribeServer.c^å‡½æ•° 'MQTTDeserialize_subscribe' çš„æŒ‡é’ˆå‚æ•° 'dup' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥ºint MQTTDeserialize_subscribe(unsigned char * dup, unsigned short * packetid, int maxcount, int * count, MQTTString[] topicFilters, int[] requestedQoSs, unsigned char * buf, int buflen)Bcomponents/connectivity/mqtt/MQTTPacket/src/MQTTSubscribeServer.ccå‡½æ•° 'MQTTDeserialize_subscribe' çš„æŒ‡é’ˆå‚æ•° 'packetid' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥[/home/jf/codeql/LiteOS/components/connectivity/mqtt/MQTTPacket/src/MQTTUnsubscribeServer.c`å‡½æ•° 'MQTTDeserialize_unsubscribe' çš„æŒ‡é’ˆå‚æ•° 'dup' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥¤int MQTTDeserialize_unsubscribe(unsigned char * dup, unsigned short * packetid, int maxcount, int * count, MQTTString[] topicFilters, unsigned char * buf, int len)Dcomponents/connectivity/mqtt/MQTTPacket/src/MQTTUnsubscribeServer.c>components/connectivity/mqtt/MQTTPacket/src/MQTTUnsubscribe.heå‡½æ•° 'MQTTDeserialize_unsubscribe' çš„æŒ‡é’ˆå‚æ•° 'packetid' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥nextA/home/jf/codeql/LiteOS/components/lib/cjson/cJSON-1.7.14/cJSON.c`å‡½æ•° 'cJSON_InsertItemInArray' çš„æŒ‡é’ˆå‚æ•° 'newitem' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥NcJSON_bool cJSON_InsertItemInArray(cJSON * array, int which, cJSON * newitem)*components/lib/cjson/cJSON-1.7.14/cJSON.c*components/lib/cjson/cJSON-1.7.14/cJSON.hprevfd9/home/jf/codeql/LiteOS/components/net/sal/atiny_socket.cTå‡½æ•° 'atiny_net_close' çš„æŒ‡é’ˆå‚æ•° 'ctx' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥!void atiny_net_close(void * ctx)"components/net/sal/atiny_socket.c"components/net/sal/atiny_socket.hSå‡½æ•° 'atiny_net_send' çš„æŒ‡é’ˆå‚æ•° 'ctx' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Fint atiny_net_send(void * ctx, const unsigned char * buf, size_t len)	timer_msM/home/jf/codeql/LiteOS/components/security/mbedtls/mbedtls_port/timing_alt.c]å‡½æ•° 'mbedtls_timing_get_timer' çš„æŒ‡é’ˆå‚æ•° 'val' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Punsigned long mbedtls_timing_get_timer(mbedtls_timing_hr_time * val, int reset)6components/security/mbedtls/mbedtls_port/timing_alt.c6components/security/mbedtls/mbedtls_port/timing_alt.howner-/home/jf/codeql/LiteOS/kernel/base/los_mux.cVå‡½æ•° 'OsMuxPendOp' çš„æŒ‡é’ˆå‚æ•° 'muxPended' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥aUINT32 OsMuxPendOp(LosTaskCB * runTask, MuxBaseCB * muxPended, UINT32 timeout, UINT32 * intSave)kernel/base/los_mux.c"kernel/base/include/los_mux_pri.hTå‡½æ•° 'OsMuxPendOp' çš„æŒ‡é’ˆå‚æ•° 'intSave' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥	sortLink2/home/jf/codeql/LiteOS/kernel/base/los_sortlink.c`å‡½æ•° 'OsDeleteSortLink' çš„æŒ‡é’ˆå‚æ•° 'sortLinkHeader' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Yvoid OsDeleteSortLink(const SortLinkAttribute * sortLinkHeader, SortLinkList * sortList)kernel/base/los_sortlink.c'kernel/base/include/los_sortlink_pri.hcursor^å‡½æ•° 'OsAdd2SortLink' çš„æŒ‡é’ˆå‚æ•° 'sortLinkHeader' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Wvoid OsAdd2SortLink(const SortLinkAttribute * sortLinkHeader, SortLinkList * sortList)^å‡½æ•° 'OsSortLinkInit' çš„æŒ‡é’ˆå‚æ•° 'sortLinkHeader' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥:UINT32 OsSortLinkInit(SortLinkAttribute * sortLinkHeader)3/home/jf/codeql/LiteOS/kernel/base/los_stackinfo.cUå‡½æ•° 'OsStackInit' çš„æŒ‡é’ˆå‚æ•° 'stacktop' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥4void OsStackInit(void * stacktop, UINT32 stacksize)kernel/base/los_stackinfo.c(kernel/base/include/los_stackinfo_pri.h	timerCpu./home/jf/codeql/LiteOS/kernel/base/los_task.cYå‡½æ•° 'OsTimerListDelete' çš„æŒ‡é’ˆå‚æ•° 'taskCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥+void OsTimerListDelete(LosTaskCB * taskCB)kernel/base/los_task.c#kernel/base/include/los_task_pri.h	sortList[å‡½æ•° 'OsTaskAdd2TimerList' çš„æŒ‡é’ˆå‚æ•° 'taskCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥=void OsTaskAdd2TimerList(LosTaskCB * taskCB, UINT32 timeout)	poolSize</home/jf/codeql/LiteOS/kernel/base/mem/bestfit/los_memory.cWå‡½æ•° 'OsMemResetEndNode' çš„æŒ‡é’ˆå‚æ•° 'pool' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥5void OsMemResetEndNode(void * pool, UINTPTR preAddr)%kernel/base/mem/bestfit/los_memory.c%kernel/base/include/los_memory_pri.htaskMemstatsD/home/jf/codeql/LiteOS/kernel/base/mem/common/memstat/los_memstat.cXå‡½æ•° 'OsMemstatTaskClear' çš„æŒ‡é’ˆå‚æ•° 'stat' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥7void OsMemstatTaskClear(Memstat * stat, UINT32 taskId)-kernel/base/mem/common/memstat/los_memstat.c&kernel/base/include/los_memstat_pri.hZå‡½æ•° 'OsMemstatTaskUsedDec' çš„æŒ‡é’ˆå‚æ•° 'stat' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Jvoid OsMemstatTaskUsedDec(Memstat * stat, UINT32 usedSize, UINT32 taskId)memTotalUsedroutine9/home/jf/codeql/LiteOS/lib/huawei_libc/pthread/pthread.cbå‡½æ•° 'pthread_cleanup_push_inner' çš„æŒ‡é’ˆå‚æ•° 'buffer' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥`void pthread_cleanup_push_inner(pthread_cleanup_buffer * buffer, ..(*)(..) routine, void * arg)"lib/huawei_libc/pthread/pthread.cSThe function is defined in a C file and there is no need to include a header file.argrpos7/home/jf/codeql/LiteOS/lib/libc/src/internal/intscan.cLå‡½æ•° '__intscan' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥[unsigned long long __intscan(FILE * f, unsigned int base, int pok, unsigned long long lim) lib/libc/src/internal/intscan.c lib/libc/src/internal/intscan.hshendshlim2/home/jf/codeql/LiteOS/lib/libc/src/linux/stime.cHå‡½æ•° 'stime' çš„æŒ‡é’ˆå‚æ•° 't' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int stime(const time_t * t)lib/libc/src/linux/stime.clib/libc/include/time.h7/home/jf/codeql/LiteOS/lib/libc/src/math/__rem_pio2f.cNå‡½æ•° '__rem_pio2f' çš„æŒ‡é’ˆå‚æ•° 'y' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥%int __rem_pio2f(float x, double * y) lib/libc/src/math/__rem_pio2f.clib/libc/src/internal/libm.h4/home/jf/codeql/LiteOS/lib/libc/src/math/lgamma_r.cTå‡½æ•° '__lgamma_r' çš„æŒ‡é’ˆå‚æ•° 'signgamp' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥,double __lgamma_r(double x, int * signgamp)lib/libc/src/math/lgamma_r.c5/home/jf/codeql/LiteOS/lib/libc/src/math/lgammaf_r.cUå‡½æ•° '__lgammaf_r' çš„æŒ‡é’ˆå‚æ•° 'signgamp' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥+float __lgammaf_r(float x, int * signgamp)lib/libc/src/math/lgammaf_r.c2/home/jf/codeql/LiteOS/lib/libc/src/math/remquo.cKå‡½æ•° 'remquo' çš„æŒ‡é’ˆå‚æ•° 'quo' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥-double remquo(double x, double y, int * quo)lib/libc/src/math/remquo.clib/libc/include/math.h3/home/jf/codeql/LiteOS/lib/libc/src/math/remquof.cLå‡½æ•° 'remquof' çš„æŒ‡é’ˆå‚æ•° 'quo' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥+float remquof(float x, float y, int * quo)lib/libc/src/math/remquof.c2/home/jf/codeql/LiteOS/lib/libc/src/math/sincos.cKå‡½æ•° 'sincos' çš„æŒ‡é’ˆå‚æ•° 'sin' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥2void sincos(double x, double * sin, double * cos)lib/libc/src/math/sincos.cKå‡½æ•° 'sincos' çš„æŒ‡é’ˆå‚æ•° 'cos' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥3/home/jf/codeql/LiteOS/lib/libc/src/math/sincosf.cLå‡½æ•° 'sincosf' çš„æŒ‡é’ˆå‚æ•° 'sin' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥0void sincosf(float x, float * sin, float * cos)lib/libc/src/math/sincosf.cLå‡½æ•° 'sincosf' çš„æŒ‡é’ˆå‚æ•° 'cos' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥3/home/jf/codeql/LiteOS/lib/libc/src/math/sincosl.cLå‡½æ•° 'sincosl' çš„æŒ‡é’ˆå‚æ•° 'sin' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Bvoid sincosl(long double x, long double * sin, long double * cos)lib/libc/src/math/sincosl.cLå‡½æ•° 'sincosl' çš„æŒ‡é’ˆå‚æ•° 'cos' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥6/home/jf/codeql/LiteOS/lib/libc/src/network/dn_comp.cLå‡½æ•° 'dn_comp' çš„æŒ‡é’ˆå‚æ•° 'dst' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥sint dn_comp(const char * src, unsigned char * dst, int space, unsigned char ** dnptrs, unsigned char ** lastdnptr)lib/libc/src/network/dn_comp.clib/libc/include/resolv.h:/home/jf/codeql/LiteOS/lib/libc/src/stdio/__stdio_close.cPå‡½æ•° '__stdio_close' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int __stdio_close(FILE * f)#lib/libc/src/stdio/__stdio_close.c#lib/libc/src/internal/stdio_impl.h9/home/jf/codeql/LiteOS/lib/libc/src/stdio/__stdio_read.cOå‡½æ•° '__stdio_read' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥?size_t __stdio_read(FILE * f, unsigned char * buf, size_t len)"lib/libc/src/stdio/__stdio_read.cflagsrend9/home/jf/codeql/LiteOS/lib/libc/src/stdio/__stdio_seek.cQå‡½æ•° '__stdio_seek64' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥:int64_t __stdio_seek64(FILE * f, int64_t off, int whence)"lib/libc/src/stdio/__stdio_seek.cOå‡½æ•° '__stdio_seek' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥4off_t __stdio_seek(FILE * f, off_t off, int whence)wbase:/home/jf/codeql/LiteOS/lib/libc/src/stdio/__stdio_write.cPå‡½æ•° '__stdio_write' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Fsize_t __stdio_write(FILE * f, const unsigned char * buf, size_t len)#lib/libc/src/stdio/__stdio_write.cwposwendwrite;/home/jf/codeql/LiteOS/lib/libc/src/stdio/__stdout_write.cQå‡½æ•° '__stdout_write' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Gsize_t __stdout_write(FILE * f, const unsigned char * buf, size_t len)$lib/libc/src/stdio/__stdout_write.clock5/home/jf/codeql/LiteOS/lib/libc/src/stdio/clearerr.cKå‡½æ•° 'clearerr' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥void clearerr(FILE * f)lib/libc/src/stdio/clearerr.clib/libc/include/stdio.h1/home/jf/codeql/LiteOS/lib/libc/src/stdio/feof.cGå‡½æ•° 'feof' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int feof(FILE * f)lib/libc/src/stdio/feof.c3/home/jf/codeql/LiteOS/lib/libc/src/stdio/ferror.cIå‡½æ•° 'ferror' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int ferror(FILE * f)lib/libc/src/stdio/ferror.c3/home/jf/codeql/LiteOS/lib/libc/src/stdio/fgetwc.cIå‡½æ•° 'fgetwc' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥wint_t fgetwc(FILE * f)lib/libc/src/stdio/fgetwc.clib/libc/include/wchar.h3/home/jf/codeql/LiteOS/lib/libc/src/stdio/fputwc.cIå‡½æ•° 'fputwc' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥#wint_t fputwc(wchar_t c, FILE * f)lib/libc/src/stdio/fputwc.c2/home/jf/codeql/LiteOS/lib/libc/src/stdio/fseek.cMå‡½æ•° '__fseeko64' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥2int __fseeko64(FILE * f, int64_t off, int whence)lib/libc/src/stdio/fseek.cKå‡½æ•° '__fseeko' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥.int __fseeko(FILE * f, off_t off, int whence)4/home/jf/codeql/LiteOS/lib/libc/src/stdio/fsetpos.cLå‡½æ•° 'fsetpos' çš„æŒ‡é’ˆå‚æ•° 'pos' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥*int fsetpos(FILE * f, const fpos_t * pos)lib/libc/src/stdio/fsetpos.c2/home/jf/codeql/LiteOS/lib/libc/src/stdio/ftell.cMå‡½æ•° '__ftello64' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥int64_t __ftello64(FILE * f)lib/libc/src/stdio/ftell.cKå‡½æ•° '__ftello' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥off_t __ftello(FILE * f)4/home/jf/codeql/LiteOS/lib/libc/src/stdio/ofl_add.cLå‡½æ•° '__ofl_add' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥FILE * __ofl_add(FILE * f)lib/libc/src/stdio/ofl_add.c3/home/jf/codeql/LiteOS/lib/libc/src/stdio/rewind.cIå‡½æ•° 'rewind' çš„æŒ‡é’ˆå‚æ•° 'f' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥void rewind(FILE * f)lib/libc/src/stdio/rewind.c5/home/jf/codeql/LiteOS/lib/libc/src/string/strcspn.cJå‡½æ•° 'strcspn' çš„æŒ‡é’ˆå‚æ•° 's' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥/size_t strcspn(const char * s, const char * c)lib/libc/src/string/strcspn.clib/libc/include/string.h... ++5/home/jf/codeql/LiteOS/lib/libc/src/string/strpbrk.cJå‡½æ•° 'strpbrk' çš„æŒ‡é’ˆå‚æ•° 's' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥/char * strpbrk(const char * s, const char * b)lib/libc/src/string/strpbrk.c4/home/jf/codeql/LiteOS/lib/libc/src/string/strsep.cKå‡½æ•° 'strsep' çš„æŒ‡é’ˆå‚æ•° 'str' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥-char * strsep(char ** str, const char * sep)lib/libc/src/string/strsep.c@/home/jf/codeql/LiteOS/lib/libc/src/thread/pthread_key_create.cWå‡½æ•° '__pthread_key_create' çš„æŒ‡é’ˆå‚æ•° 'k' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥<int __pthread_key_create(pthread_key_t * k, ..(*)(..) dtor))lib/libc/src/thread/pthread_key_create.clib/libc/src/include/pthread.htv_nsec9/home/jf/codeql/LiteOS/lib/libc/src/time/clock_gettime.cSå‡½æ•° '__clock_gettime' çš„æŒ‡é’ˆå‚æ•° 'ts' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥2int __clock_gettime(clockid_t clk, timespec * ts)"lib/libc/src/time/clock_gettime.clib/libc/src/include/time.h4/home/jf/codeql/LiteOS/lib/libc/src/time/strftime.cSå‡½æ•° '__strftime_fmt_1' çš„æŒ‡é’ˆå‚æ•° 's' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥gconst char * __strftime_fmt_1(char(*)[100] s, size_t * l, int f, const tm * tm, locale_t loc, int pad)lib/libc/src/time/strftime.clib/libc/src/time/time_impl.h//home/jf/codeql/LiteOS/lib/zlib/src/compress.cRå‡½æ•° 'compress2' çš„æŒ‡é’ˆå‚æ•° 'destLen' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥`int compress2(Bytef * dest, uLongf * destLen, const Bytef * source, uLong sourceLen, int level)lib/zlib/src/compress.clib/zlib/include/zlib.h./home/jf/codeql/LiteOS/lib/zlib/src/uncompr.cVå‡½æ•° 'uncompress2' çš„æŒ‡é’ˆå‚æ•° 'sourceLen' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Yint uncompress2(Bytef * dest, uLongf * destLen, const Bytef * source, uLong * sourceLen)lib/zlib/src/uncompr.ccmdHistoryKeyLink./home/jf/codeql/LiteOS/shell/src/base/shcmd.c[å‡½æ•° 'OsShellHistoryShow' çš„æŒ‡é’ˆå‚æ•° 'shellCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥9void OsShellHistoryShow(UINT32 value, ShellCB * shellCB)shell/src/base/shcmd.cshell/include/shcmd.hcmdMaskKeyLinkhistoryMutexshellBufOffset	shellBuflistZå‡½æ•° 'OsShellCmdPush' çš„æŒ‡é’ˆå‚æ•° 'cmdKeyLink' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥Bvoid OsShellCmdPush(const CHAR * string, CmdKeyLink * cmdKeyLink)cmdKeyLinkYå‡½æ•° 'OsShellKeyDeInit' çš„æŒ‡é’ˆå‚æ•° 'shellCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥/void OsShellKeyDeInit(const ShellCB * shellCB)`å‡½æ•° 'OsShellKeyLinkDeInit' çš„æŒ‡é’ˆå‚æ•° 'cmdKeyLink' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥3void OsShellKeyLinkDeInit(CmdKeyLink * cmdKeyLink)countWå‡½æ•° 'OsShellKeyInit' çš„æŒ‡é’ˆå‚æ•° 'shellCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥)UINT32 OsShellKeyInit(ShellCB * shellCB)shellEntryHandle./home/jf/codeql/LiteOS/shell/src/base/shmsg.cXå‡½æ•° 'ShellTaskDeinit' çš„æŒ‡é’ˆå‚æ•° 'shellCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥(void ShellTaskDeinit(ShellCB * shellCB)shell/src/base/shmsg.cshell/include/shmsg.hshellEventYå‡½æ•° 'ShellGetInputBuf' çš„æŒ‡é’ˆå‚æ•° 'shellCB' åœ¨è§£å¼•ç”¨å‰æœªè¿›è¡Œ NULL æ£€æŸ¥+CHAR * ShellGetInputBuf(ShellCB * shellCB)	keyMutexê5#selectƒunsafe_poseiunsafe_infos
+focusLinei
+func_infosfunc_block_start_lineifunc_block_end_linei
+func_pathscaller_headerfilesË£€ø ÇÇXÇ©ÁÕÌ‡Ö£€øÂÊ!Ê2XÊ©ÁÕÌ‡Û£€øÕÌ&Ì(XÌ©ÁÕÌ‡İ£€øÙÌ.Ì5XÌ©ÁÕÌ‡ó£€ø ÒÒXÒ©ÁÕÌ‡€ï€ø âIM»|¯ñµï€ø âvIvM³v…sy¯ñëï€ø âmGmK¤môjp¯ñ¯ğ€ø‘â^^š^ì\_¯ñ¯ğ€ø‘â^^š^ì\_¯‡·ğ€ø‘â^0^7š^ì\_¯ñ·ğ€ø‘â^0^7š^ì\_¯‡Äğ€ø‘âXX‹XàVY¯ñÄğ€ø‘âXX‹XàVY¯‡Øğ€ø‘âRR™	Rğ	PS¯ñØğ€ø‘âRR™	Rğ	PS¯‡èğ€ø‘âLL!«
+L€JM¯ñèğ€ø‘âLL!«
+L€JM¯‡ïğ€ø‘âFF£FóEG¯ñïğ€ø‘âFF£FóEG¯‡Áò€ø‘—™™î™Õ† ÎÉò€ø‘—ššÈšÕ† ÎÉù€ø‘«\\‡\ßSjåªÑù€ø‘«]]ã]ßSjåªñù€ø‘«ddÂdßSjåªºú€ø‘«11Ÿ1û&EåÒÊú€ø‘«33Œ3û&EåÒùú€ø‘«=	=í=û&EåÒû€ø‘«??Î?û&EåÒˆû€ø‘«@@±@û&EåÒ‡ƒø‘‘ÉÉáÉ¶ÅĞùª“ƒø‘‘Ê	ÊáÊ¶ÅĞùª†‰ø‘²vv‹vëe‡ñ³ „ø‘ï 00È!0¦"%Iá#³ œø‘ï 55£$5¦"%Iá#³ ¾ø‘†%//á%/Á&$Eæ'ª(Öø‘†%44è(4Á&$Eæ'ª(Í‚øÍ)Ò)àà“*àó*ÒìÁ+ë+Ò‚ø•,Ò)áá“*áó*ÒìÁ+ë+è‚ø•,Ò)éé“*éó*ÒìÁ+ë+Ô‚øš,,Î*Î+Ö,Îª-ÍÚË-í-§Ô‚øš,,®*®+.®â.¬ÊË-í-÷‚ƒø¨/±/33ş/3Û0.7«1á1€ƒƒø¨/±/6067ş/6Û0.7«1á1´×ƒø—22ı#ı'Ê2ı 3ú4—4Õ×ƒø‘2ƒƒ¹4ƒ 3ú4—4ß¥„ø5–5…"…)È5…¨67œ7ô¨„øÃ7–5V-V2Ê7V¨8Al7œ7Ò©„ø5–5Z"Z)Ê7Z¨8Al7œ7Ú­„ø5–588ÿ88İ9,>7œ7ß­„øÃ7–599ÿ89İ9,>7œ7„µ„ø‘—:CCÊ:CŸ;@DÓ;ï;İ‚…ø—< <Õ(Õ/Î<Õ§=ÍÚÒ=é=ç‚…øŒ> <Ù/Ù6Î<Ù§=ÍÚÒ=é=ğ‚…øŒ> <Å"Å)•>Åğ>ÄÊÒ=é=‚ƒ…øŒ> <Æ;ÆB•>Æğ>ÄÊÒ=é=†ƒ…ø—< <ÈÈ•>Èğ>ÄÊÒ=é=ÿ…ø­?¶?”_”fò?”É@“Ÿş@£A·¼…øÈAÕAH+H6™BHñBFQ¨CÕCÀ½…øÈAÕA9+96ûC9ÕD7C¨CÕCŠ¾…øŸEÕABBûCBÕD7C¨CÕCúÅ†ø¬E´EÄÄíEÄÏFÁÈ¯GÑGÿÅ†ø¤H´EÅÅíEÅÏFÁÈ¯GÑG„Æ†øÍ)´EÆÆíEÆÏFÁÈ¯GÑGÌçˆø¨H­H$	$äH$°Id‹J«JÏçˆøËJ­H$	$äH$°Id‹J«JÔçˆø¨H­H$	$äH$°Id‹J«J÷çˆø¨H­H''äH'°Id‹J«JúçˆøËJ­H''äH'°Id‹J«Jÿçˆø¨H­H''äH'°Id‹J«Jªèˆø¨H­H**äH*°Id‹J«J­èˆøËJ­H**äH*°Id‹J«J²èˆø¨H­H**äH*°Id‹J«JÈèˆø¨H­H,,äH,°Id‹J«JËèˆøËJ­H,,äH,°Id‹J«JĞèˆø¨H­H,,äH,°Id‹J«JäèˆøÑJ­H..äH.°Id‹J«Jìèˆø¨H­H..äH.°Id‹J«JùèˆøÑJ­H//äH/°Id‹J«Jéˆø¨H­H//äH/°Id‹J«JÉéˆøÑJ­H::äH:°Id‹J«JÑéˆø¨H­H::äH:°Id‹J«J¿êˆø¨H­HA.A6äHA°Id‹J«JÂêˆøËJ­HA.A6äHA°Id‹J«JÇêˆø¨H­HA.A6äHA°Id‹J«J©ëˆø¨H­HCJCRäHC°Id‹J«J¬ëˆøËJ­HCJCRäHC°Id‹J«J±ëˆø¨H­HCJCRäHC°Id‹J«Jìˆø¨H­HH.H6äHH°Id‹J«J’ìˆøËJ­HH.H6äHH°Id‹J«J—ìˆø¨H­HH.H6äHH°Id‹J«JÏìˆø¨H­HJ1J9äHJ°Id‹J«JÒìˆøËJ­HJ1J9äHJ°Id‹J«J×ìˆø¨H­HJ1J9äHJ°Id‹J«Jíˆø¨H­HM0M8äHM°Id‹J«J‘íˆøËJ­HM0M8äHM°Id‹J«J–íˆø¨H­HM0M8äHM°Id‹J«Jëíˆø¨H­HOOOWäHO°Id‹J«JîíˆøËJ­HOOOWäHO°Id‹J«Jóíˆø¨H­HOOOWäHO°Id‹J«J’îˆø¨H­HSS!äHS°Id‹J«J•îˆøËJ­HSS!äHS°Id‹J«Jšîˆø¨H­HSS!äHS°Id‹J«JÀîˆøÑJ­HYYäHY°Id‹J«JÈîˆø¨H­HYYäHY°Id‹J«J‹ûˆø‘×J"#‰KÑK	íKˆLª¤‰ø‘ L88×L8¥M+KÊMêMÄ¤‰ø‘ L<<×L<¥M+KÊMêM’¥‰ø‘ LFF×LF¥M+KÊMêM ¥‰ø‘ LII×LI¥M+KÊMêMàöŠø‘‡N²²
+»N²O«™»OêM ÷Šø‘‡Nºº»NºO«™»OêMÌ÷Šø‘‡NÄÄ»NÄO«™»OêM»€‹ø‘ØOqq
+PqâPjØQêMè€‹ø‘ØOxxPxâPjØQêM™‹ø‘ØOƒƒPƒâPjØQêMÄÔ‹ø‘«QİQ¨RRÕRğR‡Ø‹ø‘«QPPİQP¨RRÕRğRÛØ‹ø‘ˆS»S‡TR²TğRÜ‹ø‘ˆSPP»SP‡TR²TğR€î‹ø‘ÎT€UËUEıUğR…î‹ø‘ÎT  ˜V ËUEıUğRî‹ø‘ÎT##€U#ËUEıUğR—î‹ø‘ÎT$$˜V$ËUEıUğR¨î‹ø‘ÎT**€U*ËUEıUğRªî‹ø‘ÎT*
+*˜V*ËUEıUğRæî‹ø‘ÎT44€U4ËUEıUğRëî‹ø‘ÎT55˜V5ËUEıUğRöî‹ø‘ÎT88€U8ËUEıUğRûî‹ø‘ÎT99˜V9ËUEıUğR‡ï‹ø‘ÎT<<€U<ËUEıUğRï‹ø‘ÎT==˜V=ËUEıUğRšï‹ø‘ÎTAA€UAËUEıUğR ï‹ø‘ÎTBB˜VBËUEıUğRÂñ‹ø‘ãV,,–W,âWu’XğRÇñ‹ø‘ãV--®X-âWu’XğRÏñ‹ø‘ãV00–W0âWu’XğRÖñ‹ø‘ãV11®X1âWu’XğRïñ‹ø‘ãV99–W9âWu’XğRúñ‹ø‘ãV::®X:âWu’XğR…ò‹ø‘ãV<<–W<âWu’XğRò‹ø‘ãV==®X=âWu’XğRœò‹ø‘ãVBB–WBâWu’XğR®ò‹ø‘ãVCC®XCâWu’XğRÒò‹ø‘ãVKK–WKâWu’XğRÜò‹ø‘ãVLL®XLâWu’XğRèò‹ø‘ãVNN–WNâWu’XğRóò‹ø‘ãVOO®XOâWu’XğR€ó‹ø‘ãVSS–WSâWu’XğR‘ó‹ø‘ãVTT®XTâWu’XğR«ó‹ø‘ãVZZ–WZâWu’XğR­ó‹ø‘ãVZ
+Z®XZâWu’XğRÕó‹ø‘ãVdd–WdâWu’XğRÚó‹ø‘ãVee®XeâWu’XğRåó‹ø‘ãVhh–WhâWu’XğRêó‹ø‘ãVii®XiâWu’XğRöó‹ø‘ãVll–WlâWu’XğRüó‹ø‘ãVmm®XmâWu’XğR‰ô‹ø‘ãVqq–WqâWu’XğRô‹ø‘ãVrr®XrâWu’XğRÃõ‹ø‘úX		­Y	ùY»ZğRÉõ‹ø‘úX
+
+×Z
+ùY»ZğRÓø‘£[CCÙ[C¥\:k˜]·]”Şøš,Ñ]‹^Û^÷^š_†ßøÕ½_ö_Å`„aš_‰ßøÙ½_'.ö_Å`„aš_—ßøš,½_"#ö_Å`„aš_Ÿßøš,½_ö_Å`„aš_·ßø¦a½_
+ö_Å`„aš_Ôßø¨H½_ö_Å`„aš_ÖßøÕ½_ö_Å`„aš_Úßø¬a½_ö_Å`„aš_ÜßøÕ½_ö_Å`„aš_»àøš,±aêa»bõbš_Âàøš,±a—cæcõbš_Ÿáøšd dÚdªe&ğeš_¢áø“f d),Údªe&ğeš_¤áøšd d15Údªe&ğeš_Ìáøš, dÚdªe&ğeš_Øáø˜f d
+Údªe&ğeš_ÚáøÕ dÚdªe&ğeš_ÜáøÙ d!Údªe&ğeš_ááø“f d
+Údªe&ğeš_ãáøšd dÚdªe&ğeš_åáøÕ dÚdªe&ğeš_òáø“f d
+Údªe&ğeš_ôáøšd dÚdªe&ğeš_öáø˜f dÚdªe&ğeš_€âø¦a dÚdªe&ğeš_Óâøf£f	Şf¯gögš_ŒæøšhŸh	ÔhŸi·iÕiœæø¦aŸh	ÔhŸi·iÕiÑçøšhîi	ŸjæjùjÕiáçø¦aîiŸjæjùjÕi†èøšh“k	Ækl¤lÕi–èø¦a“kÆkl¤lÕi„óøšhÀlCC	ólC¼mAGÔmğm·ùøšh‰n33	¼n3…o27¨oğm¨ÿøšhÄoKK	öoKÃpIOõpÑG§øšhÄo!!	q!Ûq%õpš_Öø‘‰r+½r‰s³sÕiòøšhĞs@@	‚t@Ït>DìtÑGÄƒøšhĞs	‡uÒuìtš_‹“øÍ)ëuŸvëv†wš_…™øšh£w	ÖwŸx	µxÕi™ø¦a£w	ÖwŸx	µxÕiûÏø‘Ñx	
+†yĞyÿyzĞø‘Ñx1†yĞyÿyzšĞø‘Ñx1†yĞyÿyz´Ğø·zÑx8:†yĞyÿyzÚ×ø‘¾z	
+óz½{ì{z Øø‘Š|¾|‰}¶}zÍØø‘Š|¾|‰}¶}z»ùø‘Ó}!!“~!ê~)¦ÏØ¡øîöss¯€s‚<z´ÖÚ¡øîöss!¯€s‚<z´Öó³ø‘ò°°¦‚°ù‚1äàƒıƒ÷³ø‘ò°°¦‚°ù‚1äàƒıƒ‚´ø‘ò±±¦‚±ù‚1äàƒıƒ±´ø‘òÎÎ¦‚Îù‚1äàƒıƒµ´ø‘òÎ%Î&¦‚Îù‚1äàƒıƒÇ´ø‘òÏÏ¦‚Ïù‚1äàƒıƒË´ø‘òÏ%Ï&¦‚Ïù‚1äàƒıƒß´ø‘òÑÑ¦‚Ñù‚1äàƒıƒã´ø‘òÑ%Ñ&¦‚Ñù‚1äàƒıƒó´ø‘òÓ	Ó
+¦‚Óù‚1äàƒıƒÏµø‘òáá¦‚áù‚1äàƒıƒÓµø‘òáá ¦‚áù‚1äàƒıƒäµø‘òã	ã
+¦‚ãù‚1äàƒıƒôß“ø‘›„""Ê„"œ…@ü…”†øß“ø‘›„##Ê„#œ…@ü…”† á“ø‘›„==Ê„=œ…@ü…”†åÀ–ø‘¬†''Ú†'°‡ T‰ˆ”† Â–ø‘¬†IIÚ†I°‡ T‰ˆ”†ıß–ø ˆ²ˆÂ$Â4àˆÂ»‰Àëô‰‹Šƒà–ø¡Š²ˆÃ$Ã1àˆÃ»‰Àëô‰‹Š™à–ø°Š²ˆÆÆàˆÆ»‰Àëô‰‹Š²á–ø½Š²ˆÛÛ"àˆÛ»‰Àëô‰‹Šåá–ø½Š²ˆßßàˆß»‰Àëô‰‹Šâ–øÌŠ²ˆàà$àˆà»‰Àëô‰‹Šâ–øÌŠ²ˆáá$àˆá»‰Àëô‰‹Š®â–ø½Š²ˆáRá_àˆá»‰Àëô‰‹ŠÛâ–ø¡Š²ˆææàˆæ»‰Àëô‰‹Šğâ–ø°Š²ˆééàˆé»‰Àëô‰‹Š™ä–øÕŠ²ˆº%º(ÚŠº´‹¦½ô‰‹Šüå–øö‹²ˆ‚#‚,Œ‚ÚŒ„ô‰‹Šæ–ø ˆ²ˆƒ#ƒ3ŒƒÚŒ„ô‰‹Š˜æ–øÕŠ²ˆö(ö+‰öéóşô‰‹Šæ–øÕŠ²ˆ÷-÷0‰÷éóşô‰‹ŠÄæ–øœ²ˆüü‰üéóşô‰‹Šüç–øö‹²ˆéé¢éù×ğô‰‹Šè–ø ˆ²ˆíí¢íù×ğô‰‹Š—è–ø¡Š²ˆîî¢îù×ğô‰‹ŠÜ‡—ø¢³ # 2á ¹Ÿ¢áøã‡—ø‘³¡$¡-á¡¹Ÿ¢áøä——øö‹³E#E,™‘Eò‘DSáÑGƒ˜—ø’³HH™‘Hò‘DSáÑGÓ˜—ø’³J	J™‘Jò‘DSáÑG·™—ø’³PP™‘Pò‘DSáÑGÛø ---
+run:
+  queries:
+   -
+    pack: getting-started/codeql-extra-queries-cpp#2
+    relativeQueryPath: queryNotStaticFuncNullRef2.ql
+    relativeBqrsPath: getting-started/codeql-extra-queries-cpp/queryNotStaticFuncNullRef2.bqrs
+    metadata:
+      name: å¯¹äºå‡½æ•°ï¼Œå…¶æŒ‡é’ˆå‚æ•°åœ¨è§£å¼•ç”¨å‰ç¼ºå°‘NULLæ£€æŸ¥
+      id: cpp/unsafe-deref-liteos-fixed
+  extensionPacks: []
+  packs:
+    codeql/cpp-all#0:
+      name: codeql/cpp-all
+      version: 6.0.0
+      isLibrary: true
+      isExtensionPack: false
+      localPath: file:///C:/Users/36132/.codeql/packages/codeql/cpp-all/6.0.0/
+      localPackDefinitionFile: file:///C:/Users/36132/.codeql/packages/codeql/cpp-all/6.0.0/qlpack.yml
+      headSha: aa3000df1310b332ba1c84afec3bacb0aeb4dbbd
+      runDataExtensions: []
+    codeql/util#1:
+      name: codeql/util
+      version: 2.0.20
+      isLibrary: true
+      isExtensionPack: false
+      localPath: file:///C:/Users/36132/.codeql/packages/codeql/util/2.0.20/
+      localPackDefinitionFile: file:///C:/Users/36132/.codeql/packages/codeql/util/2.0.20/qlpack.yml
+      headSha: aa3000df1310b332ba1c84afec3bacb0aeb4dbbd
+      runDataExtensions: []
+    getting-started/codeql-extra-queries-cpp#2:
+      name: getting-started/codeql-extra-queries-cpp
+      version: 1.0.0
+      isLibrary: false
+      isExtensionPack: false
+      localPath: file:///C:/Users/36132/Desktop/ä¿¡å·¥æ‰€ç ”ç©¶/liteOSæ–‡æ¡£/dadapreprogress/codeql-custom-queries-cpp/
+      localPackDefinitionFile: file:///C:/Users/36132/Desktop/ä¿¡å·¥æ‰€ç ”ç©¶/liteOSæ–‡æ¡£/dadapreprogress/codeql-custom-queries-cpp/codeql-pack.yml
+      runDataExtensions:
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Boost.Asio.model.yml
+        index: 0
+        firstRowId: 0
+        rowCount: 6
+        locations:
+          lineNumbers: A=7+1*5
+          columnNumbers: A=9*6
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Boost.Asio.model.yml
+        index: 1
+        firstRowId: 6
+        rowCount: 4
+        locations:
+          lineNumbers: A=17+1*3
+          columnNumbers: A=9*4
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Boost.Asio.model.yml
+        index: 2
+        firstRowId: 10
+        rowCount: 1
+        locations:
+          lineNumbers: A=25
+          columnNumbers: A=9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CA2CAEX.model.yml
+        index: 0
+        firstRowId: 11
+        rowCount: 13
+        locations:
+          lineNumbers: A=6+1*12
+          columnNumbers: A=9*13
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlArray.model.yml
+        index: 0
+        firstRowId: 24
+        rowCount: 10
+        locations:
+          lineNumbers: A=6+1*9
+          columnNumbers: A=9*10
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlFile.model.yml
+        index: 0
+        firstRowId: 34
+        rowCount: 4
+        locations:
+          lineNumbers: A=6+1*3
+          columnNumbers: A=9*4
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlFileMappingBase.model.yml
+        index: 0
+        firstRowId: 38
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlList.model.yml
+        index: 0
+        firstRowId: 47
+        rowCount: 10
+        locations:
+          lineNumbers: A=6+1*9
+          columnNumbers: A=9*10
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CAtlTemporaryFile.model.yml
+        index: 0
+        firstRowId: 57
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CComBSTR.model.yml
+        index: 0
+        firstRowId: 60
+        rowCount: 28
+        locations:
+          lineNumbers: A=6+1*27
+          columnNumbers: A=9*28
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CComSafeArray.model.yml
+        index: 0
+        firstRowId: 88
+        rowCount: 21
+        locations:
+          lineNumbers: A=6+1*20
+          columnNumbers: A=9*21
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CPathT.model.yml
+        index: 0
+        firstRowId: 109
+        rowCount: 15
+        locations:
+          lineNumbers: A=6+1*10+4+1*3
+          columnNumbers: A=9*15
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CRegKey.model.yml
+        index: 0
+        firstRowId: 124
+        rowCount: 15
+        locations:
+          lineNumbers: A=6+1*14
+          columnNumbers: A=9*15
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CSimpleArray.model.yml
+        index: 0
+        firstRowId: 139
+        rowCount: 7
+        locations:
+          lineNumbers: A=6+1*6
+          columnNumbers: A=9*7
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CSimpleMap.model.yml
+        index: 0
+        firstRowId: 146
+        rowCount: 8
+        locations:
+          lineNumbers: A=6+1*7
+          columnNumbers: A=9*8
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CSimpleStringT.model.yml
+        index: 0
+        firstRowId: 154
+        rowCount: 37
+        locations:
+          lineNumbers: A=6+1*36
+          columnNumbers: A=9*37
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CStrBufT.model.yml
+        index: 0
+        firstRowId: 191
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CStringData.model.yml
+        index: 0
+        firstRowId: 194
+        rowCount: 1
+        locations:
+          lineNumbers: A=6
+          columnNumbers: A=9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CStringT.model.yml
+        index: 0
+        firstRowId: 195
+        rowCount: 113
+        locations:
+          lineNumbers: A=6+1*112
+          columnNumbers: A=9*113
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/CUrl.model.yml
+        index: 0
+        firstRowId: 308
+        rowCount: 17
+        locations:
+          lineNumbers: A=6+1*16
+          columnNumbers: A=9*17
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/ComPtr.model.yml
+        index: 0
+        firstRowId: 325
+        rowCount: 26
+        locations:
+          lineNumbers: A=6+1*25
+          columnNumbers: A=9*26
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/ComPtrRef.model.yml
+        index: 0
+        firstRowId: 351
+        rowCount: 5
+        locations:
+          lineNumbers: A=6+1+2*2+1
+          columnNumbers: A=9*5
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Oracle.oci.model.yml
+        index: 0
+        firstRowId: 356
+        rowCount: 2
+        locations:
+          lineNumbers: A=7+1
+          columnNumbers: A=9*2
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Windows.model.yml
+        index: 0
+        firstRowId: 358
+        rowCount: 16
+        locations:
+          lineNumbers: A=8+1*5+2+1+2+1*6+2
+          columnNumbers: A=9*16
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/Windows.model.yml
+        index: 1
+        firstRowId: 374
+        rowCount: 14
+        locations:
+          lineNumbers: A=32+1+2*2+1*2+2+1*6+2
+          columnNumbers: A=9*14
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Bsd.allocation.model.yml
+        index: 0
+        firstRowId: 388
+        rowCount: 2
+        locations:
+          lineNumbers: A=6+1
+          columnNumbers: A=9*2
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Glibc.allocation.model.yml
+        index: 0
+        firstRowId: 390
+        rowCount: 2
+        locations:
+          lineNumbers: A=6+1
+          columnNumbers: A=9*2
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/OpenSSL.allocation.model.yml
+        index: 0
+        firstRowId: 392
+        rowCount: 4
+        locations:
+          lineNumbers: A=6+1*3
+          columnNumbers: A=9*4
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Std.allocation.model.yml
+        index: 0
+        firstRowId: 396
+        rowCount: 10
+        locations:
+          lineNumbers: A=6+1*9
+          columnNumbers: A=9*10
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/allocation/Windows.allocation.model.yml
+        index: 0
+        firstRowId: 406
+        rowCount: 24
+        locations:
+          lineNumbers: A=6+1*23
+          columnNumbers: A=9*24
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.array.model.yml
+        index: 0
+        firstRowId: 430
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.deque.model.yml
+        index: 0
+        firstRowId: 439
+        rowCount: 69
+        locations:
+          lineNumbers: A=6+1*68
+          columnNumbers: A=9*69
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.forward_list.model.yml
+        index: 0
+        firstRowId: 508
+        rowCount: 52
+        locations:
+          lineNumbers: A=6+1*51
+          columnNumbers: A=9*52
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.list.model.yml
+        index: 0
+        firstRowId: 560
+        rowCount: 67
+        locations:
+          lineNumbers: A=6+1*66
+          columnNumbers: A=9*67
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/bsl.vector.model.yml
+        index: 0
+        firstRowId: 627
+        rowCount: 56
+        locations:
+          lineNumbers: A=6+1*55
+          columnNumbers: A=9*56
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/deallocation/Bsd.deallocation.model.yml
+        index: 0
+        firstRowId: 683
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/deallocation/Std.deallocation.model.yml
+        index: 0
+        firstRowId: 686
+        rowCount: 37
+        locations:
+          lineNumbers: A=6+1*36
+          columnNumbers: A=9*37
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/deallocation/Windows.deallocation.model.yml
+        index: 0
+        firstRowId: 723
+        rowCount: 36
+        locations:
+          lineNumbers: A=6+1*35
+          columnNumbers: A=9*36
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/brotli/brotli.model.yml
+        index: 0
+        firstRowId: 759
+        rowCount: 474
+        locations:
+          lineNumbers: A=7+1*473
+          columnNumbers: A=9*474
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/curl/curl.model.yml
+        index: 0
+        firstRowId: 1233
+        rowCount: 953
+        locations:
+          lineNumbers: A=7+1*952
+          columnNumbers: A=9*953
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/glibc/glibc.model.yml
+        index: 0
+        firstRowId: 2186
+        rowCount: 5488
+        locations:
+          lineNumbers: A=7+1*5487
+          columnNumbers: A=9*5488
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/libidn2/libidn2.model.yml
+        index: 0
+        firstRowId: 7674
+        rowCount: 142
+        locations:
+          lineNumbers: A=7+1*141
+          columnNumbers: A=9*142
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/libssh2/libssh2.model.yml
+        index: 0
+        firstRowId: 7816
+        rowCount: 511
+        locations:
+          lineNumbers: A=7+1*510
+          columnNumbers: A=9*511
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/libuv/libuv.model.yml
+        index: 0
+        firstRowId: 8327
+        rowCount: 640
+        locations:
+          lineNumbers: A=7+1*639
+          columnNumbers: A=9*640
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/nghttp2/nghttp2.model.yml
+        index: 0
+        firstRowId: 8967
+        rowCount: 565
+        locations:
+          lineNumbers: A=7+1*564
+          columnNumbers: A=9*565
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/openssl/openssl.model.yml
+        index: 0
+        firstRowId: 9532
+        rowCount: 21578
+        locations:
+          lineNumbers: A=7+1*21577
+          columnNumbers: A=9*21578
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/sqlite/sqlite.model.yml
+        index: 0
+        firstRowId: 31110
+        rowCount: 942
+        locations:
+          lineNumbers: A=7+1*941
+          columnNumbers: A=9*942
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/generated/zlib/zlib.model.yml
+        index: 0
+        firstRowId: 32052
+        rowCount: 162
+        locations:
+          lineNumbers: A=7+1*161
+          columnNumbers: A=9*162
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/oleauto.model.yml
+        index: 0
+        firstRowId: 32214
+        rowCount: 3
+        locations:
+          lineNumbers: A=6+1*2
+          columnNumbers: A=9*3
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/pthread.model.yml
+        index: 0
+        firstRowId: 32217
+        rowCount: 1
+        locations:
+          lineNumbers: A=6
+          columnNumbers: A=9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.array.model.yml
+        index: 0
+        firstRowId: 32218
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.deque.model.yml
+        index: 0
+        firstRowId: 32227
+        rowCount: 69
+        locations:
+          lineNumbers: A=6+1*68
+          columnNumbers: A=9*69
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.format.model.yml
+        index: 0
+        firstRowId: 32296
+        rowCount: 9
+        locations:
+          lineNumbers: A=6+1*8
+          columnNumbers: A=9*9
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.forward_list.model.yml
+        index: 0
+        firstRowId: 32305
+        rowCount: 52
+        locations:
+          lineNumbers: A=6+1*51
+          columnNumbers: A=9*52
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.iterator.model.yml
+        index: 0
+        firstRowId: 32357
+        rowCount: 6
+        locations:
+          lineNumbers: A=6+1*5
+          columnNumbers: A=9*6
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.list.model.yml
+        index: 0
+        firstRowId: 32363
+        rowCount: 67
+        locations:
+          lineNumbers: A=6+1*66
+          columnNumbers: A=9*67
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.thread.model.yml
+        index: 0
+        firstRowId: 32430
+        rowCount: 5
+        locations:
+          lineNumbers: A=6+1*4
+          columnNumbers: A=9*5
+       -
+        pack: codeql/cpp-all#0
+        relativePath: ext/std.vector.model.yml
+        index: 0
+        firstRowId: 32435
+        rowCount: 56
+        locations:
+          lineNumbers: A=6+1*55
+          columnNumbers: A=9*56
+metadata:
+  name: å¯¹äºå‡½æ•°ï¼Œå…¶æŒ‡é’ˆå‚æ•°åœ¨è§£å¼•ç”¨å‰ç¼ºå°‘NULLæ£€æŸ¥
+  id: cpp/unsafe-deref-liteos-fixed

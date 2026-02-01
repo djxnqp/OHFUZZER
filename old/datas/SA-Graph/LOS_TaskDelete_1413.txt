@@ -1,0 +1,85 @@
+LOS_TaskDelete(0x12f18) 
+<<<跳转指令: 000130dc: bl	#0x12660,跳转指令上下文: 000130b4: strh	r2, [r3, #4]
+000130b8: ldr	r3, [fp, #-8]
+000130bc: mvn	r2, #0
+000130c0: str	r2, [r3, #0x48]
+000130c4: ldr	r3, [fp, #-8]
+000130c8: mov	r2, #0
+000130cc: str	r2, [r3, #0x54]
+000130d0: ldr	r0, [fp, #-0x18]
+000130d4: bl	#0x19cd0
+000130d8: ldr	r0, [fp, #-8]
+000130dc: bl	#0x12660
+000130e0: ldr	r3, [fp, #-8]
+000130e4: ldrb	r3, [r3, #0xb]
+000130e8: ubfx	r3, r3, #7, #1
+000130ec: uxtb	r3, r3
+000130f0: mov	r1, r3
+000130f4: ldr	r0, [fp, #-8]
+000130f8: bl	#0x127e8
+000130fc: mov	r3, r0
+00013100: cmp	r3, #0>>>
+  OsTaskSyncWake(0x12660) 
+<<<跳转指令: 00012720: bl	#0x14b24,跳转指令上下文: 000126f8: movw	r1, #0x4008
+000126fc: movt	r1, #3
+00012700: movw	r0, #0x4014
+00012704: movt	r0, #3
+00012708: bl	#0x13e04
+0001270c: b	#0x1270c
+00012710: movw	r0, #0x4b40
+00012714: movt	r0, #4
+00012718: bl	#0x11794
+0001271c: ldr	r0, [fp, #-8]
+00012720: bl	#0x14b24
+00012724: ldr	r0, [fp, #-8]
+00012728: bl	#0x1472c
+0001272c: movw	r0, #0x4b40
+00012730: movt	r0, #4
+00012734: bl	#0x11768
+00012738: nop	
+0001273c: sub	sp, fp, #4
+00012740: pop	{fp, pc}
+00012744: str	fp, [sp, #-4]!>>>
+  LOS_SemPost(0x14b24) 
+<<<跳转指令: 00014cdc: bl	#0x1ad0c,跳转指令上下文: 00014cb4: str	r2, [r3, #0x1c]
+00014cb8: mov	r1, #8
+00014cbc: ldr	r0, [fp, #-0x14]
+00014cc0: bl	#0x13578
+00014cc4: ldr	r3, [fp, #-0x20]
+00014cc8: mov	r1, r3
+00014ccc: movw	r0, #0x4b40
+00014cd0: movt	r0, #4
+00014cd4: bl	#0x142a4
+00014cd8: mov	r0, #0xf
+00014cdc: bl	#0x1ad0c
+00014ce0: bl	#0x141e0
+00014ce4: mov	r3, #0
+00014ce8: b	#0x14d20
+00014cec: ldr	r3, [fp, #-0x24]
+00014cf0: ldrh	r2, [r3, #2]
+00014cf4: add	r2, r2, #1
+00014cf8: uxth	r2, r2
+00014cfc: strh	r2, [r3, #2]
+00014d00: b	#0x14d08>>>
+  LOS_MpSchedule(0x1ad0c) 
+<<<跳转指令: 0001ad48: bl	#0x1fc28,跳转指令上下文: 0001ad20: str	r0, [fp, #-8]
+0001ad24: mov	r2, #1
+0001ad28: ldr	r3, [fp, #-8]
+0001ad2c: lsl	r3, r2, r3
+0001ad30: mvn	r3, r3
+0001ad34: ldr	r2, [fp, #-0x10]
+0001ad38: and	r3, r3, r2
+0001ad3c: str	r3, [fp, #-0x10]
+0001ad40: mov	r1, #1
+0001ad44: ldr	r0, [fp, #-0x10]
+0001ad48: bl	#0x1fc28
+0001ad4c: str	r0, [fp, #-0xc]
+0001ad50: ldr	r3, [fp, #-0xc]
+0001ad54: cmp	r3, #0
+0001ad58: nop	
+0001ad5c: sub	sp, fp, #4
+0001ad60: pop	{fp, pc}
+0001ad64: str	fp, [sp, #-4]!
+0001ad68: add	fp, sp, #0
+0001ad6c: nop>>>
+  HalIrqSendIpi(0x1fc28)

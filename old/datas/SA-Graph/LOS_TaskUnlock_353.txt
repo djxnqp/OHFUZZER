@@ -1,0 +1,85 @@
+LOS_TaskUnlock(0x137e0) 
+<<<跳转指令: 00013898: bl	#0x11734,跳转指令上下文: 00013870: movt	r3, #4
+00013874: ldr	r3, [r3]
+00013878: and	r3, r3, r2
+0001387c: cmp	r3, #0
+00013880: beq	#0x138a0
+00013884: ldr	r3, [fp, #-0xc]
+00013888: mov	r2, #0
+0001388c: str	r2, [r3, #0x20]
+00013890: ldr	r0, [fp, #-0x10]
+00013894: bl	#0x115ec
+00013898: bl	#0x11734
+0001389c: b	#0x138a8
+000138a0: ldr	r0, [fp, #-0x10]
+000138a4: bl	#0x115ec
+000138a8: sub	sp, fp, #4
+000138ac: pop	{fp, pc}
+000138b0: push	{fp, lr}
+000138b4: add	fp, sp, #4
+000138b8: sub	sp, sp, #0x10
+000138bc: mov	r3, #0>>>
+  LOS_Schedule(0x11734) 
+<<<跳转指令: 00011760: bl	#0x178e0,跳转指令上下文: 00011738: add	fp, sp, #4
+0001173c: bl	#0x1a7d0
+00011740: mov	r3, r0
+00011744: cmp	r3, #0
+00011748: beq	#0x11760
+0001174c: bl	#0x11638
+00011750: mov	r3, r0
+00011754: mov	r2, #1
+00011758: str	r2, [r3, #0x20]
+0001175c: pop	{fp, pc}
+00011760: bl	#0x178e0
+00011764: pop	{fp, pc}
+00011768: push	{fp, lr}
+0001176c: add	fp, sp, #4
+00011770: sub	sp, sp, #8
+00011774: str	r0, [fp, #-8]
+00011778: bl	#0x1378c
+0001177c: ldr	r3, [fp, #-8]
+00011780: mov	r0, r3
+00011784: bl	#0x25050>>>
+  OsSchedPreempt(0x178e0) 
+<<<跳转指令: 00017960: bl	#0x17dec,跳转指令上下文: 00017938: ldr	r3, [fp, #-8]
+0001793c: ldrh	r3, [r3, #0x68]
+00017940: cmp	r3, #0
+00017944: bne	#0x17968
+00017948: ldr	r3, [fp, #-8]
+0001794c: add	r2, r3, #0x34
+00017950: ldr	r3, [fp, #-8]
+00017954: ldrh	r3, [r3, #6]
+00017958: mov	r1, r3
+0001795c: mov	r0, r2
+00017960: bl	#0x17dec
+00017964: b	#0x17984
+00017968: ldr	r3, [fp, #-8]
+0001796c: add	r2, r3, #0x34
+00017970: ldr	r3, [fp, #-8]
+00017974: ldrh	r3, [r3, #6]
+00017978: mov	r1, r3
+0001797c: mov	r0, r2
+00017980: bl	#0x17d10
+00017984: bl	#0x1773c>>>
+  OsPriQueueEnqueue(0x17dec) 
+<<<跳转指令: 00017eb8: bl	#0x17a9c,跳转指令上下文: 00017e90: movt	r3, #4
+00017e94: str	r2, [r3]
+00017e98: movw	r3, #0x4c5c
+00017e9c: movt	r3, #4
+00017ea0: ldr	r2, [r3]
+00017ea4: ldr	r3, [fp, #-0xc]
+00017ea8: lsl	r3, r3, #3
+00017eac: add	r3, r2, r3
+00017eb0: ldr	r1, [fp, #-8]
+00017eb4: mov	r0, r3
+00017eb8: bl	#0x17a9c
+00017ebc: nop	
+00017ec0: sub	sp, fp, #4
+00017ec4: pop	{fp, pc}
+00017ec8: push	{fp, lr}
+00017ecc: add	fp, sp, #4
+00017ed0: sub	sp, sp, #0x10
+00017ed4: str	r0, [fp, #-0x10]
+00017ed8: mov	r3, #0
+00017edc: str	r3, [fp, #-8]>>>
+  LOS_ListTailInsert(0x17a9c)

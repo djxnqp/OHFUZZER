@@ -1,0 +1,44 @@
+=== 函数内容 ===
+    const char *msg;      //line 582
+{      //line 583
+    /* free previously allocated message and clear */      //line 584
+    if (state->msg != NULL) {      //line 585
+        if (state->err != Z_MEM_ERROR)      //line 586
+            free(state->msg);      //line 587
+        state->msg = NULL;      //line 588
+    }      //line 589
+      //line 590
+    /* if fatal, set state->x.have to 0 so that the gzgetc() macro fails */      //line 591
+    if (err != Z_OK && err != Z_BUF_ERROR)      //line 592
+        state->x.have = 0;      //line 593
+      //line 594
+    /* set error code, and if no message, then done */      //line 595
+    state->err = err;      //line 596
+    if (msg == NULL)      //line 597
+        return;      //line 598
+      //line 599
+    /* for an out of memory error, return literal string when requested */      //line 600
+    if (err == Z_MEM_ERROR)      //line 601
+        return;      //line 602
+      //line 603
+    /* construct error message with path */      //line 604
+    if ((state->msg = (char *)malloc(strlen(state->path) + strlen(msg) + 3)) ==      //line 605
+            NULL) {      //line 606
+        state->err = Z_MEM_ERROR;      //line 607
+        return;      //line 608
+    }      //line 609
+#if !defined(NO_snprintf) && !defined(NO_vsnprintf)      //line 610
+    (void)snprintf(state->msg, strlen(state->path) + strlen(msg) + 3,      //line 611
+                   "%s%s%s", state->path, ": ", msg);      //line 612
+#else      //line 613
+    strcpy(state->msg, state->path);      //line 614
+    strcat(state->msg, ": ");      //line 615
+    strcat(state->msg, msg);      //line 616
+#endif      //line 617
+}      //line 618
+
+=== 不安全信息 ===
+Function gz_error has malloc at line 605 that may not be freed before return at line 608
+
+=== 分析结果 ===
+不是漏洞(误报)。分析：line605的malloc仅在返回NULL（分配失败）时才会触发line608的return，此时state->msg未被实际分配内存，无需释放；若malloc成功则不会进入line606-608的NULL分支，后续流程会处理该内存（如后续可能被free），不存在未释放的情况。

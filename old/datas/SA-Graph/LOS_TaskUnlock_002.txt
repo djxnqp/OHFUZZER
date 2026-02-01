@@ -1,0 +1,22 @@
+LOS_TaskUnlock(0x137e0) 
+<<<跳转指令: 00013804: bl	#0x11638,跳转指令上下文: 000137dc: pop	{fp, pc}
+000137e0: push	{fp, lr}
+000137e4: add	fp, sp, #4
+000137e8: sub	sp, sp, #0x10
+000137ec: mov	r3, #0
+000137f0: str	r3, [fp, #-8]
+000137f4: mov	r3, #0
+000137f8: str	r3, [fp, #-0xc]
+000137fc: bl	#0x115bc
+00013800: str	r0, [fp, #-0x10]
+00013804: bl	#0x11638
+00013808: str	r0, [fp, #-0xc]
+0001380c: ldr	r3, [fp, #-0xc]
+00013810: add	r3, r3, #0x14
+00013814: str	r3, [fp, #-8]
+00013818: ldr	r3, [fp, #-8]
+0001381c: ldr	r3, [r3]
+00013820: cmp	r3, #0
+00013824: beq	#0x138a0
+00013828: ldr	r3, [fp, #-8]>>>
+  OsPercpuGet(0x11638)

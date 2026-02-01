@@ -1,0 +1,18 @@
+{
+    "local_tool": {
+        "func_coverage": 0.04,
+        "edge_coverage": 0.04
+    },
+    "5baseline-codecheck-nullpointerderef": {
+        "func_coverage": 0.0,
+        "edge_coverage": 0.0
+    },
+    "5baseline-cppcheck-nullpointerderef": {
+        "func_coverage": 0.03,
+        "edge_coverage": 0.03
+    },
+    "5baseline-TscanCode-nullpointerderef": {
+        "func_coverage": 0.04,
+        "edge_coverage": 0.03
+    }
+}

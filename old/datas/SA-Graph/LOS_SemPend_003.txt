@@ -1,0 +1,22 @@
+LOS_SemPend(0x148cc) 
+<<<跳转指令: 000149c4: bl	#0x142d4,跳转指令上下文: 0001499c: uxth	r3, r3
+000149a0: movw	r0, #0x802
+000149a4: blx	r4
+000149a8: bl	#0x1a7d0
+000149ac: mov	r3, r0
+000149b0: cmp	r3, #0
+000149b4: beq	#0x149c4
+000149b8: movw	r3, #0x705
+000149bc: movt	r3, #0x200
+000149c0: b	#0x14b18
+000149c4: bl	#0x142d4
+000149c8: str	r0, [fp, #-0x14]
+000149cc: bl	#0x14178
+000149d0: mov	r3, r0
+000149d4: cmp	r3, #0
+000149d8: bne	#0x149e8
+000149dc: movw	r3, #0x706
+000149e0: movt	r3, #0x200
+000149e4: b	#0x14b18
+000149e8: sub	r3, fp, #0x1c>>>
+  OsCurrTaskGet(0x142d4)

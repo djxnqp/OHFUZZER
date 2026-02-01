@@ -1,0 +1,554 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+int _netif_set(char * cmd_name, netif_t * iface, char * key, char * value)
+{      //line 1508
+    if ((strcmp("addr", key) == 0) || (strcmp("addr_short", key) == 0)) {      //line 1509
+        return _netif_set_addr(iface, NETOPT_ADDRESS, value);      //line 1510
+    }      //line 1511
+    else if (strcmp("addr_long", key) == 0) {      //line 1512
+        return _netif_set_addr(iface, NETOPT_ADDRESS_LONG, value);      //line 1513
+    }      //line 1514
+    else if (strcmp("cca_threshold", key) == 0) {      //line 1515
+        return _netif_set_u8(iface, NETOPT_CCA_THRESHOLD, 0, value);      //line 1516
+    }      //line 1517
+    else if ((strcmp("frequency", key) == 0) || (strcmp("freq", key) == 0)) {      //line 1518
+        return _netif_set_u32(iface, NETOPT_CHANNEL_FREQUENCY, 0, value);      //line 1519
+    }      //line 1520
+#if IS_USED(MODULE_SHELL_CMD_GNRC_NETIF_LORA)      //line 1521
+    else if ((strcmp("bandwidth", key) == 0) || (strcmp("bw", key) == 0)) {      //line 1522
+        return _netif_set_bandwidth(iface, value);      //line 1523
+    }      //line 1524
+    else if ((strcmp("spreading_factor", key) == 0) || (strcmp("sf", key) == 0)) {      //line 1525
+        return _netif_set_u8(iface, NETOPT_SPREADING_FACTOR, 0, value);      //line 1526
+    }      //line 1527
+    else if ((strcmp("coding_rate", key) == 0) || (strcmp("cr", key) == 0)) {      //line 1528
+        return _netif_set_coding_rate(iface, value);      //line 1529
+    }      //line 1530
+#endif  /* MODULE_SHELL_CMD_GNRC_NETIF_LORA */      //line 1531
+#if IS_USED(MODULE_SHELL_CMD_GNRC_NETIF_LORAWAN)      //line 1532
+#if IS_USED(MODULE_GNRC_LORAWAN_1_1)      //line 1533
+    else if (strcmp("joineui", key) == 0) {      //line 1534
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_JOINEUI, value);      //line 1535
+    }      //line 1536
+    else if (strcmp("fnwksintkey", key) == 0) {      //line 1537
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_FNWKSINTKEY, value);      //line 1538
+    }      //line 1539
+    else if (strcmp("snwksintkey", key) == 0) {      //line 1540
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_SNWKSINTKEY, value);      //line 1541
+    }      //line 1542
+    else if (strcmp("nwksenckey", key) == 0) {      //line 1543
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_NWKSENCKEY, value);      //line 1544
+    }      //line 1545
+    else if (strcmp("nwkkey", key) == 0) {      //line 1546
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_NWKKEY, value);      //line 1547
+    }      //line 1548
+#else      //line 1549
+    else if (strcmp("appeui", key) == 0) {      //line 1550
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_APPEUI, value);      //line 1551
+    }      //line 1552
+    else if (strcmp("nwkskey", key) == 0) {      //line 1553
+        return _netif_set_addr(iface, NETOPT_LORAWAN_NWKSKEY, value);      //line 1554
+    }      //line 1555
+#endif /* IS_USED(MODULE_GNRC_LORAWAN_1_1) */      //line 1556
+    else if (strcmp("appskey", key) == 0) {      //line 1557
+        return _netif_set_addr(iface, NETOPT_LORAWAN_APPSKEY, value);      //line 1558
+    }      //line 1559
+    else if (strcmp("appkey", key) == 0) {      //line 1560
+        return _netif_set_lw_key(iface, NETOPT_LORAWAN_APPKEY, value);      //line 1561
+    }      //line 1562
+    else if (strcmp("deveui", key) == 0) {      //line 1563
+        return _netif_set_addr(iface, NETOPT_ADDRESS_LONG, value);      //line 1564
+    }      //line 1565
+      //line 1566
+    else if (strcmp("dr", key) == 0) {      //line 1567
+        return _netif_set_u8(iface, NETOPT_LORAWAN_DR, 0, value);      //line 1568
+    }      //line 1569
+    else if (strcmp("rx2_dr", key) == 0) {      //line 1570
+        return _netif_set_u8(iface, NETOPT_LORAWAN_RX2_DR, 0, value);      //line 1571
+    }      //line 1572
+#endif /* MODULE_SHELL_CMD_GNRC_NETIF_LORAWAN */      //line 1573
+#ifdef MODULE_NETDEV_IEEE802154_MULTIMODE      //line 1574
+    else if ((strcmp("phy_mode", key) == 0) || (strcmp("phy", key) == 0)) {      //line 1575
+        return _netif_set_ieee802154_phy_mode(iface, value);      //line 1576
+    }      //line 1577
+#endif /* MODULE_NETDEV_IEEE802154_MULTIMODE */      //line 1578
+#ifdef MODULE_NETDEV_IEEE802154_OQPSK      //line 1579
+    else if (strcmp("high_rate", key) == 0) {      //line 1580
+        return _netif_set_u8(iface, NETOPT_OQPSK_RATE, 0, value);      //line 1581
+    }      //line 1582
+#endif /* MODULE_NETDEV_IEEE802154_OQPSK */      //line 1583
+#ifdef MODULE_NETDEV_IEEE802154_MR_OQPSK      //line 1584
+    else if ((strcmp("chip_rate", key) == 0) || (strcmp("chips", key) == 0)) {      //line 1585
+        return _netif_set_u16(iface, NETOPT_MR_OQPSK_CHIPS, 0, value);      //line 1586
+    }      //line 1587
+    else if (strcmp("rate_mode", key) == 0) {      //line 1588
+        return _netif_set_u8(iface, NETOPT_MR_OQPSK_RATE, 0, value);      //line 1589
+    }      //line 1590
+#endif /* MODULE_NETDEV_IEEE802154_MR_OQPSK */      //line 1591
+#ifdef MODULE_NETDEV_IEEE802154_MR_OFDM      //line 1592
+    else if ((strcmp("option", key) == 0) || (strcmp("opt", key) == 0)) {      //line 1593
+        return _netif_set_u8(iface, NETOPT_MR_OFDM_OPTION, 0, value);      //line 1594
+    }      //line 1595
+    else if ((strcmp("scheme", key) == 0) || (strcmp("mcs", key) == 0)) {      //line 1596
+        return _netif_set_u8(iface, NETOPT_MR_OFDM_MCS, 0, value);      //line 1597
+    }      //line 1598
+#endif /* MODULE_NETDEV_IEEE802154_MR_OFDM */      //line 1599
+#ifdef MODULE_NETDEV_IEEE802154_MR_FSK      //line 1600
+    else if ((strcmp("modulation_index", key) == 0) || (strcmp("midx", key) == 0)) {      //line 1601
+        return _netif_set_fsk_modulation_index(iface, value);      //line 1602
+    }      //line 1603
+    else if ((strcmp("modulation_order", key) == 0) || (strcmp("mord", key) == 0)) {      //line 1604
+        return _netif_set_u8(iface, NETOPT_MR_FSK_MODULATION_ORDER, 0, value);      //line 1605
+    }      //line 1606
+    else if ((strcmp("symbol_rate", key) == 0) || (strcmp("srate", key) == 0)) {      //line 1607
+        return _netif_set_u16(iface, NETOPT_MR_FSK_SRATE, 0, value);      //line 1608
+    }      //line 1609
+    else if ((strcmp("forward_error_correction", key) == 0) || (strcmp("fec", key) == 0)) {      //line 1610
+        return _netif_set_fsk_fec(iface, value);      //line 1611
+    }      //line 1612
+    else if ((strcmp("channel_spacing", key) == 0) || (strcmp("bw", key) == 0)) {      //line 1613
+        return _netif_set_u16(iface, NETOPT_CHANNEL_SPACING, 0, value);      //line 1614
+    }      //line 1615
+#endif /* MODULE_NETDEV_IEEE802154_MR_FSK */      //line 1616
+    else if ((strcmp("channel", key) == 0) || (strcmp("chan", key) == 0)) {      //line 1617
+        return _netif_set_u16(iface, NETOPT_CHANNEL, 0, value);      //line 1618
+    }      //line 1619
+    else if (strcmp("csma_retries", key) == 0) {      //line 1620
+        return _netif_set_u8(iface, NETOPT_CSMA_RETRIES, 0, value);      //line 1621
+    }      //line 1622
+    else if ((strcmp("hl", key) == 0) || (strcmp("hop_limit", key) == 0)) {      //line 1623
+        return _netif_set_u8(iface, NETOPT_HOP_LIMIT, 0, value);      //line 1624
+    }      //line 1625
+    else if (strcmp("key", key) == 0) {      //line 1626
+        return _netif_set_encrypt_key(iface, NETOPT_ENCRYPTION_KEY, value);      //line 1627
+    }      //line 1628
+#ifdef MODULE_GNRC_IPV6      //line 1629
+    else if (strcmp("mtu", key) == 0) {      //line 1630
+        return _netif_set_u16(iface, NETOPT_MAX_PDU_SIZE, GNRC_NETTYPE_IPV6,      //line 1631
+                              value);      //line 1632
+    }      //line 1633
+#endif      //line 1634
+    else if ((strcmp("nid", key) == 0) || (strcmp("pan", key) == 0) ||      //line 1635
+             (strcmp("pan_id", key) == 0)) {      //line 1636
+        return _netif_set_u16(iface, NETOPT_NID, 0, value);      //line 1637
+    }      //line 1638
+    else if (strcmp("page", key) == 0) {      //line 1639
+        return _netif_set_u16(iface, NETOPT_CHANNEL_PAGE, 0, value);      //line 1640
+    }      //line 1641
+    else if (strcmp("power", key) == 0) {      //line 1642
+        return _netif_set_i16(iface, NETOPT_TX_POWER, value);      //line 1643
+    }      //line 1644
+    else if (strcmp("retrans", key) == 0) {      //line 1645
+        return _netif_set_u8(iface, NETOPT_RETRANS, 0, value);      //line 1646
+    }      //line 1647
+    else if (strcmp("src_len", key) == 0) {      //line 1648
+        return _netif_set_u16(iface, NETOPT_SRC_LEN, 0, value);      //line 1649
+    }      //line 1650
+    else if (strcmp("state", key) == 0) {      //line 1651
+        return _netif_set_state(iface, value);      //line 1652
+    }      //line 1653
+      //line 1654
+    _set_usage(cmd_name);      //line 1655
+    return 1;      //line 1656
+}      //line 1657
+此函数可能存在的漏洞:静态方法 '_netif_set' 的参数 'value' 在解引用前未进行NULL检查，且调用者 '_gnrc_netif_config' 也未进行NULL检查
+[调用函数定义]
+int _gnrc_netif_config(int argc, char ** argv)
+{      //line 1817
+    if (argc < 2) {      //line 1818
+        netif_t *last = NULL;      //line 1819
+      //line 1820
+        /* Get interfaces in reverse order since the list is used like a stack.      //line 1821
+         * Stop when first netif in list already has been listed. */      //line 1822
+        while (last != netif_iter(NULL)) {      //line 1823
+            netif_t *netif = NULL;      //line 1824
+            netif_t *next = netif_iter(netif);      //line 1825
+            /* Step until next is end of list or was previously listed. */      //line 1826
+            do {      //line 1827
+                netif = next;      //line 1828
+                next = netif_iter(netif);      //line 1829
+            } while (next && next != last);      //line 1830
+            _netif_list(netif);      //line 1831
+            last = netif;      //line 1832
+        }      //line 1833
+      //line 1834
+        return 0;      //line 1835
+    }      //line 1836
+    else {      //line 1837
+        netif_t *iface = netif_get_by_name(argv[1]);      //line 1838
+        if (!iface) {      //line 1839
+            if ((strcmp(argv[1], "help") == 0) ||      //line 1840
+                (strcmp(argv[1], "--help") == 0)) {      //line 1841
+                _usage(argv[0]);      //line 1842
+                return 0;      //line 1843
+            }      //line 1844
+            else {      //line 1845
+                printf("error: invalid interface given\n");      //line 1846
+                return 1;      //line 1847
+            }      //line 1848
+        }      //line 1849
+      //line 1850
+        if (argc < 3) {      //line 1851
+            _netif_list(iface);      //line 1852
+            return 0;      //line 1853
+        }      //line 1854
+        else if (strcmp(argv[2], "set") == 0) {      //line 1855
+            if (argc < 5) {      //line 1856
+                _set_usage(argv[0]);      //line 1857
+                return 1;      //line 1858
+            }      //line 1859
+      //line 1860
+            return _netif_set(argv[0], iface, argv[3], argv[4]);      //line 1861
+        }      //line 1862
+        else if (strcmp(argv[2], "up") == 0) {      //line 1863
+            return _netif_link(iface, NETOPT_ENABLE);      //line 1864
+        }      //line 1865
+        else if (strcmp(argv[2], "down") == 0) {      //line 1866
+            return _netif_link(iface, NETOPT_DISABLE);      //line 1867
+        }      //line 1868
+        else if (strcmp(argv[2], "add") == 0) {      //line 1869
+            if (argc < 4) {      //line 1870
+                _add_usage(argv[0]);      //line 1871
+                return 1;      //line 1872
+            }      //line 1873
+      //line 1874
+            return _netif_add(argv[0], iface, argc - 3, argv + 3);      //line 1875
+        }      //line 1876
+        else if (strcmp(argv[2], "del") == 0) {      //line 1877
+            if (argc < 4) {      //line 1878
+                _del_usage(argv[0]);      //line 1879
+                return 1;      //line 1880
+            }      //line 1881
+      //line 1882
+            return _netif_del(iface, argv[3]);      //line 1883
+        }      //line 1884
+#ifdef MODULE_L2FILTER      //line 1885
+        else if (strcmp(argv[2], "l2filter") == 0) {      //line 1886
+            if (argc < 5) {      //line 1887
+                _l2filter_usage(argv[2]);      //line 1888
+            }      //line 1889
+            else if (strcmp(argv[3], "add") == 0) {      //line 1890
+                return _netif_addrm_l2filter(iface, argv[4], true);      //line 1891
+            }      //line 1892
+            else if (strcmp(argv[3], "del") == 0) {      //line 1893
+                return _netif_addrm_l2filter(iface, argv[4], false);      //line 1894
+            }      //line 1895
+            else {      //line 1896
+                _l2filter_usage(argv[2]);      //line 1897
+            }      //line 1898
+            return 1;      //line 1899
+        }      //line 1900
+#endif      //line 1901
+#ifdef MODULE_NETSTATS      //line 1902
+        else if (strcmp(argv[2], "stats") == 0) {      //line 1903
+            uint8_t module;      //line 1904
+            bool reset = false;      //line 1905
+      //line 1906
+            /* check for requested module */      //line 1907
+            if ((argc == 3) || (strcmp(argv[3], "all") == 0)) {      //line 1908
+                module = NETSTATS_ALL;      //line 1909
+            }      //line 1910
+            else if (strcmp(argv[3], "l2") == 0) {      //line 1911
+                module = NETSTATS_LAYER2;      //line 1912
+            }      //line 1913
+            else if (strcmp(argv[3], "ipv6") == 0) {      //line 1914
+                module = NETSTATS_IPV6;      //line 1915
+            }      //line 1916
+            else {      //line 1917
+                printf("Module %s doesn't exist or does not provide statistics.\n", argv[3]);      //line 1918
+      //line 1919
+                return 0;      //line 1920
+            }      //line 1921
+      //line 1922
+            /* check if reset flag was given */      //line 1923
+            if ((argc > 4) && (strncmp(argv[4], "reset", 5) == 0)) {      //line 1924
+                reset = true;      //line 1925
+            }      //line 1926
+            if (module & NETSTATS_LAYER2) {      //line 1927
+                _netif_stats(iface, NETSTATS_LAYER2, reset);      //line 1928
+            }      //line 1929
+            if (module & NETSTATS_IPV6) {      //line 1930
+                _netif_stats(iface, NETSTATS_IPV6, reset);      //line 1931
+            }      //line 1932
+      //line 1933
+            return 1;      //line 1934
+        }      //line 1935
+#endif      //line 1936
+        else if (strcmp(argv[2], "help") == 0) {      //line 1937
+            _usage(argv[0]);      //line 1938
+            return 0;      //line 1939
+        }      //line 1940
+        else {      //line 1941
+            return _netif_flag(argv[0], iface, argv[2]);      //line 1942
+        }      //line 1943
+    }      //line 1944
+      //line 1945
+    _usage(argv[0]);      //line 1946
+    return 1;      //line 1947
+}      //line 1948
+调用函数在第1861行调用了被测函数
+[潜在漏洞描述]
+调用函数在第1861行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 '_netif_set' 的参数 'value' 在解引用前未进行NULL检查，且调用者 '_gnrc_netif_config' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第1649行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+The function is defined in a C file and there is no need to include a header file.
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

@@ -1,0 +1,85 @@
+LOS_EventRead(0x296d8) 
+<<<跳转指令: 0002970c: bl	#0x2947c,跳转指令上下文: 000296e4: str	r0, [fp, #-8]
+000296e8: str	r1, [fp, #-0xc]
+000296ec: str	r2, [fp, #-0x10]
+000296f0: str	r3, [fp, #-0x14]
+000296f4: mov	r3, #0
+000296f8: str	r3, [sp]
+000296fc: ldr	r3, [fp, #-0x14]
+00029700: ldr	r2, [fp, #-0x10]
+00029704: ldr	r1, [fp, #-0xc]
+00029708: ldr	r0, [fp, #-8]
+0002970c: bl	#0x2947c
+00029710: mov	r3, r0
+00029714: mov	r0, r3
+00029718: sub	sp, fp, #4
+0002971c: pop	{fp, pc}
+00029720: push	{fp, lr}
+00029724: add	fp, sp, #4
+00029728: sub	sp, sp, #8
+0002972c: str	r0, [fp, #-8]
+00029730: str	r1, [fp, #-0xc]>>>
+  OsEventRead(0x2947c) 
+<<<跳转指令: 000294f4: bl	#0x29334,跳转指令上下文: 000294cc: movt	r0, #4
+000294d0: bl	#0x28f64
+000294d4: sub	r3, fp, #0xc
+000294d8: str	r3, [sp, #4]
+000294dc: ldr	r3, [fp, #4]
+000294e0: str	r3, [sp]
+000294e4: ldr	r3, [fp, #-0x1c]
+000294e8: ldr	r2, [fp, #-0x18]
+000294ec: ldr	r1, [fp, #-0x14]
+000294f0: ldr	r0, [fp, #-0x10]
+000294f4: bl	#0x29334
+000294f8: str	r0, [fp, #-8]
+000294fc: ldr	r3, [fp, #-0xc]
+00029500: mov	r1, r3
+00029504: movw	r0, #0x4b40
+00029508: movt	r0, #4
+0002950c: bl	#0x28f9c
+00029510: ldr	r3, [fp, #-8]
+00029514: mov	r0, r3
+00029518: sub	sp, fp, #4>>>
+  OsEventReadImp(0x29334) 
+<<<跳转指令: 000293ec: bl	#0x134bc,跳转指令上下文: 000293c4: ldr	r2, [fp, #-0x14]
+000293c8: str	r2, [r3, #0x54]
+000293cc: ldr	r3, [fp, #-0xc]
+000293d0: ldr	r2, [fp, #-0x18]
+000293d4: str	r2, [r3, #0x58]
+000293d8: ldr	r3, [fp, #-0x10]
+000293dc: add	r3, r3, #4
+000293e0: ldr	r2, [fp, #-0x1c]
+000293e4: mov	r1, #8
+000293e8: mov	r0, r3
+000293ec: bl	#0x134bc
+000293f0: bl	#0x1773c
+000293f4: ldr	r3, [fp, #8]
+000293f8: ldr	r3, [r3]
+000293fc: mov	r1, r3
+00029400: movw	r0, #0x4b40
+00029404: movt	r0, #4
+00029408: bl	#0x28f9c
+0002940c: ldr	r1, [fp, #8]
+00029410: movw	r0, #0x4b40>>>
+  OsTaskWait(0x134bc) 
+<<<跳转指令: 000134e8: bl	#0x11860,跳转指令上下文: 000134c0: add	fp, sp, #4
+000134c4: sub	sp, sp, #0x18
+000134c8: str	r0, [fp, #-0x10]
+000134cc: mov	r3, r1
+000134d0: str	r2, [fp, #-0x18]
+000134d4: strh	r3, [fp, #-0x12]
+000134d8: mov	r3, #0
+000134dc: str	r3, [fp, #-8]
+000134e0: mov	r3, #0
+000134e4: str	r3, [fp, #-0xc]
+000134e8: bl	#0x11860
+000134ec: str	r0, [fp, #-8]
+000134f0: ldr	r3, [fp, #-8]
+000134f4: ldrh	r3, [r3, #4]
+000134f8: bic	r3, r3, #4
+000134fc: uxth	r2, r3
+00013500: ldr	r3, [fp, #-8]
+00013504: strh	r2, [r3, #4]
+00013508: ldr	r3, [fp, #-8]
+0001350c: add	r3, r3, #0x34>>>
+  OsCurrTaskGet(0x11860)

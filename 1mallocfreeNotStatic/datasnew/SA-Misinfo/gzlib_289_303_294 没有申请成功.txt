@@ -1,0 +1,23 @@
+=== 函数内容 ===
+    const char *mode;      //line 288
+{      //line 289
+    char *path;         /* identifier for error messages */      //line 290
+    gzFile gz;      //line 291
+      //line 292
+    if (fd == -1 || (path = (char *)malloc(7 + 3 * sizeof(int))) == NULL)      //line 293
+        return NULL;      //line 294
+#if !defined(NO_snprintf) && !defined(NO_vsnprintf)      //line 295
+    (void)snprintf(path, 7 + 3 * sizeof(int), "<fd:%d>", fd);      //line 296
+#else      //line 297
+    sprintf(path, "<fd:%d>", fd);   /* for debugging */      //line 298
+#endif      //line 299
+    gz = gz_open(path, fd, mode);      //line 300
+    free(path);      //line 301
+    return gz;      //line 302
+}      //line 303
+
+=== 不安全信息 ===
+Function gzdopen has malloc at line 293 that may not be freed before return at line 294
+
+=== 分析结果 ===
+不是漏洞(误报)。分析：line293为逻辑或条件，若fd==-1则短路，malloc不执行；若malloc失败则path为NULL，无需free。两种情况返回时均无未释放的有效内存分配，因此该静态分析结果误报。

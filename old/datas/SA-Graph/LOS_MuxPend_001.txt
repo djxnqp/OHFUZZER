@@ -1,0 +1,22 @@
+LOS_MuxPend(0x1d99c) 
+<<<跳转指令: 0001da30: bl	#0x1d1b0,跳转指令上下文: 0001da08: movt	r3, #4
+0001da0c: ldr	r1, [r3]
+0001da10: ldr	r3, [fp, #-0x18]
+0001da14: uxth	r2, r3
+0001da18: mov	r3, r2
+0001da1c: lsl	r3, r3, #2
+0001da20: add	r3, r3, r2
+0001da24: lsl	r3, r3, #2
+0001da28: add	r3, r1, r3
+0001da2c: str	r3, [fp, #-0xc]
+0001da30: bl	#0x1d1b0
+0001da34: str	r0, [fp, #-0x10]
+0001da38: sub	r3, fp, #0x14
+0001da3c: mov	r1, r3
+0001da40: movw	r0, #0x4b40
+0001da44: movt	r0, #4
+0001da48: bl	#0x1d148
+0001da4c: ldr	r1, [fp, #-0x18]
+0001da50: ldr	r0, [fp, #-0xc]
+0001da54: bl	#0x1d504>>>
+  OsCurrTaskGet(0x1d1b0)

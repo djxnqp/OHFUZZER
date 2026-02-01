@@ -1,0 +1,64 @@
+LOS_HwiCreate(0x1a814) 
+<<<跳转指令: 0001a8d4: bl	#0x1a568,跳转指令上下文: 0001a8ac: ldr	r3, [fp, #-0xc]
+0001a8b0: cmp	r3, #0
+0001a8b4: bne	#0x1a8c4
+0001a8b8: mov	r3, #0x900
+0001a8bc: movt	r3, #0x200
+0001a8c0: b	#0x1a948
+0001a8c4: ldrh	r1, [fp, #-0x14]
+0001a8c8: ldr	r3, [fp, #4]
+0001a8cc: ldr	r2, [fp, #-0x18]
+0001a8d0: ldr	r0, [fp, #-0xc]
+0001a8d4: bl	#0x1a568
+0001a8d8: str	r0, [fp, #-8]
+0001a8dc: ldr	r3, [fp, #-8]
+0001a8e0: cmp	r3, #0
+0001a8e4: bne	#0x1a944
+0001a8e8: movw	r3, #0x4c88
+0001a8ec: movt	r3, #4
+0001a8f0: ldr	r3, [r3]
+0001a8f4: ldr	r3, [r3, #0x10]
+0001a8f8: cmp	r3, #0>>>
+  OsHwiCreate(0x1a568) 
+<<<跳转指令: 0001a748: bl	#0x1a01c,跳转指令上下文: 0001a720: ldr	r3, [fp, #-0xc]
+0001a724: str	r2, [r3, #4]
+0001a728: ldr	r3, [fp, #-0xc]
+0001a72c: ldr	r3, [r3, #4]
+0001a730: cmp	r3, #0
+0001a734: bne	#0x1a77c
+0001a738: ldr	r3, [fp, #-0x18]
+0001a73c: mov	r1, r3
+0001a740: movw	r0, #0x4c74
+0001a744: movt	r0, #4
+0001a748: bl	#0x1a01c
+0001a74c: movw	r3, #0x4c68
+0001a750: movt	r3, #4
+0001a754: ldr	r3, [r3]
+0001a758: ldr	r1, [fp, #-0xc]
+0001a75c: mov	r0, r3
+0001a760: bl	#0x195f8
+0001a764: movw	r3, #0x903
+0001a768: movt	r3, #0x200
+0001a76c: b	#0x1a7c4>>>
+  LOS_SpinUnlockRestore(0x1a01c) 
+<<<跳转指令: 0001a03c: bl	#0x19f68,跳转指令上下文: 0001a014: sub	sp, fp, #4
+0001a018: pop	{fp, pc}
+0001a01c: push	{fp, lr}
+0001a020: add	fp, sp, #4
+0001a024: sub	sp, sp, #8
+0001a028: str	r0, [fp, #-8]
+0001a02c: str	r1, [fp, #-0xc]
+0001a030: ldr	r0, [fp, #-8]
+0001a034: bl	#0x19fb8
+0001a038: ldr	r0, [fp, #-0xc]
+0001a03c: bl	#0x19f68
+0001a040: nop	
+0001a044: sub	sp, fp, #4
+0001a048: pop	{fp, pc}
+0001a04c: str	fp, [sp, #-4]!
+0001a050: add	fp, sp, #0
+0001a054: sub	sp, sp, #0xc
+0001a058: str	r0, [fp, #-8]
+0001a05c: nop	
+0001a060: add	sp, fp, #0>>>
+  LOS_IntRestore(0x19f68)

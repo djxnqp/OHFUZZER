@@ -1,0 +1,54 @@
+递归结构体API参数提取报告 - LOS_MemAlloc
+================================================================================
+
+1. 文件: los_memory.h:382
+   位置: global 函数中
+   完整声明: LOS_MemAlloc(VOID *pool, UINT32 size);
+   详细参数分析:
+     参数 0: VOID *pool
+       参数名: pool
+       基础类型: VOID
+       是否指针: True
+
+     参数 1: UINT32 size
+       参数名: size
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: shcmd.c:341
+   位置: OsTabMatchFile 函数中
+   完整声明: LOS_MemAlloc(m_aucSysMem0, CMD_MAX_PATH * 3);
+   详细参数分析:
+     参数 0: m_aucSysMem0
+       参数名: m_aucSysMem0
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: CMD_MAX_PATH * 3
+       参数名: 3
+       基础类型: CMD_MAX_PATH
+       是否指针: True
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: los_membox_dyn.c:86
+   位置: SPIN_LOCK_INIT 函数中
+   完整声明: LOS_MemAlloc(OS_SYS_MEM_ADDR, boxInfo->uwBlkSize);
+   详细参数分析:
+     参数 0: OS_SYS_MEM_ADDR
+       参数名: OS_SYS_MEM_ADDR
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: boxInfo->uwBlkSize
+       参数名: uwBlkSize
+       基础类型: boxInfo
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

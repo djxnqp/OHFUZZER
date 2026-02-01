@@ -1,0 +1,797 @@
+=== 覆盖率数据 ===
+structSize: 49180
+fuzzInputSize: 12
+timestamp: 2
+covered_func_count: 161
+total_func_calls: 1377366
+edge_count: 259
+total_edge_calls: 1185607
+
+=== 边信息 (前5个) ===
+all_edges[0].caller: 0x19df4, all_edges[0].callee: 0x19d60, all_edges[0].count: 19
+all_edges[1].caller: 0x126e8, all_edges[1].callee: 0x12654, all_edges[1].count: 15991
+all_edges[2].caller: 0x40c78, all_edges[2].callee: 0x40cb0, all_edges[2].count: 4
+all_edges[3].caller: 0x28ae8, all_edges[3].callee: 0x28a1c, all_edges[3].count: 40
+all_edges[4].caller: 0x1fd44, all_edges[4].callee: 0x1fc4c, all_edges[4].count: 15980
+... 还有 254 个边信息
+成功: 已终止 PID 6864 (属于 PID 24732 子进程)的进程。
+连接/接收失败：[WinError 10054] 远程主机强迫关闭了一个现有的连接。，1秒后重试...
+[-] 已杀掉端口 5555 的进程 PID=6864
+尝试连接到 localhost:1235...
+成功: 已终止 PID 20324 (属于 PID 1432 子进程)的进程。
+[-] 已关闭窗口 QEMU_123
+已成功连接到 localhost:1235，开始接收数据...
+
+=== 步骤2: 设置断点和生成随机数据 (大小: 12 字节) ===       
+
+=== 针对驱动sincosf_28_117_61_21b0a98570d7485d87c0145c52240b4a,进行第0次参数变异（当前参数未到达目标） ===
+最终集合: None
+第一次随机生成种子
+生成 3 个随机字 (共 12 字节) 写入 0xE0000
+随机数据示例: ['0xcbc3e429', '0xe9b29561', '0x2e0771ee']    
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 1/34)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 2/34)
+[+] 命中断点 9  ../../lib/libc/src/math/sincosf.c:36  (累计 3/34)
+[+] 命中断点 10  ../../lib/libc/src/math/sincosf.c:39  (累计 4/34)
+[+] 命中断点 24  ../../lib/libc/src/math/sincosf.c:54  (累计 5/34)
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 5/34)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 5/34)
+连续三次集合状态相同，没有新的命中断点,程序结束。
+[*] gdb 已退出
+关闭进程失败：arm-none-eabi-gdb.exe 可能未运行（错误信息：错误: 没有找到进程 "arm-none-eabi-gdb.exe"。）
+等待模糊测试数据消费
+{'taskId': 0, 'stackSize': 0, 'data3': 0, 'data4': 0}
+模糊测试数据已经消费
+
+=== 针对驱动sincosf_28_117_61_21b0a98570d7485d87c0145c52240b4a,进行第1次参数变异（当前参数未到达目标） ===
+最终集合: {(8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (1, '../../lib/libc/src/math/sincosf.c', 34), (24, '../../lib/libc/src/math/sincosf.c', 54), (10, '../../lib/libc/src/math/sincosf.c', 39)}
+第二次生成种子
+[(1, '../../lib/libc/src/math/sincosf.c', 34), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (10, '../../lib/libc/src/math/sincosf.c', 39), (24, '../../lib/libc/src/math/sincosf.c', 54)]        
+
+你是模糊测试参数生成专家，能够根据用户提供的信息生成相应模糊测试驱动的所需参数(FuzzInput)，使其能够到达目标(当前测试数据未到达目标行)。
+[被测函数信息]
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+        double y;      //line 29
+        float_t s, c;      //line 30
+        uint32_t ix;      //line 31
+        unsigned n, sign;      //line 32
+      //line 33
+        GET_FLOAT_WORD(ix, x);      //line 34
+        sign = ix >> 31;      //line 35
+        ix &= 0x7fffffff;      //line 36
+      //line 37
+        /* |x| ~<= pi/4 */      //line 38
+        if (ix <= 0x3f490fda) {      //line 39
+                /* |x| < 2**-12 */      //line 40
+                if (ix < 0x39800000) {      //line 41       
+                        /* raise inexact if x!=0 and underflow if subnormal */      //line 42
+                        FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+                        *sin = x;      //line 44
+                        *cos = 1.0f;      //line 45
+                        return;      //line 46
+                }      //line 47
+                *sin = __sindf(x);      //line 48
+                *cos = __cosdf(x);      //line 49
+                return;      //line 50
+        }      //line 51
+      //line 52
+        /* |x| ~<= 5*pi/4 */      //line 53
+        if (ix <= 0x407b53d1) {      //line 54
+                if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+                        if (sign) {      //line 56
+                                *sin = -__cosdf(x + s1pio2);      //line 57
+                                *cos = __sindf(x + s1pio2);      //line 58
+                        } else {      //line 59
+                                *sin = __cosdf(s1pio2 - x);      //line 60
+                                *cos = __sindf(s1pio2 - x);      //line 61
+                        }      //line 62
+                        return;      //line 63
+                }      //line 64
+                /* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+                *sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+                *cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+                return;      //line 68
+        }      //line 69
+      //line 70
+        /* |x| ~<= 9*pi/4 */      //line 71
+        if (ix <= 0x40e231d5) {      //line 72
+                if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+                        if (sign) {      //line 74
+                                *sin = __cosdf(x + s3pio2);      //line 75
+                                *cos = -__sindf(x + s3pio2);      //line 76
+                        } else {      //line 77
+                                *sin = -__cosdf(x - s3pio2);      //line 78
+                                *cos = __sindf(x - s3pio2);      //line 79
+                        }      //line 80
+                        return;      //line 81
+                }      //line 82
+                *sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+                *cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+                return;      //line 85
+        }      //line 86
+      //line 87
+        /* sin(Inf or NaN) is NaN */      //line 88
+        if (ix >= 0x7f800000) {      //line 89
+                *sin = *cos = x - x;      //line 90
+                return;      //line 91
+        }      //line 92
+      //line 93
+        /* general argument reduction needed */      //line 94
+        n = __rem_pio2f(x, &y);      //line 95
+        s = __sindf(y);      //line 96
+        c = __cosdf(y);      //line 97
+        switch (n&3) {      //line 98
+        case 0:      //line 99
+                *sin = s;      //line 100
+                *cos = c;      //line 101
+                break;      //line 102
+        case 1:      //line 103
+                *sin = c;      //line 104
+                *cos = -s;      //line 105
+                break;      //line 106
+        case 2:      //line 107
+                *sin = -s;      //line 108
+                *cos = -c;      //line 109
+                break;      //line 110
+        case 3:      //line 111
+        default:      //line 112
+                *sin = -c;      //line 113
+                *cos = s;      //line 114
+                break;      //line 115
+        }      //line 116
+}      //line 117
+
+[测试harness]
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;
+    float sin_result;
+    float *cos_ptr = NULL;
+
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.is_default_case == 1)
+    {
+        return 0;
+    }
+
+    /* Parameter initialization (usually present, write based on actual situation) */
+    if (temp.cos_is_null == 0) {
+        cos_ptr = &sin_result;  // 使用有效指针
+    }
+    // 否则cos_ptr保持为NULL
+
+    /* Execution (required, write based on actual situation) */
+    // 调用sincosf函数，cos参数可能为NULL
+    sincosf(temp.x, &sin_result, cos_ptr);
+
+he current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+[FuzzInput结构体]
+typedef struct {
+    float x;
+    int cos_is_null;
+    int is_default_case;
+} FuzzInput;
+FuzzInput结构体大小:12 字节
+
+[当前COVERAGE_DATA_BASE(0x000e0000)指针处的测试数据]
+当前gdb在COVERAGE_DATA_BASE(0x000e0000)处写入FuzzInput(总共12字节)数据为：
+set *(unsigned int *)(0x000e0000) = 0xcbc3e429,set *(unsigned int *)(0x000e0004) = 0xe9b29561,set *(unsigned int *)(0x000e0008) = 0x2e0771ee
+
+
+[此数据在被测函数的执行路径(行)]
+ -> line 34 -> line 35 -> line 36 -> line 39 -> line 54
+[需要到达的目标行]
+line 61
+
+请生成和set *(unsigned int *)(0x000e0000) = 0xcbc3e429,set *(unsigned int *)(0x000e0004) = 0xe9b29561,set *(unsigned int *)(0x000e0008) = 0x2e0771ee一样格式的测试数据(尽量不要是NULL(0)数据,任何脏数据都可以)，使其能够到达目标行。 请记住，返回的格式以及set字节总数量(12)要和当前测试数据一样，否则后果很严重。
+
+----- standard request -----
+生成的种子符合规范!
+['set *(unsigned int *)(0x000e0000) = 0x40490fdb', 'set *(unsigned int *)(0x000e0004) = 0x00000001', 'set *(unsigned int *)(0x000e0008) = 0xdeadbeef']
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 1/34)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 2/34)     
+[+] 命中断点 9  ../../lib/libc/src/math/sincosf.c:36  (累计 3/34)     
+[+] 命中断点 10  ../../lib/libc/src/math/sincosf.c:39  (累计 4/34)    
+[+] 命中断点 24  ../../lib/libc/src/math/sincosf.c:54  (累计 5/34)    
+[+] 命中断点 24  ../../lib/libc/src/math/sincosf.c:54  (累计 5/34)
+[+] 命中断点 28  ../../lib/libc/src/math/sincosf.c:55  (累计 6/34)    
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 6/34)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 6/34)     
+连续三次集合状态相同，没有新的命中断点,程序结束。
+[*] gdb 已退出
+关闭进程失败：arm-none-eabi-gdb.exe 可能未运行（错误信息：错误: 没有找到进程 "arm-none-eabi-gdb.exe"。）
+等待模糊测试数据消费
+{'taskId': 0, 'stackSize': 0, 'data3': 0, 'data4': 0}
+模糊测试数据已经消费
+
+=== 针对驱动sincosf_28_117_61_21b0a98570d7485d87c0145c52240b4a,进行第2次参数变异（当前参数未到达目标） ===
+最终集合: {(8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (28, '../../lib/libc/src/math/sincosf.c', 55), (1, '../../lib/libc/src/math/sincosf.c', 34), (24, '../../lib/libc/src/math/sincosf.c', 54), (10, '../../lib/libc/src/math/sincosf.c', 39)}
+第二次生成种子
+[(1, '../../lib/libc/src/math/sincosf.c', 34), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (10, '../../lib/libc/src/math/sincosf.c', 39), (24, '../../lib/libc/src/math/sincosf.c', 54), (28, '../../lib/libc/src/math/sincosf.c', 55)] 
+
+你是模糊测试参数生成专家，能够根据用户提供的信息生成相应模糊测试驱动的所需参数(FuzzInput)，使其能够到达目标(当前测试数据未到达目标行)。     
+[被测函数信息]
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+        double y;      //line 29
+        float_t s, c;      //line 30
+        uint32_t ix;      //line 31
+        unsigned n, sign;      //line 32
+      //line 33
+        GET_FLOAT_WORD(ix, x);      //line 34
+        sign = ix >> 31;      //line 35
+        ix &= 0x7fffffff;      //line 36
+      //line 37
+        /* |x| ~<= pi/4 */      //line 38
+        if (ix <= 0x3f490fda) {      //line 39
+                /* |x| < 2**-12 */      //line 40
+                if (ix < 0x39800000) {      //line 41
+                        /* raise inexact if x!=0 and underflow if subnormal */      //line 42
+                        FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+                        *sin = x;      //line 44
+                        *cos = 1.0f;      //line 45
+                        return;      //line 46
+                }      //line 47
+                *sin = __sindf(x);      //line 48
+                *cos = __cosdf(x);      //line 49
+                return;      //line 50
+        }      //line 51
+      //line 52
+        /* |x| ~<= 5*pi/4 */      //line 53
+        if (ix <= 0x407b53d1) {      //line 54
+                if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+                        if (sign) {      //line 56
+                                *sin = -__cosdf(x + s1pio2);      //line 57
+                                *cos = __sindf(x + s1pio2);      //line 58
+                        } else {      //line 59
+                                *sin = __cosdf(s1pio2 - x);      //line 60
+                                *cos = __sindf(s1pio2 - x);      //line 61
+                        }      //line 62
+                        return;      //line 63
+                }      //line 64
+                /* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+                *sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+                *cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+                return;      //line 68
+        }      //line 69
+      //line 70
+        /* |x| ~<= 9*pi/4 */      //line 71
+        if (ix <= 0x40e231d5) {      //line 72
+                if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+                        if (sign) {      //line 74
+                                *sin = __cosdf(x + s3pio2);      //line 75
+                                *cos = -__sindf(x + s3pio2);      //line 76
+                        } else {      //line 77
+                                *sin = -__cosdf(x - s3pio2);      //line 78
+                                *cos = __sindf(x - s3pio2);      //line 79
+                        }      //line 80
+                        return;      //line 81
+                }      //line 82
+                *sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+                *cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+                return;      //line 85
+        }      //line 86
+      //line 87
+        /* sin(Inf or NaN) is NaN */      //line 88
+        if (ix >= 0x7f800000) {      //line 89
+                *sin = *cos = x - x;      //line 90
+                return;      //line 91
+        }      //line 92
+      //line 93
+        /* general argument reduction needed */      //line 94        
+        n = __rem_pio2f(x, &y);      //line 95
+        s = __sindf(y);      //line 96
+        c = __cosdf(y);      //line 97
+        switch (n&3) {      //line 98
+        case 0:      //line 99
+                *sin = s;      //line 100
+                *cos = c;      //line 101
+                break;      //line 102
+        case 1:      //line 103
+                *sin = c;      //line 104
+                *cos = -s;      //line 105
+                break;      //line 106
+        case 2:      //line 107
+                *sin = -s;      //line 108
+                *cos = -c;      //line 109
+                break;      //line 110
+        case 3:      //line 111
+        default:      //line 112
+                *sin = -c;      //line 113
+                *cos = s;      //line 114
+                break;      //line 115
+        }      //line 116
+}      //line 117
+
+[测试harness]
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;
+    float sin_result;
+    float *cos_ptr = NULL;
+
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));     
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.is_default_case == 1)
+    {
+        return 0;
+    }
+
+    /* Parameter initialization (usually present, write based on actual situation) */
+    if (temp.cos_is_null == 0) {
+        cos_ptr = &sin_result;  // 使用有效指针
+    }
+    // 否则cos_ptr保持为NULL
+
+    /* Execution (required, write based on actual situation) */       
+    // 调用sincosf函数，cos参数可能为NULL
+    sincosf(temp.x, &sin_result, cos_ptr);
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+[FuzzInput结构体]
+typedef struct {
+    float x;
+    int cos_is_null;
+    int is_default_case;
+} FuzzInput;
+FuzzInput结构体大小:12 字节
+
+[当前COVERAGE_DATA_BASE(0x000e0000)指针处的测试数据]
+当前gdb在COVERAGE_DATA_BASE(0x000e0000)处写入FuzzInput(总共12字节)数据为：
+set *(unsigned int *)(0x000e0000) = 0xcbc3e429,set *(unsigned int *)(0x000e0004) = 0xe9b29561,set *(unsigned int *)(0x000e0008) = 0x2e0771ee
+
+[此数据在被测函数的执行路径(行)]
+ -> line 34 -> line 35 -> line 36 -> line 39 -> line 54 -> line 55    
+[需要到达的目标行]
+line 61
+
+请生成和set *(unsigned int *)(0x000e0000) = 0xcbc3e429,set *(unsigned int *)(0x000e0004) = 0xe9b29561,set *(unsigned int *)(0x000e0008) = 0x2e0771ee一样格式的测试数据(尽量不要是NULL(0)数据,任何脏数据都可以)，使其能够到达目标行。 请记住，返回的格式以及set字节总数量(12)要和当前测试数据一样，否则后果很严重。
+
+----- standard request -----
+生成的种子符合规范!
+['set *(unsigned int *)(0x000e0000) = 0x3fc90fdb', 'set *(unsigned int *)(0x000e0004) = 0xdeadbeef', 'set *(unsigned int *)(0x000e0008) = 0xcafebabe']
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 1/34)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 2/34)     
+[+] 命中断点 9  ../../lib/libc/src/math/sincosf.c:36  (累计 3/34)
+[+] 命中断点 10  ../../lib/libc/src/math/sincosf.c:39  (累计 4/34)    
+[+] 命中断点 24  ../../lib/libc/src/math/sincosf.c:54  (累计 5/34)    
+[+] 命中断点 28  ../../lib/libc/src/math/sincosf.c:55  (累计 6/34)
+[+] 命中断点 29  ../../lib/libc/src/math/sincosf.c:56  (累计 7/34)    
+[+] 命中断点 32  ../../lib/libc/src/math/sincosf.c:60  (累计 8/34)    
+[+] 命中断点 34  ../../lib/libc/src/math/sincosf.c:61  (累计 9/34)    
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 9/34)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 9/34)     
+连续三次集合状态相同，没有新的命中断点,程序结束。
+[*] gdb 已退出
+关闭进程失败：arm-none-eabi-gdb.exe 可能未运行（错误信息：错误: 没有找到进程 "arm-none-eabi-gdb.exe"。）
+等待模糊测试数据消费
+{'taskId': 0, 'stackSize': 0, 'data3': 0, 'data4': 0}
+模糊测试数据已经消费
+
+=== 针对驱动sincosf_28_117_61_21b0a98570d7485d87c0145c52240b4a,进行第3次参数变异（当前参数未到达目标） ===
+最终集合: {(32, '../../lib/libc/src/math/sincosf.c', 60), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (34, '../../lib/libc/src/math/sincosf.c', 61), (28, '../../lib/libc/src/math/sincosf.c', 55), (1, '../../lib/libc/src/math/sincosf.c', 34), (24, '../../lib/libc/src/math/sincosf.c', 54), (29, '../../lib/libc/src/math/sincosf.c', 56), (10, '../../lib/libc/src/math/sincosf.c', 39)}
+第二次生成种子
+[(1, '../../lib/libc/src/math/sincosf.c', 34), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (10, '../../lib/libc/src/math/sincosf.c', 39), (24, '../../lib/libc/src/math/sincosf.c', 54), (28, '../../lib/libc/src/math/sincosf.c', 55), (29, '../../lib/libc/src/math/sincosf.c', 56), (32, '../../lib/libc/src/math/sincosf.c', 60), (34, '../../lib/libc/src/math/sincosf.c', 61)]
+到达目标点
+当前测试用例已经已经到达目标,已经触发空指针解引用
+解析到基础数据:
+  structSize: 49180 (0xc01c)
+  fuzzInputSize: 12 (0xc)
+  edge_count: 266 (0x10a)
+在位置 805 遇到空地址，停止解析
+实际解析边数量: 266
+已写入 C:\Users\36132\Desktop\信工所研究\liteOS文档\dadapreprogress\datasnew\SA-Report\sincosf_28_117_61_21b0a98570d7485d87c0145c52240b4a#Confirm_OK.json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== 步骤1: 读取覆盖率数据 ===
+解析到基础数据:
+  structSize: 49180 (0xc01c)
+  fuzzInputSize: 8 (0x8)
+  edge_count: 258 (0x102)
+在位置 781 遇到空地址，停止解析
+实际解析边数量: 258
+
+=== 覆盖率数据 ===
+structSize: 49180
+fuzzInputSize: 8
+timestamp: 2
+covered_func_count: 158
+total_func_calls: 1378797
+edge_count: 258
+total_edge_calls: 1186869
+
+=== 边信息 (前5个) ===
+all_edges[0].caller: 0x40d10, all_edges[0].callee: 0x40d48, all_edges[0].count: 4
+all_edges[1].caller: 0x27d58, all_edges[1].callee: 0x1fd38, all_edges[1].count: 15994
+all_edges[2].caller: 0x280fc, all_edges[2].callee: 0x28034, all_edges[2].count: 40
+all_edges[3].caller: 0x28bd4, all_edges[3].callee: 0x28b0c, all_edges[3].count: 40
+all_edges[4].caller: 0x16fd0, all_edges[4].callee: 0x16f08, all_edges[4].count: 2
+... 还有 253 个边信息
+成功: 已终止 PID 13756 (属于 PID 13888 子进程)的进程。
+连接/接收失败：[WinError 10054] 远程主机强迫关闭了一个现有的连接。，1秒后重试...
+[-] 已杀掉端口 5555 的进程 PID=13756
+尝试连接到 localhost:1235...
+成功: 已终止 PID 23612 (属于 PID 1432 子进程)的进程。
+[-] 已关闭窗口 QEMU_123
+已成功连接到 localhost:1235，开始接收数据...
+
+=== 步骤2: 设置断点和生成随机数据 (大小: 8 字节) ===
+
+=== 针对驱动sincosf_28_117_45_21b0a98570d7485d87c0145c52240b4a, 进行第0次参数变异（当前参数未到达目标） ===
+最终集合: None
+第一次随机生成种子
+生成 2 个随机字 (共 8 字节) 写入 0xE0000
+随机数据示例: ['0xc3773c01', '0x4dc8d71b']
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 1/18)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 2/18)
+[+] 命中断点 9  ../../lib/libc/src/math/sincosf.c:36  (累计 3/18)
+[+] 命中断点 10  ../../lib/libc/src/math/sincosf.c:39  (累计 4/18)
+[-] 超时：无新断点触发
+[*] gdb 已退出
+成功关闭进程：arm-none-eabi-gdb.exe
+等待模糊测试数据消费
+{'taskId': 0, 'stackSize': 0, 'data3': 0, 'data4': 0}
+模糊测试数据已经消费
+
+=== 针对驱动sincosf_28_117_45_21b0a98570d7485d87c0145c52240b4a, 进行第1次参数变异（当前参数未到达目标） ===
+最终集合: {(8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (10, '../../lib/libc/src/math/sincosf.c', 39), (1, '../../lib/libc/src/math/sincosf.c', 34)}
+第二次生成种子
+[(1, '../../lib/libc/src/math/sincosf.c', 34), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (10, '../../lib/libc/src/math/sincosf.c', 39)]       
+
+你是模糊测试参数生成专家，能够根据用户提供的信息生成相应模糊测试驱动的所需参数(FuzzInput)，使其能够到达目标(当前测试数据未到达目标行)。
+[被测函数信息]
+void sincosf(float x, float *sin, float *cos)      //line 27    
+{      //line 28
+        double y;      //line 29
+        float_t s, c;      //line 30
+        uint32_t ix;      //line 31
+        unsigned n, sign;      //line 32
+      //line 33
+        GET_FLOAT_WORD(ix, x);      //line 34
+        sign = ix >> 31;      //line 35
+        ix &= 0x7fffffff;      //line 36
+      //line 37
+        /* |x| ~<= pi/4 */      //line 38
+        if (ix <= 0x3f490fda) {      //line 39
+                /* |x| < 2**-12 */      //line 40
+                if (ix < 0x39800000) {      //line 41
+                        /* raise inexact if x!=0 and underflow if subnormal */      //line 42
+                        FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+                        *sin = x;      //line 44
+                        *cos = 1.0f;      //line 45
+                        return;      //line 46
+                }      //line 47
+                *sin = __sindf(x);      //line 48
+                *cos = __cosdf(x);      //line 49
+                return;      //line 50
+        }      //line 51
+      //line 52
+        /* |x| ~<= 5*pi/4 */      //line 53
+        if (ix <= 0x407b53d1) {      //line 54
+                if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+                        if (sign) {      //line 56
+                                *sin = -__cosdf(x + s1pio2);      //line 57
+                                *cos = __sindf(x + s1pio2);      //line 58
+                        } else {      //line 59
+                                *sin = __cosdf(s1pio2 - x);      //line 60
+                                *cos = __sindf(s1pio2 - x);      //line 61
+                        }      //line 62
+                        return;      //line 63
+                }      //line 64
+                /* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+                *sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+                *cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+                return;      //line 68
+        }      //line 69
+      //line 70
+        /* |x| ~<= 9*pi/4 */      //line 71
+        if (ix <= 0x40e231d5) {      //line 72
+                if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+                        if (sign) {      //line 74
+                                *sin = __cosdf(x + s3pio2);      //line 75
+                                *cos = -__sindf(x + s3pio2);      //line 76
+                        } else {      //line 77
+                                *sin = -__cosdf(x - s3pio2);      //line 78
+                                *cos = __sindf(x - s3pio2);      //line 79
+                        }      //line 80
+                        return;      //line 81
+                }      //line 82
+                *sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+                *cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+                return;      //line 85
+        }      //line 86
+      //line 87
+        /* sin(Inf or NaN) is NaN */      //line 88
+        if (ix >= 0x7f800000) {      //line 89
+                *sin = *cos = x - x;      //line 90
+                return;      //line 91
+        }      //line 92
+      //line 93
+        /* general argument reduction needed */      //line 94  
+        n = __rem_pio2f(x, &y);      //line 95
+        s = __sindf(y);      //line 96
+        c = __cosdf(y);      //line 97
+        switch (n&3) {      //line 98
+        case 0:      //line 99
+                *sin = s;      //line 100
+                *cos = c;      //line 101
+                break;      //line 102
+        case 1:      //line 103
+                *sin = c;      //line 104
+                *cos = -s;      //line 105
+                break;      //line 106
+        case 2:      //line 107
+                *sin = -s;      //line 108
+                *cos = -c;      //line 109
+                break;      //line 110
+        case 3:      //line 111
+        default:      //line 112
+                *sin = -c;      //line 113
+                *cos = s;      //line 114
+                break;      //line 115
+        }      //line 116
+}      //line 117
+
+[测试harness]
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;
+    float sin_result;
+    float *cos_ptr = NULL;
+
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.cos_is_null == 0 && fabsf(temp.x) < 1e-10f)
+    {
+        return 0;
+    }
+
+    /* Parameter initialization (usually present, write based on actual situation) */
+    if (temp.cos_is_null == 0) {
+        cos_ptr = &sin_result;  // Use valid pointer if not testing NULL case
+    }
+
+    /* Execution (required, write based on actual situation) */ 
+    /* Specifically test the case where cos pointer is NULL to trigger the vulnerability at line 45 */
+    sincosf(temp.x, &sin_result, cos_ptr);
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;     
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+[FuzzInput结构体]
+typedef struct {
+    float x;
+    int cos_is_null;
+} FuzzInput;
+FuzzInput结构体大小:8 字节
+
+[当前COVERAGE_DATA_BASE(0x000e0000)指针处的测试数据]
+当前gdb在COVERAGE_DATA_BASE(0x000e0000)处写入FuzzInput(总共8字节)数据为：
+set *(unsigned int *)(0x000e0000) = 0xc3773c01,set *(unsigned int *)(0x000e0004) = 0x4dc8d71b
+
+[此数据在被测函数的执行路径(行)]
+ -> line 34 -> line 35 -> line 36 -> line 39
+[需要到达的目标行]
+line 45
+
+请生成和set *(unsigned int *)(0x000e0000) = 0xc3773c01,set *(unsigned int *)(0x000e0004) = 0x4dc8d71b一样格式的测试数据(尽量不要是NULL(0)数据,任何脏数据都可以)，使其能够到达目标行。 请记住，返回的格式以及set字节总数量(8)要和当前测试数据一样，否则后果很严重。
+
+----- standard request -----
+生成的种子符合规范!
+['set *(unsigned int *)(0x000e0000) = 0x39800000', 'set *(unsigned int *)(0x000e0004) = 0x00000001']
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 1/18)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 2/18)
+[+] 命中断点 9  ../../lib/libc/src/math/sincosf.c:36  (累计 3/18)
+[+] 命中断点 10  ../../lib/libc/src/math/sincosf.c:39  (累计 4/18)
+[+] 命中断点 13  ../../lib/libc/src/math/sincosf.c:41  (累计 5/18)
+[-] 超时：无新断点触发
+[*] gdb 已退出
+成功关闭进程：arm-none-eabi-gdb.exe
+等待模糊测试数据消费
+{'taskId': 0, 'stackSize': 0, 'data3': 0, 'data4': 0}
+模糊测试数据已经消费
+
+=== 针对驱动sincosf_28_117_45_21b0a98570d7485d87c0145c52240b4a, 进行第2次参数变异（当前参数未到达目标） ===
+最终集合: {(13, '../../lib/libc/src/math/sincosf.c', 41), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (1, '../../lib/libc/src/math/sincosf.c', 34), (10, '../../lib/libc/src/math/sincosf.c', 39)}
+第二次生成种子
+[(1, '../../lib/libc/src/math/sincosf.c', 34), (8, '../../lib/libc/src/math/sincosf.c', 35), (9, '../../lib/libc/src/math/sincosf.c', 36), (10, '../../lib/libc/src/math/sincosf.c', 39), (13, '../../lib/libc/src/math/sincosf.c', 41)]
+
+你是模糊测试参数生成专家，能够根据用户提供的信息生成相应模糊测试驱动的所需参数(FuzzInput)，使其能够到达目标(当前测试数据未到达目标行)。
+[被测函数信息]
+void sincosf(float x, float *sin, float *cos)      //line 27    
+{      //line 28
+        double y;      //line 29
+        float_t s, c;      //line 30
+        uint32_t ix;      //line 31
+        unsigned n, sign;      //line 32
+      //line 33
+        GET_FLOAT_WORD(ix, x);      //line 34
+        sign = ix >> 31;      //line 35
+        ix &= 0x7fffffff;      //line 36
+      //line 37
+        /* |x| ~<= pi/4 */      //line 38
+        if (ix <= 0x3f490fda) {      //line 39
+                /* |x| < 2**-12 */      //line 40
+                if (ix < 0x39800000) {      //line 41
+                        /* raise inexact if x!=0 and underflow if subnormal */      //line 42
+                        FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+                        *sin = x;      //line 44
+                        *cos = 1.0f;      //line 45
+                        return;      //line 46
+                }      //line 47
+                *sin = __sindf(x);      //line 48
+                *cos = __cosdf(x);      //line 49
+                return;      //line 50
+        }      //line 51
+      //line 52
+        /* |x| ~<= 5*pi/4 */      //line 53
+        if (ix <= 0x407b53d1) {      //line 54
+                if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+                        if (sign) {      //line 56
+                                *sin = -__cosdf(x + s1pio2);      //line 57
+                                *cos = __sindf(x + s1pio2);      //line 58
+                        } else {      //line 59
+                                *sin = __cosdf(s1pio2 - x);      //line 60
+                                *cos = __sindf(s1pio2 - x);      //line 61
+                        }      //line 62
+                        return;      //line 63
+                }      //line 64
+                /* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+                *sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+                *cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+                return;      //line 68
+        }      //line 69
+      //line 70
+        /* |x| ~<= 9*pi/4 */      //line 71
+        if (ix <= 0x40e231d5) {      //line 72
+                if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+                        if (sign) {      //line 74
+                                *sin = __cosdf(x + s3pio2);      //line 75
+                                *cos = -__sindf(x + s3pio2);      //line 76
+                        } else {      //line 77
+                                *sin = -__cosdf(x - s3pio2);      //line 78
+                                *cos = __sindf(x - s3pio2);      //line 79
+                        }      //line 80
+                        return;      //line 81
+                }      //line 82
+                *sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+                *cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+                return;      //line 85
+        }      //line 86
+      //line 87
+        /* sin(Inf or NaN) is NaN */      //line 88
+        if (ix >= 0x7f800000) {      //line 89
+                *sin = *cos = x - x;      //line 90
+                return;      //line 91
+        }      //line 92
+      //line 93
+        /* general argument reduction needed */      //line 94  
+        n = __rem_pio2f(x, &y);      //line 95
+        s = __sindf(y);      //line 96
+        c = __cosdf(y);      //line 97
+        switch (n&3) {      //line 98
+        case 0:      //line 99
+                *sin = s;      //line 100
+                *cos = c;      //line 101
+                break;      //line 102
+        case 1:      //line 103
+                *sin = c;      //line 104
+                *cos = -s;      //line 105
+                break;      //line 106
+        case 2:      //line 107
+                *sin = -s;      //line 108
+                *cos = -c;      //line 109
+                break;      //line 110
+        case 3:      //line 111
+        default:      //line 112
+                *sin = -c;      //line 113
+                *cos = s;      //line 114
+                break;      //line 115
+        }      //line 116
+}      //line 117
+
+[测试harness]
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;
+    float sin_result;
+    float *cos_ptr = NULL;
+
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.cos_is_null == 0 && fabsf(temp.x) < 1e-10f)
+    {
+        return 0;
+    }
+
+    /* Parameter initialization (usually present, write based on actual situation) */
+    if (temp.cos_is_null == 0) {
+        cos_ptr = &sin_result;  // Use valid pointer if not testing NULL case
+    }
+
+    /* Execution (required, write based on actual situation) */ 
+    /* Specifically test the case where cos pointer is NULL to trigger the vulnerability at line 45 */
+    sincosf(temp.x, &sin_result, cos_ptr);
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;     
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+[FuzzInput结构体]
+typedef struct {
+    float x;
+    int cos_is_null;
+} FuzzInput;
+FuzzInput结构体大小:8 字节
+
+[当前COVERAGE_DATA_BASE(0x000e0000)指针处的测试数据]
+当前gdb在COVERAGE_DATA_BASE(0x000e0000)处写入FuzzInput(总共8字节)数据为：
+set *(unsigned int *)(0x000e0000) = 0xc3773c01,set *(unsigned int *)(0x000e0004) = 0x4dc8d71b
+
+[此数据在被测函数的执行路径(行)]
+ -> line 34 -> line 35 -> line 36 -> line 39 -> line 41
+[需要到达的目标行]
+line 45
+
+请生成和set *(unsigned int *)(0x000e0000) = 0xc3773c01,set *(unsigned int *)(0x000e0004) = 0x4dc8d71b一样格式的测试数据(尽量不要是NULL(0)数据,任何脏数据都可以)，使其能够到达目标行。 请记住，返回的格式以及set字节总数量(8)要和当前测试数据一样，否则后果很严重。
+
+----- standard request -----
+生成的种子符合规范!
+['set *(unsigned int *)(0x000e0000) = 0x397fffff', 'set *(unsigned int *)(0x000e0004) = 0x12345678']
+[+] 命中断点 1  ../../lib/libc/src/math/sincosf.c:34  (累计 1/18)
+[+] 命中断点 8  ../../lib/libc/src/math/sincosf.c:35  (累计 2/18)
+[+] 命中断点 9  ../../lib/libc/src/math/sincosf.c:36  (累计 3/18)
+[+] 命中断点 10  ../../lib/libc/src/math/sincosf.c:39  (累计 4/18)
+[+] 命中断点 13  ../../lib/libc/src/math/sincosf.c:41  (累计 5/18)
+[+] 命中断点 15  ../../lib/libc/src/math/sincosf.c:43  (累计 6/18)
+[+] 命中断点 17  ../../lib/libc/src/math/sincosf.c:44  (累计 7/18)
+[+] 命中断点 18  ../../lib/libc/src/math/sincosf.c:45  (累计 8/18)
+到达目标点
+当前测试用例已经已经到达目标,已经触发空指针解引用

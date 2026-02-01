@@ -1,0 +1,22 @@
+LOS_TaskUnlock(0x137e0) 
+<<<跳转指令: 00013894: bl	#0x115ec,跳转指令上下文: 0001386c: movw	r3, #0x5700
+00013870: movt	r3, #4
+00013874: ldr	r3, [r3]
+00013878: and	r3, r3, r2
+0001387c: cmp	r3, #0
+00013880: beq	#0x138a0
+00013884: ldr	r3, [fp, #-0xc]
+00013888: mov	r2, #0
+0001388c: str	r2, [r3, #0x20]
+00013890: ldr	r0, [fp, #-0x10]
+00013894: bl	#0x115ec
+00013898: bl	#0x11734
+0001389c: b	#0x138a8
+000138a0: ldr	r0, [fp, #-0x10]
+000138a4: bl	#0x115ec
+000138a8: sub	sp, fp, #4
+000138ac: pop	{fp, pc}
+000138b0: push	{fp, lr}
+000138b4: add	fp, sp, #4
+000138b8: sub	sp, sp, #0x10>>>
+  LOS_IntRestore(0x115ec)

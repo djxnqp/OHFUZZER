@@ -1,0 +1,43 @@
+LOS_MemInit(0x190f8) 
+<<<跳转指令: 000191b0: bl	#0x18f54,跳转指令上下文: 00019188: beq	#0x191a8
+0001918c: ldr	r3, [fp, #-8]
+00019190: mov	r1, r3
+00019194: movw	r0, #0x4c64
+00019198: movt	r0, #4
+0001919c: bl	#0x18420
+000191a0: mov	r3, #1
+000191a4: b	#0x19208
+000191a8: ldr	r1, [fp, #-0x14]
+000191ac: ldr	r0, [fp, #-0x10]
+000191b0: bl	#0x18f54
+000191b4: mov	r3, r0
+000191b8: cmp	r3, #0
+000191bc: beq	#0x191e4
+000191c0: ldr	r0, [fp, #-0x10]
+000191c4: bl	#0x18478
+000191c8: ldr	r3, [fp, #-8]
+000191cc: mov	r1, r3
+000191d0: movw	r0, #0x4c64
+000191d4: movt	r0, #4>>>
+  OsMemInit(0x18f54) 
+<<<跳转指令: 00018fb4: bl	#0x19928,跳转指令上下文: 00018f8c: str	r3, [fp, #-0x18]
+00018f90: ldr	r3, [fp, #-8]
+00018f94: ldr	r2, [fp, #-0x20]
+00018f98: str	r2, [r3]
+00018f9c: ldr	r3, [fp, #-8]
+00018fa0: ldr	r2, [fp, #-0x18]
+00018fa4: str	r2, [r3, #4]
+00018fa8: ldr	r3, [fp, #-0x20]
+00018fac: add	r3, r3, #0x218
+00018fb0: mov	r0, r3
+00018fb4: bl	#0x19928
+00018fb8: ldr	r3, [fp, #-0x20]
+00018fbc: add	r3, r3, #0x2e8
+00018fc0: str	r3, [fp, #-0xc]
+00018fc4: ldr	r2, [fp, #-0x20]
+00018fc8: ldr	r3, [fp, #-0xc]
+00018fcc: sub	r2, r2, r3
+00018fd0: ldr	r3, [fp, #-0x18]
+00018fd4: add	r3, r2, r3
+00018fd8: sub	r2, r3, #0x10>>>
+  OsDLnkInitMultiHead(0x19928)

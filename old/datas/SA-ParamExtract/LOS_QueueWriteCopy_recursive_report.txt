@@ -1,0 +1,87 @@
+递归结构体API参数提取报告 - LOS_QueueWriteCopy
+================================================================================
+
+1. 文件: los_queue.h:528
+   位置: global 函数中
+   完整声明: LOS_QueueWriteCopy(UINT32 queueId,
+                                 VOID *bufferAddr,
+                                 UINT32 bufferSize,
+                                 UINT32 timeout);
+   详细参数分析:
+     参数 0: UINT32 queueId
+       参数名: queueId
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: VOID *bufferAddr
+       参数名: bufferAddr
+       基础类型: VOID
+       是否指针: True
+
+     参数 2: UINT32 bufferSize
+       参数名: bufferSize
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: UINT32 timeout
+       参数名: timeout
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: cmsis_liteos2.c:1252
+   位置: osMessageQueueOp 函数中
+   完整声明: LOS_QueueWriteCopy(queueCB->queueId, msg_ptr, bufferSize, timeout);
+   详细参数分析:
+     参数 0: queueCB->queueId
+       参数名: queueId
+       基础类型: queueCB
+       是否指针: False
+
+     参数 1: msg_ptr
+       参数名: msg_ptr
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: bufferSize
+       参数名: bufferSize
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: timeout
+       参数名: timeout
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: upgrade.c:198
+   位置: free 函数中
+   完整声明: LOS_QueueWriteCopy(g_writeQueueHandle, fwBuffer, fwSize, 3000);
+   详细参数分析:
+     参数 0: g_writeQueueHandle
+       参数名: g_writeQueueHandle
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: fwBuffer
+       参数名: fwBuffer
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: fwSize
+       参数名: fwSize
+       基础类型: unknown
+       是否指针: False
+
+     参数 3: 3000
+       参数名: 3000
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

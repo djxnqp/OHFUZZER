@@ -1,0 +1,106 @@
+LOS_QueueCreate(0x1c320) 
+<<<跳转指令: 0001c39c: bl	#0x19214,跳转指令上下文: 0001c374: ldrh	r3, [fp, #4]
+0001c378: add	r3, r3, #4
+0001c37c: strh	r3, [fp, #-0xe]
+0001c380: movw	r3, #0x4c6c
+0001c384: movt	r3, #4
+0001c388: ldr	r0, [r3]
+0001c38c: ldrh	r3, [fp, #-0x1a]
+0001c390: ldrh	r2, [fp, #-0xe]
+0001c394: mul	r3, r2, r3
+0001c398: mov	r1, r3
+0001c39c: bl	#0x19214
+0001c3a0: str	r0, [fp, #-8]
+0001c3a4: ldr	r3, [fp, #-8]
+0001c3a8: cmp	r3, #0
+0001c3ac: bne	#0x1c3bc
+0001c3b0: movw	r3, #0x602
+0001c3b4: movt	r3, #0x200
+0001c3b8: b	#0x1c40c
+0001c3bc: ldrh	r2, [fp, #-0xe]
+0001c3c0: ldrh	r0, [fp, #-0x1a]>>>
+  LOS_MemAlloc(0x19214) 
+<<<跳转指令: 000192c8: bl	#0x18e44,跳转指令上下文: 000192a0: bne	#0x192d0
+000192a4: ldr	r1, [fp, #-0x14]
+000192a8: ldr	r0, [fp, #-0x10]
+000192ac: bl	#0x18288
+000192b0: str	r0, [fp, #-8]
+000192b4: ldr	r3, [fp, #-8]
+000192b8: cmp	r3, #0
+000192bc: bne	#0x192d0
+000192c0: ldr	r1, [fp, #-0x14]
+000192c4: ldr	r0, [fp, #-0x10]
+000192c8: bl	#0x18e44
+000192cc: str	r0, [fp, #-8]
+000192d0: ldr	r3, [fp, #-0xc]
+000192d4: mov	r1, r3
+000192d8: movw	r0, #0x4c64
+000192dc: movt	r0, #4
+000192e0: bl	#0x18420
+000192e4: ldr	r3, [fp, #-8]
+000192e8: mov	r0, r3
+000192ec: sub	sp, fp, #4>>>
+  OsMemAllocWithCheck(0x18e44) 
+<<<跳转指令: 00018e84: bl	#0x18724,跳转指令上下文: 00018e5c: str	r3, [fp, #-0x10]
+00018e60: ldr	r3, [fp, #-0x20]
+00018e64: add	r3, r3, #0x2e8
+00018e68: str	r3, [fp, #-0x14]
+00018e6c: ldr	r3, [fp, #-0x24]
+00018e70: add	r3, r3, #0x13
+00018e74: bic	r3, r3, #3
+00018e78: str	r3, [fp, #-0x18]
+00018e7c: ldr	r1, [fp, #-0x18]
+00018e80: ldr	r0, [fp, #-0x20]
+00018e84: bl	#0x18724
+00018e88: str	r0, [fp, #-0x10]
+00018e8c: ldr	r3, [fp, #-0x10]
+00018e90: cmp	r3, #0
+00018e94: bne	#0x18eac
+00018e98: ldr	r1, [fp, #-0x18]
+00018e9c: ldr	r0, [fp, #-0x20]
+00018ea0: bl	#0x18e20
+00018ea4: mov	r3, #0
+00018ea8: b	#0x18f48>>>
+  OsMemFindSuitableFreeBlock(0x18724) 
+<<<跳转指令: 00018758: bl	#0x19990,跳转指令上下文: 00018730: str	r0, [fp, #-0x10]
+00018734: str	r1, [fp, #-0x14]
+00018738: mov	r3, #0
+0001873c: str	r3, [fp, #-8]
+00018740: mov	r3, #0
+00018744: str	r3, [fp, #-0xc]
+00018748: ldr	r3, [fp, #-0x10]
+0001874c: add	r3, r3, #0x218
+00018750: ldr	r1, [fp, #-0x14]
+00018754: mov	r0, r3
+00018758: bl	#0x19990
+0001875c: str	r0, [fp, #-8]
+00018760: b	#0x187c4
+00018764: ldr	r3, [fp, #-8]
+00018768: ldr	r3, [r3, #4]
+0001876c: str	r3, [fp, #-0xc]
+00018770: b	#0x1879c
+00018774: ldr	r3, [fp, #-0xc]
+00018778: ldr	r3, [r3, #0xc]
+0001877c: ldr	r2, [fp, #-0x14]>>>
+  OsDLnkMultiHead(0x19990) 
+<<<跳转指令: 000199b0: bl	#0x198ec,跳转指令上下文: 00019988: sub	sp, fp, #4
+0001998c: pop	{fp, pc}
+00019990: push	{fp, lr}
+00019994: add	fp, sp, #4
+00019998: sub	sp, sp, #0x10
+0001999c: str	r0, [fp, #-0x10]
+000199a0: str	r1, [fp, #-0x14]
+000199a4: ldr	r3, [fp, #-0x10]
+000199a8: str	r3, [fp, #-0xc]
+000199ac: ldr	r0, [fp, #-0x14]
+000199b0: bl	#0x198ec
+000199b4: str	r0, [fp, #-8]
+000199b8: ldr	r3, [fp, #-8]
+000199bc: cmp	r3, #0x1d
+000199c0: bls	#0x199cc
+000199c4: mov	r3, #0
+000199c8: b	#0x199f4
+000199cc: ldr	r3, [fp, #-8]
+000199d0: cmp	r3, #4
+000199d4: bhi	#0x199e0>>>
+  OsLog2(0x198ec)

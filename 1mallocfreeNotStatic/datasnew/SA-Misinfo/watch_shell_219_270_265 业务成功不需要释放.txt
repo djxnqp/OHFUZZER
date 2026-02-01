@@ -1,0 +1,61 @@
+=== 函数内容 ===
+UINT32 OsShellCmdWatch(UINT32 argc, const CHAR **argv)      //line 218
+{      //line 219
+    WatchCB *watchItem = NULL;      //line 220
+    UINT32 argoff = 0;      //line 221
+    UINT32 ret;      //line 222
+    INT32 err;      //line 223
+      //line 224
+    if (argc == 0) {      //line 225
+        OsWatchCmdUsage();      //line 226
+        return OS_ERROR;      //line 227
+    }      //line 228
+      //line 229
+    if ((argc == 1) && (strcmp(argv[0], "--over") == 0)) {      //line 230
+        ret = OsWatchOverFunc();      //line 231
+        return ret;      //line 232
+    }      //line 233
+      //line 234
+    if (g_watchCmd != NULL) {      //line 235
+        PRINTK("Please turn off previous watch before to start a new watch.\n");      //line 236
+        return OS_ERROR;      //line 237
+    }      //line 238
+      //line 239
+    watchItem = (WatchCB *)malloc(sizeof(WatchCB));      //line 240
+    if (watchItem == NULL) {      //line 241
+        PRINTK("Malloc error!\n");      //line 242
+        return OS_ERROR;      //line 243
+    }      //line 244
+    (VOID)memset_s(watchItem, sizeof(WatchCB), 0, sizeof(WatchCB));      //line 245
+    watchItem->title = TRUE;      //line 246
+    watchItem->count = WATCH_COUNT_MAX;      //line 247
+    watchItem->interval = g_tickPerSecond;      //line 248
+      //line 249
+    err = OsWatchOptionParsed(argc, &argoff, argv, watchItem);      //line 250
+    if (err != 0) {      //line 251
+        goto WATCH_ERROR;      //line 252
+    }      //line 253
+      //line 254
+    err = OsWatchCmdSplice(argc, argoff, argv, watchItem);      //line 255
+    if (err != 0) {      //line 256
+        goto WATCH_ERROR;      //line 257
+    }      //line 258
+      //line 259
+    ret = OsWatchTaskCreate(watchItem);      //line 260
+    if (ret != 0) {      //line 261
+        goto WATCH_ERROR;      //line 262
+    }      //line 263
+      //line 264
+    return LOS_OK;      //line 265
+      //line 266
+WATCH_ERROR:      //line 267
+    free(watchItem);      //line 268
+    return OS_ERROR;      //line 269
+}      //line 270
+
+=== 不安全信息 ===
+Function OsShellCmdWatch has malloc at line 240 that may not be freed before return at line 265
+
+=== 分析结果 ===
+不是漏洞(误报)的分析过程：  
+函数line265是成功返回路径，此时`OsWatchTaskCreate`已执行成功。结合line235对`g_watchCmd`的非空检查（仅允许无现有watch时执行），`watchItem`会被赋值给`g_watchCmd`持久化存储，后续关闭watch的逻辑会释放该内存，并非未释放。因此漏洞描述为误报。

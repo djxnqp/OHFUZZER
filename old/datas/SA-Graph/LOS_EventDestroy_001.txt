@@ -1,0 +1,43 @@
+LOS_EventDestroy(0x29754) 
+<<<跳转指令: 00029794: bl	#0x28f64,跳转指令上下文: 0002976c: ldr	r3, [fp, #-0x10]
+00029770: cmp	r3, #0
+00029774: bne	#0x29784
+00029778: movw	r3, #0x1c06
+0002977c: movt	r3, #0x200
+00029780: b	#0x297e8
+00029784: sub	r3, fp, #0xc
+00029788: mov	r1, r3
+0002978c: movw	r0, #0x4b40
+00029790: movt	r0, #4
+00029794: bl	#0x28f64
+00029798: ldr	r3, [fp, #-0x10]
+0002979c: add	r3, r3, #4
+000297a0: mov	r0, r3
+000297a4: bl	#0x28cf8
+000297a8: mov	r3, r0
+000297ac: cmp	r3, #0
+000297b0: bne	#0x297c4
+000297b4: movw	r3, #0x1c08
+000297b8: movt	r3, #0x200>>>
+  LOS_SpinLockSave(0x28f64) 
+<<<跳转指令: 00028f78: bl	#0x28de0,跳转指令上下文: 00028f50: bl	#0x25090
+00028f54: bl	#0x137e0
+00028f58: nop	
+00028f5c: sub	sp, fp, #4
+00028f60: pop	{fp, pc}
+00028f64: push	{fp, lr}
+00028f68: add	fp, sp, #4
+00028f6c: sub	sp, sp, #8
+00028f70: str	r0, [fp, #-8]
+00028f74: str	r1, [fp, #-0xc]
+00028f78: bl	#0x28de0
+00028f7c: mov	r2, r0
+00028f80: ldr	r3, [fp, #-0xc]
+00028f84: str	r2, [r3]
+00028f88: ldr	r0, [fp, #-8]
+00028f8c: bl	#0x28f0c
+00028f90: nop	
+00028f94: sub	sp, fp, #4
+00028f98: pop	{fp, pc}
+00028f9c: push	{fp, lr}>>>
+  LOS_IntLock(0x28de0)

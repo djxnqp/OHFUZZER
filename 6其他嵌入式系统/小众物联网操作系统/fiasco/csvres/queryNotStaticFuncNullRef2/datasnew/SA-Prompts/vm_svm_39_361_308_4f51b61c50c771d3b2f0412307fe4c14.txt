@@ -1,0 +1,590 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[需要测试函数定义]
+Vm_svm::do_resume_vcpu(Context *ctxt, Vcpu_state *vcpu, Vmcb *vmcb_s)      //line 38
+{      //line 39
+  assert (cpu_lock.test());      //line 40
+      //line 41
+  /* these 4 must not use ldt entries */      //line 42
+  assert (!(Cpu::get_cs() & (1 << 2)));      //line 43
+  assert (!(Cpu::get_ss() & (1 << 2)));      //line 44
+  assert (!(Cpu::get_ds() & (1 << 2)));      //line 45
+  assert (!(Cpu::get_es() & (1 << 2)));      //line 46
+      //line 47
+  Svm &s = Svm::cpus.current();      //line 48
+      //line 49
+  // FIXME: this can be an assertion I think, however, think about MP      //line 50
+  if (EXPECT_FALSE(!s.svm_enabled()))      //line 51
+    {      //line 52
+      WARN("svm: not supported/enabled\n");      //line 53
+      return -L4_err::EInval;      //line 54
+    }      //line 55
+      //line 56
+  // allow PAE in combination with NPT      //line 57
+#if 0      //line 58
+  // CR4.PAE must be clear      //line 59
+  if(vmcb_s->state_save_area.cr4 & 0x20)      //line 60
+    return -L4_err::EInval;      //line 61
+#endif      //line 62
+#ifdef CONFIG_LAZY_FPU      //line 63
+  // XXX:      //line 64
+  // This generates a circular dep between thread<->task, this cries for a      //line 65
+  // new abstraction...      //line 66
+  if (!(ctxt->state() & Thread_fpu_owner))      //line 67
+    {      //line 68
+      if (!static_cast<Thread*>(ctxt)->switchin_fpu())      //line 69
+        {      //line 70
+          WARN("svm: switchin_fpu failed\n");      //line 71
+          return -L4_err::EInval;      //line 72
+        }      //line 73
+    }      //line 74
+#endif      //line 75
+      //line 76
+#if 0  //should never happen      //line 77
+  host_cr0 = Cpu::get_cr0();      //line 78
+  // the VMM does not currently own the fpu but wants to      //line 79
+  // make it available for the guest. This may happen      //line 80
+  // if it was descheduled between activating the fpu and      //line 81
+  // executing the vm_run operation      //line 82
+  if (!(vmcb_s->state_save_area.cr0 & 0x8) && (host_cr0 & 0x8))      //line 83
+    {      //line 84
+      WARN("svm: FPU TS\n");      //line 85
+      return commit_result(-L4_err::EInval);      //line 86
+    }      //line 87
+#endif      //line 88
+      //line 89
+  // sanitize VMCB      //line 90
+      //line 91
+  // To ensure we use a unique vcpu state address, we explicitly acquire the      //line 92
+  // kernel address of the KU memory of the current VMCB.      //line 93
+  // See Ku_mem_ptr::access for cases where vmcb_s is NOT the kernel      //line 94
+  // address.      //line 95
+  Vcpu_state *vcpu_state_kaddr = ctxt->vcpu_state().kern();      //line 96
+  Vmcb *vmcb_s_kaddr = ext_state(vcpu_state_kaddr);      //line 97
+      //line 98
+  // this also handles the clean-bits for state caching      //line 99
+  Vmcb *kernel_vmcb_s = s.kernel_vmcb(vmcb_s_kaddr);      //line 100
+  Vmcb_control_area::Clean_bits clean      //line 101
+    = kernel_vmcb_s->control_area.clean_bits;      //line 102
+      //line 103
+  copy_control_area(kernel_vmcb_s, vmcb_s);      //line 104
+  copy_state_save_area(kernel_vmcb_s, vmcb_s);      //line 105
+      //line 106
+  if (!clean.np())      //line 107
+    {      //line 108
+      kernel_vmcb_s->state_save_area.g_pat = vmcb_s->state_save_area.g_pat;      //line 109
+      kernel_vmcb_s->control_area.np_enable = vmcb_s->control_area.np_enable;      //line 110
+    }      //line 111
+      //line 112
+  if (!clean.crx())      //line 113
+    kernel_vmcb_s->state_save_area.efer = vmcb_s->state_save_area.efer;      //line 114
+      //line 115
+  if (!clean.drx())      //line 116
+    {      //line 117
+      kernel_vmcb_s->state_save_area.dr7 = vmcb_s->state_save_area.dr7;      //line 118
+      kernel_vmcb_s->state_save_area.dr6 = vmcb_s->state_save_area.dr6;      //line 119
+    }      //line 120
+      //line 121
+  // barrier for the whole state save area and control area      //line 122
+  asm volatile ("" : "=m" (*vmcb_s));      //line 123
+      //line 124
+  if (EXPECT_FALSE(!clean.np() && kernel_vmcb_s->np_enabled() && !s.has_npt()))      //line 125
+    {      //line 126
+      WARN("svm: No NPT available\n");      //line 127
+      return -L4_err::EInval;      //line 128
+    }      //line 129
+      //line 130
+  // needs EFER in vmcb      //line 131
+  Address vm_cr3 = get_vm_cr3(kernel_vmcb_s);      //line 132
+  // can only fail on 64bit, will be optimized away on 32bit      //line 133
+  if (EXPECT_FALSE(is_64bit() && !vm_cr3))      //line 134
+    return -L4_err::ENomem;      //line 135
+      //line 136
+  // neither EFER.LME nor EFER.LMA must be set      //line 137
+  if (EXPECT_FALSE(!is_64bit()      //line 138
+	           && (kernel_vmcb_s->state_save_area.efer & (EFER_LME | EFER_LMA))))      //line 139
+    {      //line 140
+      WARN("svm: EFER invalid %llx\n", kernel_vmcb_s->state_save_area.efer);      //line 141
+      return -L4_err::EInval;      //line 142
+    }      //line 143
+      //line 144
+  // EFER.SVME must be set      //line 145
+  if (EXPECT_FALSE(!(kernel_vmcb_s->state_save_area.efer & 0x1000)))      //line 146
+    {      //line 147
+      WARN("svm: EFER invalid %llx\n", kernel_vmcb_s->state_save_area.efer);      //line 148
+      return -L4_err::EInval;      //line 149
+    }      //line 150
+      //line 151
+      //line 152
+  // we copy xcr0 here not in copy_state_save_area,      //line 153
+  // because it is written by the VMM only, never by the guest itself      //line 154
+  kernel_vmcb_s->state_save_area.xcr0 = vmcb_s->state_save_area.xcr0;      //line 155
+      //line 156
+      //line 157
+  // allow w access to cr0, cr2, cr3      //line 158
+  // allow r access to cr0, cr2, cr3, cr4      //line 159
+      //line 160
+  // enforce VMexit on DR read/write;      //line 161
+  // DR6 & DR7 are allowed, because they are virtualized.      //line 162
+  kernel_vmcb_s->control_area.intercept_rd_drX |= 0xff3f;      //line 163
+  kernel_vmcb_s->control_area.intercept_wr_drX |= 0xff3f;      //line 164
+      //line 165
+  // enable iopm and msrpm      //line 166
+  kernel_vmcb_s->control_area.intercept_instruction0 |= 0x18000000;      //line 167
+  // intercept FERR_FREEZE      //line 168
+  kernel_vmcb_s->control_area.intercept_instruction0 |= (1 << 30);      //line 169
+  // intercept INTR/NMI/SMI/INIT      //line 170
+  kernel_vmcb_s->control_area.intercept_instruction0 |= 0xf;      //line 171
+  // intercept RDPMC      //line 172
+  kernel_vmcb_s->control_area.intercept_instruction0 |= (1 << 15);      //line 173
+  // intercept INVD      //line 174
+  kernel_vmcb_s->control_area.intercept_instruction0 |= (1 << 22);      //line 175
+  // intercept HLT      //line 176
+  kernel_vmcb_s->control_area.intercept_instruction0 |= (1 << 24);      //line 177
+  // intercept task switch      //line 178
+  kernel_vmcb_s->control_area.intercept_instruction0 |= (1 << 29);      //line 179
+  // intercept shutdown      //line 180
+  kernel_vmcb_s->control_area.intercept_instruction0 |= (1 << 31);      //line 181
+  // intercept MONITOR/MWAIT      //line 182
+  kernel_vmcb_s->control_area.intercept_instruction1 |= (1 << 10) | (1 << 11);      //line 183
+  // intercept XSETBV      //line 184
+  kernel_vmcb_s->control_area.intercept_instruction1 |= (1 << 13);      //line 185
+      //line 186
+  // intercept #AC and #DB      //line 187
+  kernel_vmcb_s->control_area.intercept_exceptions |= (1 << 1) | (1 << 17);      //line 188
+      //line 189
+  // intercept virtualization related instructions      //line 190
+  //  vmrun interception is required by the hardware      //line 191
+  kernel_vmcb_s->control_area.intercept_instruction1 |= 0xff;      //line 192
+      //line 193
+  Mword kernel_vmcb_pa = s.kernel_vmcb_pa();      //line 194
+  Unsigned64 iopm_base_pa = s.iopm_base_pa();      //line 195
+  Unsigned64 msrpm_base_pa = s.msrpm_base_pa();      //line 196
+      //line 197
+  // XXX: handle clean bits for this      //line 198
+  kernel_vmcb_s->control_area.iopm_base_pa = iopm_base_pa;      //line 199
+  kernel_vmcb_s->control_area.msrpm_base_pa = msrpm_base_pa;      //line 200
+      //line 201
+  Cpu_number ccpu = current_cpu();      //line 202
+      //line 203
+  // always use asid 1, and flush asids on each entry      //line 204
+  kernel_vmcb_s->control_area.guest_asid = 1;      //line 205
+  kernel_vmcb_s->control_area.tlb_ctl |= 1;      //line 206
+      //line 207
+#if 0      //line 208
+  // 0/1 NP_ENABLE, 31:1 reserved SBZ      //line 209
+  kernel_vmcb_s->control_area.np_enable = 1;      //line 210
+      //line 211
+  // 31 VALID, EVENTINJ      //line 212
+  kernel_vmcb_s->control_area.eventinj = 0;      //line 213
+#endif      //line 214
+      //line 215
+  if (EXPECT_TRUE(kernel_vmcb_s->np_enabled()))      //line 216
+    {      //line 217
+      if (!clean.crx())      //line 218
+        {      //line 219
+          kernel_vmcb_s->state_save_area.cr0 = vmcb_s->state_save_area.cr0;      //line 220
+          kernel_vmcb_s->state_save_area.cr3 = vmcb_s->state_save_area.cr3;      //line 221
+          kernel_vmcb_s->state_save_area.cr4 = vmcb_s->state_save_area.cr4;      //line 222
+          asm volatile ("" : "=m"(vmcb_s->state_save_area));      //line 223
+        }      //line 224
+      kernel_vmcb_s->control_area.n_cr3 = vm_cr3;      //line 225
+    }      //line 226
+  else      //line 227
+    {      //line 228
+      // to do: check that the vmtask has the      //line 229
+      // VM property set, i.e. does not contain mappings      //line 230
+      // to the fiasco kernel regions or runs with PL 3      //line 231
+      //line 232
+      // when we change nested paging mode or the crx regs      //line 233
+      // we need to reload and recheck the values      //line 234
+      if (!clean.crx() || !clean.np())      //line 235
+        {      //line 236
+          // enforce paging and protection enable      //line 237
+          kernel_vmcb_s->state_save_area.cr0 = access_once(&vmcb_s->state_save_area.cr0) | CR0_PG | CR0_PE;      //line 238
+          kernel_vmcb_s->state_save_area.cr4 = access_once(&vmcb_s->state_save_area.cr4);      //line 239
+      //line 240
+          // FIXME: do we need more CR4 checking here ?      //line 241
+          // PAE for 64bit fiasco and non-PAE for 32bit fiasco      //line 242
+          if (is_64bit())      //line 243
+            kernel_vmcb_s->state_save_area.cr4 |= CR4_PAE;      //line 244
+          else      //line 245
+            kernel_vmcb_s->state_save_area.cr4 &= ~CR4_PAE;      //line 246
+      //line 247
+          // fiasco uses super pages in the SPTs      //line 248
+          kernel_vmcb_s->state_save_area.cr4 |= CR4_PSE;      //line 249
+        }      //line 250
+      //line 251
+      // printf("nested paging disabled, use n_cr3 as cr3\n");      //line 252
+      kernel_vmcb_s->state_save_area.cr3 = vm_cr3;      //line 253
+      //line 254
+      // re-enforce intercepts when cache changed      //line 255
+      if (!clean.i())      //line 256
+        {      //line 257
+          // intercept accesses to cr0, cr3 and cr4      //line 258
+          kernel_vmcb_s->control_area.intercept_rd_crX = 0xfff9;      //line 259
+          kernel_vmcb_s->control_area.intercept_wr_crX = 0xfff9;      //line 260
+        }      //line 261
+    }      //line 262
+      //line 263
+  tlb_mark_used();      //line 264
+      //line 265
+  // set MCE according to host      //line 266
+  kernel_vmcb_s->state_save_area.cr4 |= Cpu::get_cr4() & CR4_MCE;      //line 267
+      //line 268
+  kernel_vmcb_s->control_area.clean_bits.raw = 0; // nothing clean, the safe way currently      //line 269
+      //line 270
+  // to do:      //line 271
+  // - initialize VM_HSAVE_PA (done)      //line 272
+  // - supply trusted msrpm_base_pa and iopm_base_pa (done)      //line 273
+  // - save host state not covered by VMRUN/VMEXIT (ldt, some segments etc) (done)      //line 274
+  // - disable interupts (done)      //line 275
+  // - trigger intercepted device and timer interrupts (done, not necessary)      //line 276
+  // - check host CR0.TS (floating point registers) (done)      //line 277
+      //line 278
+  Unsigned32 fs, gs;      //line 279
+  Unsigned16 tr, ldtr;      //line 280
+      //line 281
+  fs = Cpu::get_fs();      //line 282
+  gs = Cpu::get_gs();      //line 283
+  tr = Cpu::get_tr();      //line 284
+  ldtr = Cpu::get_ldt();      //line 285
+      //line 286
+  Gdt_entry tr_entry;      //line 287
+      //line 288
+  Cpu &cpu = Cpu::cpus.cpu(ccpu);      //line 289
+  tr_entry = (*cpu.get_gdt())[tr / 8];      //line 290
+      //line 291
+#if 0      //line 292
+  // to do: check if the nested page table walker looks      //line 293
+  // into the TLB. if so, global pages have to be disabled in      //line 294
+  // the host      //line 295
+  cr4 = Cpu::get_cr4();      //line 296
+      //line 297
+  if (cr4 & CR4_PGE)      //line 298
+    // disable support for global pages as the vm task has      //line 299
+    // a divergent upper memory region from the regular tasks      //line 300
+    Cpu::set_cr4(cr4 & ~CR4_PGE);      //line 301
+#endif      //line 302
+      //line 303
+  Unsigned64 host_xcr0 = Fpu::fpu.current().get_xcr0();      //line 304
+      //line 305
+  load_guest_xcr0(host_xcr0, kernel_vmcb_s->state_save_area.xcr0);      //line 306
+      //line 307
+  resume_vm_svm(kernel_vmcb_pa, &vcpu->_regs);      //line 308
+      //line 309
+  restore_host_xcr0(host_xcr0, kernel_vmcb_s->state_save_area.xcr0);      //line 310
+      //line 311
+#if 0      //line 312
+  if (cr4 & CR4_PGE)      //line 313
+    Cpu::set_cr4(cr4);      //line 314
+#endif      //line 315
+      //line 316
+  cpu.setup_sysenter();      //line 317
+      //line 318
+  Cpu::set_ldt(ldtr);      //line 319
+  restore_segments(ctxt, fs, gs);      //line 320
+      //line 321
+  // clear busy flag      //line 322
+  Gdt_entry tss_entry = (*cpu.get_gdt())[tr / 8];      //line 323
+      //line 324
+  tss_entry.tss_make_available();      //line 325
+  (*cpu.get_gdt())[tr / 8] = tss_entry;      //line 326
+      //line 327
+  Cpu::set_tr(tr); // TODO move under stgi in asm      //line 328
+      //line 329
+  copy_state_save_area(vmcb_s, kernel_vmcb_s);      //line 330
+  // do not copy back EFER, MSR intercepts for EFER are always set      //line 331
+  // vmcb_s->state_save_area.efer = kernel_vmcb_s->state_save_area.efer;      //line 332
+  vmcb_s->state_save_area.g_pat = kernel_vmcb_s->state_save_area.g_pat;      //line 333
+  vmcb_s->state_save_area.dr7 = kernel_vmcb_s->state_save_area.dr7;      //line 334
+  vmcb_s->state_save_area.dr6 = kernel_vmcb_s->state_save_area.dr6;      //line 335
+      //line 336
+  if (EXPECT_TRUE(kernel_vmcb_s->np_enabled()))      //line 337
+    {      //line 338
+      vmcb_s->state_save_area.cr3 = kernel_vmcb_s->state_save_area.cr3;      //line 339
+      vmcb_s->state_save_area.cr4 = kernel_vmcb_s->state_save_area.cr4;      //line 340
+    }      //line 341
+      //line 342
+  // we flush the tlb on each entry      //line 343
+  tlb_mark_unused();      //line 344
+      //line 345
+  copy_control_area_back(vmcb_s, kernel_vmcb_s);      //line 346
+      //line 347
+  LOG_TRACE("VM-SVM", "svm", current(), Log_vm_svm_exit,      //line 348
+            l->exitcode = vmcb_s->control_area.exitcode;      //line 349
+            l->exitinfo1 = vmcb_s->control_area.exitinfo1;      //line 350
+            l->exitinfo2 = vmcb_s->control_area.exitinfo2;      //line 351
+            l->rip       = vmcb_s->state_save_area.rip;      //line 352
+           );      //line 353
+      //line 354
+  // check for IRQ exit      //line 355
+  if (kernel_vmcb_s->control_area.exitcode == 0x60)      //line 356
+    return 1;      //line 357
+      //line 358
+  force_kern_entry_vcpu_state(vcpu);      //line 359
+  return 0;      //line 360
+}      //line 361
+[漏洞描述]
+函数 'do_resume_vcpu' 的指针参数 'vcpu' 在解引用前未进行 NULL 检查,解引用的行为第308行
+生成的验证漏洞程序只需要关注描述信息中的指定行，不需要关注其他行，否则后果很严重。
+[头文件]
+vm_svm.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

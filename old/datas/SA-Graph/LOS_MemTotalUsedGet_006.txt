@@ -1,0 +1,43 @@
+LOS_MemTotalUsedGet(0x196b8) 
+<<<跳转指令: 00019788: bl	#0x18420,跳转指令上下文: 00019760: sub	r3, r3, #0x10
+00019764: ldr	r2, [fp, #-0x18]
+00019768: add	r3, r2, r3
+0001976c: ldr	r2, [fp, #-8]
+00019770: cmp	r2, r3
+00019774: bls	#0x19718
+00019778: ldr	r3, [fp, #-0x14]
+0001977c: mov	r1, r3
+00019780: movw	r0, #0x4c64
+00019784: movt	r0, #4
+00019788: bl	#0x18420
+0001978c: ldr	r3, [fp, #-0xc]
+00019790: mov	r0, r3
+00019794: sub	sp, fp, #4
+00019798: pop	{fp, pc}
+0001979c: str	fp, [sp, #-4]!
+000197a0: add	fp, sp, #0
+000197a4: sub	sp, sp, #0xc
+000197a8: str	r0, [fp, #-8]
+000197ac: ldr	r3, [fp, #-8]>>>
+  LOS_SpinUnlockRestore(0x18420) 
+<<<跳转指令: 00018440: bl	#0x18344,跳转指令上下文: 00018418: sub	sp, fp, #4
+0001841c: pop	{fp, pc}
+00018420: push	{fp, lr}
+00018424: add	fp, sp, #4
+00018428: sub	sp, sp, #8
+0001842c: str	r0, [fp, #-8]
+00018430: str	r1, [fp, #-0xc]
+00018434: ldr	r0, [fp, #-8]
+00018438: bl	#0x183bc
+0001843c: ldr	r0, [fp, #-0xc]
+00018440: bl	#0x18344
+00018444: nop	
+00018448: sub	sp, fp, #4
+0001844c: pop	{fp, pc}
+00018450: str	fp, [sp, #-4]!
+00018454: add	fp, sp, #0
+00018458: sub	sp, sp, #0xc
+0001845c: str	r0, [fp, #-8]
+00018460: str	r1, [fp, #-0xc]
+00018464: mov	r3, #0>>>
+  LOS_IntRestore(0x18344)

@@ -1,0 +1,64 @@
+LOS_SwtmrStart(0x15974) 
+<<<跳转指令: 00015a6c: bl	#0x15748,跳转指令上下文: 00015a44: cmp	r3, #0
+00015a48: beq	#0x15a58
+00015a4c: cmp	r3, #1
+00015a50: beq	#0x15a70
+00015a54: b	#0x15a7c
+00015a58: movw	r3, #0x306
+00015a5c: movt	r3, #0x200
+00015a60: str	r3, [fp, #-8]
+00015a64: b	#0x15a8c
+00015a68: ldr	r0, [fp, #-0xc]
+00015a6c: bl	#0x15748
+00015a70: ldr	r0, [fp, #-0xc]
+00015a74: bl	#0x15040
+00015a78: b	#0x15a8c
+00015a7c: movw	r3, #0x30e
+00015a80: movt	r3, #0x200
+00015a84: str	r3, [fp, #-8]
+00015a88: nop	
+00015a8c: ldr	r3, [fp, #-0x14]
+00015a90: mov	r1, r3>>>
+  OsSwtmrStop(0x15748) 
+<<<跳转指令: 00015798: bl	#0x1b4f8,跳转指令上下文: 00015770: add	r3, r3, r2
+00015774: lsl	r3, r3, #4
+00015778: add	r2, r3, #8
+0001577c: movw	r3, #0x5710
+00015780: movt	r3, #4
+00015784: add	r3, r2, r3
+00015788: str	r3, [fp, #-8]
+0001578c: ldr	r3, [fp, #-0x10]
+00015790: mov	r1, r3
+00015794: ldr	r0, [fp, #-8]
+00015798: bl	#0x1b4f8
+0001579c: ldr	r3, [fp, #-0x10]
+000157a0: mov	r2, #1
+000157a4: strb	r2, [r3, #0xc]
+000157a8: ldr	r3, [fp, #-0x10]
+000157ac: mov	r2, #0
+000157b0: strb	r2, [r3, #0xe]
+000157b4: nop	
+000157b8: sub	sp, fp, #4
+000157bc: pop	{fp, pc}>>>
+  OsDeleteSortLink(0x1b4f8) 
+<<<跳转指令: 0001b550: bl	#0x1b494,跳转指令上下文: 0001b528: str	r3, [fp, #-0x10]
+0001b52c: ldr	r3, [fp, #-0x18]
+0001b530: ldr	r2, [r3]
+0001b534: ldr	r3, [fp, #-0x10]
+0001b538: lsl	r3, r3, #3
+0001b53c: add	r3, r2, r3
+0001b540: str	r3, [fp, #-8]
+0001b544: ldr	r3, [fp, #-0x1c]
+0001b548: mov	r1, r3
+0001b54c: ldr	r0, [fp, #-8]
+0001b550: bl	#0x1b494
+0001b554: ldr	r3, [fp, #-0x1c]
+0001b558: ldr	r3, [r3, #4]
+0001b55c: ldr	r2, [fp, #-8]
+0001b560: cmp	r2, r3
+0001b564: beq	#0x1b5a8
+0001b568: ldr	r3, [fp, #-0x1c]
+0001b56c: ldr	r3, [r3, #4]
+0001b570: str	r3, [fp, #-0xc]
+0001b574: ldr	r3, [fp, #-0xc]>>>
+  OsCheckSortLink(0x1b494)

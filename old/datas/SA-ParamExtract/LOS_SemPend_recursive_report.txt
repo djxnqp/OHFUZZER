@@ -1,0 +1,54 @@
+递归结构体API参数提取报告 - LOS_SemPend
+================================================================================
+
+1. 文件: cmsis_liteos2.c:1128
+   位置: osSemaphoreAcquire 函数中
+   完整声明: LOS_SemPend(semCB->semId, timeout);
+   详细参数分析:
+     参数 0: semCB->semId
+       参数名: semId
+       基础类型: semCB
+       是否指针: False
+
+     参数 1: timeout
+       参数名: timeout
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: sys_arch.c:137
+   位置: sys_mbox_free 函数中
+   完整声明: LOS_SemPend(mbox->mutex, LOS_WAIT_FOREVER);
+   详细参数分析:
+     参数 0: mbox->mutex
+       参数名: mutex
+       基础类型: mbox
+       是否指针: False
+
+     参数 1: LOS_WAIT_FOREVER
+       参数名: LOS_WAIT_FOREVER
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: pthread.c:351
+   位置: ProcessByJoinState 函数中
+   完整声明: LOS_SemPend(joined->joiner->semId, LOS_WAIT_FOREVER);
+   详细参数分析:
+     参数 0: joined->joiner->semId
+       参数名: semId
+       基础类型: joined
+       是否指针: False
+
+     参数 1: LOS_WAIT_FOREVER
+       参数名: LOS_WAIT_FOREVER
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

@@ -1,0 +1,39 @@
+递归结构体API参数提取报告 - LOS_TaskSuspend
+================================================================================
+
+1. 文件: cmsis_liteos2.c:412
+   位置: osThreadSuspend 函数中
+   完整声明: LOS_TaskSuspend(taskCB->taskId);
+   详细参数分析:
+     参数 0: taskCB->taskId
+       参数名: taskId
+       基础类型: taskCB
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: los_task.c:1614
+   位置: if 函数中
+   完整声明: LOS_TaskSuspend(runTask->taskId);
+   详细参数分析:
+     参数 0: runTask->taskId
+       参数名: taskId
+       基础类型: runTask
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: los_api_task.c:65
+   位置: HiTaskEntry 函数中
+   完整声明: LOS_TaskSuspend(g_demoTaskHiId);
+   详细参数分析:
+     参数 0: g_demoTaskHiId
+       参数名: g_demoTaskHiId
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

@@ -1,0 +1,43 @@
+LOS_TaskDelay(0x133c4) 
+<<<跳转指令: 00013478: bl	#0x11a94,跳转指令上下文: 00013450: bl	#0x13654
+00013454: mov	r3, r0
+00013458: b	#0x134b0
+0001345c: sub	r3, fp, #0xc
+00013460: mov	r1, r3
+00013464: movw	r0, #0x4b40
+00013468: movt	r0, #4
+0001346c: bl	#0x117c0
+00013470: ldr	r1, [fp, #-0x10]
+00013474: ldr	r0, [fp, #-8]
+00013478: bl	#0x11a94
+0001347c: ldr	r3, [fp, #-8]
+00013480: ldrh	r3, [r3, #4]
+00013484: orr	r3, r3, #0x20
+00013488: uxth	r2, r3
+0001348c: ldr	r3, [fp, #-8]
+00013490: strh	r2, [r3, #4]
+00013494: bl	#0x1773c
+00013498: ldr	r3, [fp, #-0xc]
+0001349c: mov	r1, r3>>>
+  OsTaskAdd2TimerList(0x11a94) 
+<<<跳转指令: 00011ab4: bl	#0x11638,跳转指令上下文: 00011a8c: sub	sp, fp, #4
+00011a90: pop	{fp, pc}
+00011a94: push	{fp, lr}
+00011a98: add	fp, sp, #4
+00011a9c: sub	sp, sp, #8
+00011aa0: str	r0, [fp, #-8]
+00011aa4: str	r1, [fp, #-0xc]
+00011aa8: ldr	r3, [fp, #-8]
+00011aac: ldr	r2, [fp, #-0xc]
+00011ab0: str	r2, [r3, #0x44]
+00011ab4: bl	#0x11638
+00011ab8: mov	r3, r0
+00011abc: mov	r2, r3
+00011ac0: ldr	r3, [fp, #-8]
+00011ac4: add	r3, r3, #0x3c
+00011ac8: mov	r1, r3
+00011acc: mov	r0, r2
+00011ad0: bl	#0x1b29c
+00011ad4: bl	#0x11510
+00011ad8: mov	r2, r0>>>
+  OsPercpuGet(0x11638)

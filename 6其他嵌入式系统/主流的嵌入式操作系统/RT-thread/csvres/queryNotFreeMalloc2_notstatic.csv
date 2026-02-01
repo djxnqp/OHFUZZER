@@ -1,0 +1,4 @@
+"malloc","unsafe_info","focusLine","func_info","col4","func_block_start_line","func_block_end_line","func_path","caller_headerfile"
+"call to rt_malloc","Function pl180_init has malloc at line 415 that may not be freed before return at line 472",472,"int pl180_init()","c_linkage",401,479,"drivers/drv_sdio.c","The function is defined in a C file and there is no need to include a header file."
+"call to rt_malloc","Function pl180_init has malloc at line 415 that may not be freed before return at line 478",478,"int pl180_init()","c_linkage",401,479,"drivers/drv_sdio.c","The function is defined in a C file and there is no need to include a header file."
+"call to rt_malloc","Function pl180_init has malloc at line 441 that may not be freed before return at line 472",472,"int pl180_init()","c_linkage",401,479,"drivers/drv_sdio.c","The function is defined in a C file and there is no need to include a header file."

@@ -1,0 +1,20 @@
+递归结构体API参数提取报告 - LOS_ListHeadInsert
+================================================================================
+
+1. 文件: los_sched.c:177
+   位置: OsPriQueueAdd 函数中
+   完整声明: LOS_ListHeadInsert(&priQueues[priority], &task->pendList);
+   详细参数分析:
+     参数 0: &priQueues[priority]
+       参数名: &priQueues[priority]
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: &task->pendList
+       参数名: pendList
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

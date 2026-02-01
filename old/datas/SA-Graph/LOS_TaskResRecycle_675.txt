@@ -1,0 +1,85 @@
+LOS_TaskResRecycle(0x1194c) 
+<<<跳转指令: 0001196c: bl	#0x11894,跳转指令上下文: 00011944: sub	sp, fp, #4
+00011948: pop	{fp, pc}
+0001194c: push	{fp, lr}
+00011950: add	fp, sp, #4
+00011954: sub	sp, sp, #8
+00011958: sub	r3, fp, #8
+0001195c: mov	r1, r3
+00011960: movw	r0, #0x4b40
+00011964: movt	r0, #4
+00011968: bl	#0x117c0
+0001196c: bl	#0x11894
+00011970: ldr	r3, [fp, #-8]
+00011974: mov	r1, r3
+00011978: movw	r0, #0x4b40
+0001197c: movt	r0, #4
+00011980: bl	#0x117f8
+00011984: nop	
+00011988: sub	sp, fp, #4
+0001198c: pop	{fp, pc}
+00011990: push	{fp, lr}>>>
+  OsTaskCBRecycleToFree(0x11894) 
+<<<跳转指令: 00011914: bl	#0x195f8,跳转指令上下文: 000118ec: ldr	r3, [fp, #-8]
+000118f0: add	r3, r3, #0x34
+000118f4: mov	r1, r3
+000118f8: movw	r0, #0x56f4
+000118fc: movt	r0, #4
+00011900: bl	#0x113e4
+00011904: ldr	r3, [fp, #-8]
+00011908: ldr	r3, [r3, #0x10]
+0001190c: mov	r1, r3
+00011910: ldr	r0, [fp, #-0xc]
+00011914: bl	#0x195f8
+00011918: ldr	r3, [fp, #-8]
+0001191c: mov	r2, #0
+00011920: str	r2, [r3, #0x10]
+00011924: movw	r0, #0x56ec
+00011928: movt	r0, #4
+0001192c: bl	#0x114d4
+00011930: mov	r3, r0
+00011934: cmp	r3, #0
+00011938: beq	#0x118b4>>>
+  LOS_MemFree(0x195f8) 
+<<<跳转指令: 000196a4: bl	#0x18420,跳转指令上下文: 0001967c: str	r3, [fp, #-8]
+00019680: b	#0x19694
+00019684: ldr	r1, [fp, #-0x14]
+00019688: ldr	r0, [fp, #-0x10]
+0001968c: bl	#0x194dc
+00019690: str	r0, [fp, #-8]
+00019694: ldr	r3, [fp, #-0xc]
+00019698: mov	r1, r3
+0001969c: movw	r0, #0x4c64
+000196a0: movt	r0, #4
+000196a4: bl	#0x18420
+000196a8: ldr	r3, [fp, #-8]
+000196ac: mov	r0, r3
+000196b0: sub	sp, fp, #4
+000196b4: pop	{fp, pc}
+000196b8: push	{fp, lr}
+000196bc: add	fp, sp, #4
+000196c0: sub	sp, sp, #0x18
+000196c4: str	r0, [fp, #-0x18]
+000196c8: mov	r3, #0>>>
+  LOS_SpinUnlockRestore(0x18420) 
+<<<跳转指令: 00018438: bl	#0x183bc,跳转指令上下文: 00018410: bl	#0x18390
+00018414: nop	
+00018418: sub	sp, fp, #4
+0001841c: pop	{fp, pc}
+00018420: push	{fp, lr}
+00018424: add	fp, sp, #4
+00018428: sub	sp, sp, #8
+0001842c: str	r0, [fp, #-8]
+00018430: str	r1, [fp, #-0xc]
+00018434: ldr	r0, [fp, #-8]
+00018438: bl	#0x183bc
+0001843c: ldr	r0, [fp, #-0xc]
+00018440: bl	#0x18344
+00018444: nop	
+00018448: sub	sp, fp, #4
+0001844c: pop	{fp, pc}
+00018450: str	fp, [sp, #-4]!
+00018454: add	fp, sp, #0
+00018458: sub	sp, sp, #0xc
+0001845c: str	r0, [fp, #-8]>>>
+  LOS_SpinUnlock(0x183bc)

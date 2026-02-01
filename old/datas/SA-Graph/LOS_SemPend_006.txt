@@ -1,0 +1,43 @@
+LOS_SemPend(0x148cc) 
+<<<跳转指令: 000149cc: bl	#0x14178,跳转指令上下文: 000149a4: blx	r4
+000149a8: bl	#0x1a7d0
+000149ac: mov	r3, r0
+000149b0: cmp	r3, #0
+000149b4: beq	#0x149c4
+000149b8: movw	r3, #0x705
+000149bc: movt	r3, #0x200
+000149c0: b	#0x14b18
+000149c4: bl	#0x142d4
+000149c8: str	r0, [fp, #-0x14]
+000149cc: bl	#0x14178
+000149d0: mov	r3, r0
+000149d4: cmp	r3, #0
+000149d8: bne	#0x149e8
+000149dc: movw	r3, #0x706
+000149e0: movt	r3, #0x200
+000149e4: b	#0x14b18
+000149e8: sub	r3, fp, #0x1c
+000149ec: mov	r1, r3
+000149f0: movw	r0, #0x4b40>>>
+  OsPreemptable(0x14178) 
+<<<跳转指令: 000141cc: bl	#0x14078,跳转指令上下文: 000141a4: uxtb	r3, r3
+000141a8: str	r3, [fp, #-0xc]
+000141ac: ldr	r3, [fp, #-0xc]
+000141b0: cmp	r3, #0
+000141b4: bne	#0x141c8
+000141b8: bl	#0x14144
+000141bc: mov	r3, r0
+000141c0: mov	r2, #1
+000141c4: str	r2, [r3, #0x20]
+000141c8: ldr	r0, [fp, #-8]
+000141cc: bl	#0x14078
+000141d0: ldr	r3, [fp, #-0xc]
+000141d4: mov	r0, r3
+000141d8: sub	sp, fp, #4
+000141dc: pop	{fp, pc}
+000141e0: push	{fp, lr}
+000141e4: add	fp, sp, #4
+000141e8: bl	#0x1a7d0
+000141ec: mov	r3, r0
+000141f0: cmp	r3, #0>>>
+  LOS_IntRestore(0x14078)

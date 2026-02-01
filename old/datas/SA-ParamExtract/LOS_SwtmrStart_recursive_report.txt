@@ -1,0 +1,39 @@
+递归结构体API参数提取报告 - LOS_SwtmrStart
+================================================================================
+
+1. 文件: cmsis_liteos1.c:973
+   位置: osTimerStart 函数中
+   完整声明: LOS_SwtmrStart(swtmrCB->timerId);
+   详细参数分析:
+     参数 0: swtmrCB->timerId
+       参数名: timerId
+       基础类型: swtmrCB
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: gyro.c:103
+   位置: GyroOpen 函数中
+   完整声明: LOS_SwtmrStart(gyro->gyroTimerId);
+   详细参数分析:
+     参数 0: gyro->gyroTimerId
+       参数名: gyroTimerId
+       基础类型: gyro
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: upgrade.c:206
+   位置: free 函数中
+   完整声明: LOS_SwtmrStart(g_timerHandle);
+   详细参数分析:
+     参数 0: g_timerHandle
+       参数名: g_timerHandle
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

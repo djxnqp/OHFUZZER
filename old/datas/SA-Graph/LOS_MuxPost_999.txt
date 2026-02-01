@@ -1,0 +1,43 @@
+LOS_MuxPost(0x1ddf8) 
+<<<跳转指令: 0001dfb8: bl	#0x1ad0c,跳转指令上下文: 0001df90: str	r0, [fp, #-0x10]
+0001df94: ldr	r3, [fp, #-0x14]
+0001df98: mov	r1, r3
+0001df9c: movw	r0, #0x4b40
+0001dfa0: movt	r0, #4
+0001dfa4: bl	#0x1d180
+0001dfa8: ldr	r3, [fp, #-0x10]
+0001dfac: cmp	r3, #1
+0001dfb0: bne	#0x1dfc0
+0001dfb4: mov	r0, #0xf
+0001dfb8: bl	#0x1ad0c
+0001dfbc: bl	#0x1d0bc
+0001dfc0: mov	r3, #0
+0001dfc4: mov	r0, r3
+0001dfc8: sub	sp, fp, #4
+0001dfcc: pop	{fp, pc}
+0001dfd0: str	fp, [sp, #-4]!
+0001dfd4: add	fp, sp, #0
+0001dfd8: sub	sp, sp, #0xc
+0001dfdc: mrc	p15, #0, r3, c0, c0, #5>>>
+  LOS_MpSchedule(0x1ad0c) 
+<<<跳转指令: 0001ad48: bl	#0x1fc28,跳转指令上下文: 0001ad20: str	r0, [fp, #-8]
+0001ad24: mov	r2, #1
+0001ad28: ldr	r3, [fp, #-8]
+0001ad2c: lsl	r3, r2, r3
+0001ad30: mvn	r3, r3
+0001ad34: ldr	r2, [fp, #-0x10]
+0001ad38: and	r3, r3, r2
+0001ad3c: str	r3, [fp, #-0x10]
+0001ad40: mov	r1, #1
+0001ad44: ldr	r0, [fp, #-0x10]
+0001ad48: bl	#0x1fc28
+0001ad4c: str	r0, [fp, #-0xc]
+0001ad50: ldr	r3, [fp, #-0xc]
+0001ad54: cmp	r3, #0
+0001ad58: nop	
+0001ad5c: sub	sp, fp, #4
+0001ad60: pop	{fp, pc}
+0001ad64: str	fp, [sp, #-4]!
+0001ad68: add	fp, sp, #0
+0001ad6c: nop>>>
+  HalIrqSendIpi(0x1fc28)

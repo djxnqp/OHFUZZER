@@ -1,0 +1,40 @@
+递归结构体API参数提取报告 - LOS_QueueCreate
+================================================================================
+
+1. 文件: los_queue.h:429
+   位置: global 函数中
+   完整声明: LOS_QueueCreate(const CHAR *queueName,
+                              UINT16 len,
+                              UINT32 *queueId,
+                              UINT32 flags,
+                              UINT16 maxMsgSize);
+   详细参数分析:
+     参数 0: const CHAR *queueName
+       参数名: queueName
+       基础类型: const
+       是否指针: True
+
+     参数 1: UINT16 len
+       参数名: len
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: UINT32 *queueId
+       参数名: queueId
+       基础类型: UINT32
+       是否指针: True
+       typedef原类型: unsigned int
+
+     参数 3: UINT32 flags
+       参数名: flags
+       基础类型: unknown
+       是否指针: False
+
+     参数 4: UINT16 maxMsgSize
+       参数名: maxMsgSize
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

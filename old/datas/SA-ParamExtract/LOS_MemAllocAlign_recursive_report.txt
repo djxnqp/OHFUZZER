@@ -1,0 +1,47 @@
+递归结构体API参数提取报告 - LOS_MemAllocAlign
+================================================================================
+
+1. 文件: los_memory.h:474
+   位置: global 函数中
+   完整声明: LOS_MemAllocAlign(VOID *pool, UINT32 size, UINT32 boundary);
+   详细参数分析:
+     参数 0: VOID *pool
+       参数名: pool
+       基础类型: VOID
+       是否指针: True
+
+     参数 1: UINT32 size
+       参数名: size
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: UINT32 boundary
+       参数名: boundary
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: sys_arch.h:79
+   位置: global 函数中
+   完整声明: LOS_MemAllocAlign(m_aucSysMem0, length, 4);
+   详细参数分析:
+     参数 0: m_aucSysMem0
+       参数名: m_aucSysMem0
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: length
+       参数名: length
+       基础类型: unknown
+       是否指针: False
+
+     参数 2: 4
+       参数名: 4
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

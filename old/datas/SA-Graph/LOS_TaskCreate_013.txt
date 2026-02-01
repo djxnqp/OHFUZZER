@@ -1,0 +1,148 @@
+LOS_TaskCreate(0x12ec8) 
+<<<跳转指令: 00012ee4: bl	#0x12e90,跳转指令上下文: 00012ebc: mov	r0, r3
+00012ec0: sub	sp, fp, #4
+00012ec4: pop	{fp, pc}
+00012ec8: push	{fp, lr}
+00012ecc: add	fp, sp, #4
+00012ed0: sub	sp, sp, #0x10
+00012ed4: str	r0, [fp, #-0x10]
+00012ed8: str	r1, [fp, #-0x14]
+00012edc: ldr	r1, [fp, #-0x14]
+00012ee0: ldr	r0, [fp, #-0x10]
+00012ee4: bl	#0x12e90
+00012ee8: str	r0, [fp, #-8]
+00012eec: ldr	r3, [fp, #-8]
+00012ef0: cmp	r3, #0
+00012ef4: beq	#0x12f00
+00012ef8: ldr	r3, [fp, #-8]
+00012efc: b	#0x12f0c
+00012f00: ldr	r0, [fp, #-0x10]
+00012f04: bl	#0x12d98
+00012f08: mov	r3, #0>>>
+  LOS_TaskCreateOnly(0x12e90) 
+<<<跳转指令: 00012eb4: bl	#0x12ba8,跳转指令上下文: 00012e8c: pop	{fp, pc}
+00012e90: push	{fp, lr}
+00012e94: add	fp, sp, #4
+00012e98: sub	sp, sp, #8
+00012e9c: str	r0, [fp, #-8]
+00012ea0: str	r1, [fp, #-0xc]
+00012ea4: mov	r3, #0
+00012ea8: mov	r2, #0
+00012eac: ldr	r1, [fp, #-0xc]
+00012eb0: ldr	r0, [fp, #-8]
+00012eb4: bl	#0x12ba8
+00012eb8: mov	r3, r0
+00012ebc: mov	r0, r3
+00012ec0: sub	sp, fp, #4
+00012ec4: pop	{fp, pc}
+00012ec8: push	{fp, lr}
+00012ecc: add	fp, sp, #4
+00012ed0: sub	sp, sp, #0x10
+00012ed4: str	r0, [fp, #-0x10]
+00012ed8: str	r1, [fp, #-0x14]>>>
+  OsTaskCreateOnly(0x12ba8) 
+<<<跳转指令: 00012c54: bl	#0x1252c,跳转指令上下文: 00012c2c: ldr	r3, [fp, #-0x10]
+00012c30: cmp	r3, #0
+00012c34: bne	#0x12d70
+00012c38: ldr	r3, [fp, #-0x18]
+00012c3c: mov	r1, r3
+00012c40: movw	r0, #0x4b40
+00012c44: movt	r0, #4
+00012c48: bl	#0x117f8
+00012c4c: ldr	r3, [fp, #-0x1c]
+00012c50: mov	r0, r3
+00012c54: bl	#0x1252c
+00012c58: str	r0, [fp, #-0x10]
+00012c5c: ldr	r3, [fp, #-0x10]
+00012c60: cmp	r3, #0
+00012c64: bne	#0x12d3c
+00012c68: ldr	r3, [fp, #-0x34]
+00012c6c: cmp	r3, #0
+00012c70: bne	#0x12cb4
+00012c74: ldr	r3, [fp, #-0x2c]
+00012c78: ldr	r1, [r3, #0xc]>>>
+  OsTaskSyncCreate(0x1252c) 
+<<<跳转指令: 0001254c: bl	#0x14614,跳转指令上下文: 00012524: sub	sp, fp, #4
+00012528: pop	{fp, pc}
+0001252c: push	{fp, lr}
+00012530: add	fp, sp, #4
+00012534: sub	sp, sp, #0x10
+00012538: str	r0, [fp, #-0x10]
+0001253c: ldr	r3, [fp, #-0x10]
+00012540: add	r3, r3, #0x78
+00012544: mov	r1, r3
+00012548: mov	r0, #0
+0001254c: bl	#0x14614
+00012550: str	r0, [fp, #-8]
+00012554: ldr	r3, [fp, #-8]
+00012558: cmp	r3, #0
+0001255c: beq	#0x1256c
+00012560: movw	r3, #0x225
+00012564: movt	r3, #0x200
+00012568: b	#0x12570
+0001256c: mov	r3, #0
+00012570: mov	r0, r3>>>
+  LOS_SemCreate(0x14614) 
+<<<跳转指令: 00014658: bl	#0x14414,跳转指令上下文: 00014630: movw	r2, #0xffff
+00014634: cmp	r3, r2
+00014638: bne	#0x14648
+0001463c: movw	r3, #0x708
+00014640: movt	r3, #0x200
+00014644: b	#0x14660
+00014648: ldrh	r3, [fp, #-6]
+0001464c: ldr	r2, [fp, #-0xc]
+00014650: mov	r1, #0
+00014654: mov	r0, r3
+00014658: bl	#0x14414
+0001465c: mov	r3, r0
+00014660: mov	r0, r3
+00014664: sub	sp, fp, #4
+00014668: pop	{fp, pc}
+0001466c: str	fp, [sp, #-4]!
+00014670: add	fp, sp, #0
+00014674: sub	sp, sp, #0xc
+00014678: str	r0, [fp, #-8]
+0001467c: str	r1, [fp, #-0xc]>>>
+  OsSemCreate(0x14414) 
+<<<跳转指令: 00014570: bl	#0x142a4,跳转指令上下文: 00014548: mov	r3, r0
+0001454c: ldr	r3, [r3, #0x18]
+00014550: ldrh	r2, [fp, #-0x2e]
+00014554: mov	r1, r3
+00014558: mov	r0, r4
+0001455c: bl	#0x14100
+00014560: ldr	r3, [fp, #-0x1c]
+00014564: mov	r1, r3
+00014568: movw	r0, #0x4b40
+0001456c: movt	r0, #4
+00014570: bl	#0x142a4
+00014574: mov	r3, #0
+00014578: str	r3, [fp, #-0x2c]
+0001457c: ldr	r3, [fp, #-0x10]
+00014580: ldr	r3, [r3, #4]
+00014584: str	r3, [fp, #-0x28]
+00014588: ldrb	r3, [fp, #-0x2f]
+0001458c: str	r3, [fp, #-0x24]
+00014590: ldrh	r3, [fp, #-0x2e]
+00014594: str	r3, [fp, #-0x20]>>>
+  LOS_SpinUnlockRestore(0x142a4) 
+<<<跳转指令: 000142bc: bl	#0x14240,跳转指令上下文: 00014294: bl	#0x14214
+00014298: nop	
+0001429c: sub	sp, fp, #4
+000142a0: pop	{fp, pc}
+000142a4: push	{fp, lr}
+000142a8: add	fp, sp, #4
+000142ac: sub	sp, sp, #8
+000142b0: str	r0, [fp, #-8]
+000142b4: str	r1, [fp, #-0xc]
+000142b8: ldr	r0, [fp, #-8]
+000142bc: bl	#0x14240
+000142c0: ldr	r0, [fp, #-0xc]
+000142c4: bl	#0x14078
+000142c8: nop	
+000142cc: sub	sp, fp, #4
+000142d0: pop	{fp, pc}
+000142d4: push	{fp, lr}
+000142d8: add	fp, sp, #4
+000142dc: bl	#0x1409c
+000142e0: mov	r3, r0>>>
+  LOS_SpinUnlock(0x14240)

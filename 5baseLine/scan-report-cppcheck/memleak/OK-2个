@@ -1,0 +1,30 @@
+[
+{
+    "@id": "memleak",
+    "@severity": "error",
+    "@msg": "Memory leak: rmp",
+    "@verbose": "Memory leak: rmp",
+    "@cwe": "401",
+    "@file0": "my1/components/fs/ramfs/los_ramfs.c",
+    "location": {
+    "@file": "my1/components/fs/ramfs/los_ramfs.c",
+    "@line": "583",
+    "@column": "9"
+    },
+    "symbol": "rmp"
+},
+{
+    "@id": "memleak",
+    "@severity": "error",
+    "@msg": "Memory leak: rmp",
+    "@verbose": "Memory leak: rmp",
+    "@cwe": "401",
+    "@file0": "my1/components/fs/ramfs/los_ramfs.c",
+    "location": {
+    "@file": "my1/components/fs/ramfs/los_ramfs.c",
+    "@line": "589",
+    "@column": "9"
+    },
+    "symbol": "rmp"
+}
+]

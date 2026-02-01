@@ -1,0 +1,50 @@
+p::1234                                 
+
+Huawei LiteOS # init coverage calc....
+
+start timer
+
+Kernel swtimer demo start to run.
+Create software timer1 successfully.
+start kernel fuzz....
+
+fuzz_main1 0
+
+fuzz_main2 268
+
+NetworkConnect returned: 0
+cpu0 is running.
+cpu1 is running.
+cpu2 is running.
+cpu3 is in exc.
+data_abort fsr:0x1, far:0x000002ce
+Abort caused by a read instruction. Alignment fault.
+excType:data abort
+taskName = SerialEntryTask
+taskId = 6
+task stackSize = 4096
+system mem addr = 0xc9e00
+excBuffAddr pc = 0x8
+excBuffAddr lr = 0x0
+excBuffAddr sp = 0xf9960
+excBuffAddr fp = 0x0
+R0         = 0x0
+R1         = 0x0
+R2         = 0x0
+R3         = 0x0
+R4         = 0x0
+R5         = 0x0
+R6         = 0x0
+R7         = 0x0
+R8         = 0x0
+R9         = 0x0
+R10        = 0x0
+R11        = 0x0
+R12        = 0x0
+CPSR       = 0x113
+
+PC指针异常: pc = 0x8 - 这是一个极低的地址，通常不属于正常代码段
+
+LR寄存器为0: lr = 0x0 - 链接寄存器为0，表明调用栈可能已损坏
+
+多个寄存器为0: R0-R12几乎全为0，这极不正常

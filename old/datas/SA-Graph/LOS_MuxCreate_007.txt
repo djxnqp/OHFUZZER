@@ -1,0 +1,22 @@
+LOS_MuxCreate(0x1d3a0) 
+<<<跳转指令: 0001d4c8: bl	#0x1d1b0,跳转指令上下文: 0001d4a0: str	r2, [r3, #8]
+0001d4a4: ldr	r3, [fp, #-0x10]
+0001d4a8: mov	r0, r3
+0001d4ac: bl	#0x1cde0
+0001d4b0: ldr	r3, [fp, #-0x10]
+0001d4b4: ldr	r2, [r3, #0x10]
+0001d4b8: ldr	r3, [fp, #-0x28]
+0001d4bc: str	r2, [r3]
+0001d4c0: ldr	r3, [fp, #-0x10]
+0001d4c4: ldr	r4, [r3, #0x10]
+0001d4c8: bl	#0x1d1b0
+0001d4cc: mov	r3, r0
+0001d4d0: ldr	r3, [r3, #0x18]
+0001d4d4: mov	r1, r3
+0001d4d8: mov	r0, r4
+0001d4dc: bl	#0x1d24c
+0001d4e0: ldr	r3, [fp, #-0x20]
+0001d4e4: mov	r1, r3
+0001d4e8: movw	r0, #0x4b40
+0001d4ec: movt	r0, #4>>>
+  OsCurrTaskGet(0x1d1b0)

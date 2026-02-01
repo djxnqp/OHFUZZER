@@ -1,0 +1,62 @@
+=== 函数内容 ===
+ssize_t readv(int fd, const struct iovec *iov, int iovcnt)      //line 1329
+{      //line 1330
+    int i;      //line 1331
+    int ret;      //line 1332
+    char *buf = NULL;      //line 1333
+    char *curBuf = NULL;      //line 1334
+    char *readBuf = NULL;      //line 1335
+    size_t bufLen = 0;      //line 1336
+    size_t bytesToRead;      //line 1337
+    ssize_t totalBytesRead;      //line 1338
+    size_t totalLen;      //line 1339
+      //line 1340
+    if ((iov == NULL) || (iovcnt <= 0) || (iovcnt > IOV_MAX_CNT)) {      //line 1341
+        return VFS_ERROR;      //line 1342
+    }      //line 1343
+      //line 1344
+    for (i = 0; i < iovcnt; ++i) {      //line 1345
+        if ((SSIZE_MAX - bufLen) < iov[i].iov_len) {      //line 1346
+            return VFS_ERROR;      //line 1347
+        }      //line 1348
+        bufLen += iov[i].iov_len;      //line 1349
+    }      //line 1350
+    if (bufLen == 0) {      //line 1351
+        return VFS_ERROR;      //line 1352
+    }      //line 1353
+    totalLen = bufLen * sizeof(char);      //line 1354
+    buf = (char *)malloc(totalLen);      //line 1355
+    if (buf == NULL) {      //line 1356
+        return VFS_ERROR;      //line 1357
+    }      //line 1358
+      //line 1359
+    totalBytesRead = read(fd, buf, bufLen);      //line 1360
+    if ((size_t)totalBytesRead < totalLen) {      //line 1361
+        totalLen = (size_t)totalBytesRead;      //line 1362
+    }      //line 1363
+    curBuf = buf;      //line 1364
+    for (i = 0; i < iovcnt; ++i) {      //line 1365
+        readBuf = (char *)iov[i].iov_base;      //line 1366
+        bytesToRead = iov[i].iov_len;      //line 1367
+      //line 1368
+        size_t lenToRead = totalLen < bytesToRead ? totalLen : bytesToRead;      //line 1369
+        ret = memcpy_s(readBuf, bytesToRead, curBuf, lenToRead);      //line 1370
+        if (ret != LOS_OK) {      //line 1371
+            free(buf);      //line 1372
+            return VFS_ERROR;      //line 1373
+        }      //line 1374
+        if (totalLen < (size_t)bytesToRead) {      //line 1375
+            break;      //line 1376
+        }      //line 1377
+        curBuf += bytesToRead;      //line 1378
+        totalLen -= bytesToRead;      //line 1379
+    }      //line 1380
+    free(buf);      //line 1381
+    return totalBytesRead;      //line 1382
+}      //line 1383
+
+=== 不安全信息 ===
+Function readv has malloc at line 1355 that may not be freed before return at line 1357
+
+=== 分析结果 ===
+不是漏洞(误报)。分析：line1355 malloc失败时返回NULL，此时buf未指向有效分配的内存，line1357返回前无需free（free(NULL)合法但无意义），不存在内存泄漏风险，属于静态分析误报。

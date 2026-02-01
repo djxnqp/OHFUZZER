@@ -1,0 +1,15 @@
+=== 函数内容 ===
+char *strdup(const char *s)      //line 4
+{      //line 5
+	size_t l = strlen(s);      //line 6
+	char *d = malloc(l+1);      //line 7
+	if (!d) return NULL;      //line 8
+	return memcpy(d, s, l+1);      //line 9
+}      //line 10
+
+=== 不安全信息 ===
+Function strdup has malloc at line 7 that may not be freed before return at line 8
+
+=== 分析结果 ===
+不是漏洞(误报)的分析过程：  
+line7 malloc分配的内存仅在d为NULL（malloc失败）时，line8才返回。此时d无有效分配内存，无泄漏风险；若d非NULL，line8的if条件不成立，不会执行该return，不存在“分配内存未释放就返回”的情况。且strdup设计为返回由调用者释放的内存，函数内部无需释放，属于合理设计，故误报。

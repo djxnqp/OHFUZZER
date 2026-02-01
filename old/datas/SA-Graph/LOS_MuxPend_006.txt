@@ -1,0 +1,64 @@
+LOS_MuxPend(0x1d99c) 
+<<<跳转指令: 0001da54: bl	#0x1d504,跳转指令上下文: 0001da2c: str	r3, [fp, #-0xc]
+0001da30: bl	#0x1d1b0
+0001da34: str	r0, [fp, #-0x10]
+0001da38: sub	r3, fp, #0x14
+0001da3c: mov	r1, r3
+0001da40: movw	r0, #0x4b40
+0001da44: movt	r0, #4
+0001da48: bl	#0x1d148
+0001da4c: ldr	r1, [fp, #-0x18]
+0001da50: ldr	r0, [fp, #-0xc]
+0001da54: bl	#0x1d504
+0001da58: str	r0, [fp, #-8]
+0001da5c: ldr	r3, [fp, #-8]
+0001da60: cmp	r3, #0
+0001da64: bne	#0x1db4c
+0001da68: ldr	r3, [fp, #-0xc]
+0001da6c: ldrh	r3, [r3, #0xc]
+0001da70: cmp	r3, #0
+0001da74: bne	#0x1dab4
+0001da78: ldr	r3, [fp, #-0x10]>>>
+  OsMuxParaCheck(0x1d504) 
+<<<跳转指令: 0001d580: bl	#0x1a7d0,跳转指令上下文: 0001d558: movw	r0, #0x4fcc
+0001d55c: movt	r0, #3
+0001d560: bl	#0x19e68
+0001d564: movw	r3, #0x1d01
+0001d568: movt	r3, #0x200
+0001d56c: b	#0x1d5a0
+0001d570: ldr	r3, [fp, #-8]
+0001d574: ldr	r3, [r3, #0x10]
+0001d578: mov	r0, r3
+0001d57c: bl	#0x1d22c
+0001d580: bl	#0x1a7d0
+0001d584: mov	r3, r0
+0001d588: cmp	r3, #0
+0001d58c: beq	#0x1d59c
+0001d590: movw	r3, #0x1d05
+0001d594: movt	r3, #0x200
+0001d598: b	#0x1d5a0
+0001d59c: mov	r3, #0
+0001d5a0: mov	r0, r3
+0001d5a4: sub	sp, fp, #4>>>
+  IntActive(0x1a7d0) 
+<<<跳转指令: 0001a7dc: bl	#0x19f50,跳转指令上下文: 0001a7b4: movw	r0, #0x4c74
+0001a7b8: movt	r0, #4
+0001a7bc: bl	#0x1a01c
+0001a7c0: mov	r3, #0
+0001a7c4: mov	r0, r3
+0001a7c8: sub	sp, fp, #4
+0001a7cc: pop	{fp, pc}
+0001a7d0: push	{fp, lr}
+0001a7d4: add	fp, sp, #4
+0001a7d8: sub	sp, sp, #8
+0001a7dc: bl	#0x19f50
+0001a7e0: str	r0, [fp, #-8]
+0001a7e4: bl	#0x19ed0
+0001a7e8: mov	r2, r0
+0001a7ec: movw	r3, #0x4c78
+0001a7f0: movt	r3, #4
+0001a7f4: ldr	r3, [r3, r2, lsl #2]
+0001a7f8: str	r3, [fp, #-0xc]
+0001a7fc: ldr	r0, [fp, #-8]
+0001a800: bl	#0x19f68>>>
+  LOS_IntLock(0x19f50)

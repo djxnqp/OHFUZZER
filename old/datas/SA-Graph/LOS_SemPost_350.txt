@@ -1,0 +1,85 @@
+LOS_SemPost(0x14b24) 
+<<<跳转指令: 00014ce0: bl	#0x141e0,跳转指令上下文: 00014cb8: mov	r1, #8
+00014cbc: ldr	r0, [fp, #-0x14]
+00014cc0: bl	#0x13578
+00014cc4: ldr	r3, [fp, #-0x20]
+00014cc8: mov	r1, r3
+00014ccc: movw	r0, #0x4b40
+00014cd0: movt	r0, #4
+00014cd4: bl	#0x142a4
+00014cd8: mov	r0, #0xf
+00014cdc: bl	#0x1ad0c
+00014ce0: bl	#0x141e0
+00014ce4: mov	r3, #0
+00014ce8: b	#0x14d20
+00014cec: ldr	r3, [fp, #-0x24]
+00014cf0: ldrh	r2, [r3, #2]
+00014cf4: add	r2, r2, #1
+00014cf8: uxth	r2, r2
+00014cfc: strh	r2, [r3, #2]
+00014d00: b	#0x14d08
+00014d04: nop>>>
+  LOS_Schedule(0x141e0) 
+<<<跳转指令: 0001420c: bl	#0x178e0,跳转指令上下文: 000141e4: add	fp, sp, #4
+000141e8: bl	#0x1a7d0
+000141ec: mov	r3, r0
+000141f0: cmp	r3, #0
+000141f4: beq	#0x1420c
+000141f8: bl	#0x14144
+000141fc: mov	r3, r0
+00014200: mov	r2, #1
+00014204: str	r2, [r3, #0x20]
+00014208: pop	{fp, pc}
+0001420c: bl	#0x178e0
+00014210: pop	{fp, pc}
+00014214: push	{fp, lr}
+00014218: add	fp, sp, #4
+0001421c: sub	sp, sp, #8
+00014220: str	r0, [fp, #-8]
+00014224: bl	#0x1378c
+00014228: ldr	r3, [fp, #-8]
+0001422c: mov	r0, r3
+00014230: bl	#0x25050>>>
+  OsSchedPreempt(0x178e0) 
+<<<跳转指令: 000178f4: bl	#0x174e8,跳转指令上下文: 000178cc: nop	
+000178d0: b	#0x178d8
+000178d4: nop	
+000178d8: sub	sp, fp, #8
+000178dc: pop	{r4, fp, pc}
+000178e0: push	{fp, lr}
+000178e4: add	fp, sp, #4
+000178e8: sub	sp, sp, #8
+000178ec: mov	r3, #0
+000178f0: str	r3, [fp, #-8]
+000178f4: bl	#0x174e8
+000178f8: mov	r3, r0
+000178fc: cmp	r3, #0
+00017900: beq	#0x179a0
+00017904: sub	r3, fp, #0xc
+00017908: mov	r1, r3
+0001790c: movw	r0, #0x4b40
+00017910: movt	r0, #4
+00017914: bl	#0x1763c
+00017918: bl	#0x176dc>>>
+  OsPreemptable(0x174e8) 
+<<<跳转指令: 00017528: bl	#0x174b4,跳转指令上下文: 00017500: mov	r3, r0
+00017504: ldr	r3, [r3, #0x14]
+00017508: cmp	r3, #0
+0001750c: moveq	r3, #1
+00017510: movne	r3, #0
+00017514: uxtb	r3, r3
+00017518: str	r3, [fp, #-0xc]
+0001751c: ldr	r3, [fp, #-0xc]
+00017520: cmp	r3, #0
+00017524: bne	#0x17538
+00017528: bl	#0x174b4
+0001752c: mov	r3, r0
+00017530: mov	r2, #1
+00017534: str	r2, [r3, #0x20]
+00017538: ldr	r0, [fp, #-8]
+0001753c: bl	#0x1743c
+00017540: ldr	r3, [fp, #-0xc]
+00017544: mov	r0, r3
+00017548: sub	sp, fp, #4
+0001754c: pop	{fp, pc}>>>
+  OsPercpuGet(0x174b4)

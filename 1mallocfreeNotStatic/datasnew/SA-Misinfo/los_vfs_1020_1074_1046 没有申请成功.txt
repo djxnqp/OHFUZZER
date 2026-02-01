@@ -1,0 +1,63 @@
+=== 函数内容 ===
+int LOS_FsMount(const char *fsname, const char *path, void *data)      //line 1019
+{      //line 1020
+    struct file_system *fs = NULL;      //line 1021
+    struct mount_point *mp = NULL;      //line 1022
+    const char *tmp = NULL;      //line 1023
+    int ret;      //line 1024
+    if ((fsname == NULL) || (path == NULL) || (path[0] != '/')) {      //line 1025
+        return LOS_NOK;      //line 1026
+    }      //line 1027
+    (void)LOS_MuxPend(g_fsMutex, LOS_WAIT_FOREVER);      //line 1028
+      //line 1029
+    fs = LOS_FsFind(fsname);      //line 1030
+    if (fs == NULL) {      //line 1031
+        (void)LOS_MuxPost(g_fsMutex);      //line 1032
+        return LOS_NOK;      //line 1033
+    }      //line 1034
+      //line 1035
+    mp = LOS_MpFind(path, &tmp);      //line 1036
+    if ((mp != NULL) && (tmp != NULL) && (*tmp == '\0')) {      //line 1037
+        (void)LOS_MuxPost(g_fsMutex);      //line 1038
+        return LOS_NOK;      //line 1039
+    }      //line 1040
+      //line 1041
+    mp = malloc(sizeof(struct mount_point));      //line 1042
+    if (mp == NULL) {      //line 1043
+        printf("Fail to malloc memory in vfs\n");      //line 1044
+        (void)LOS_MuxPost(g_fsMutex);      //line 1045
+        return LOS_NOK;      //line 1046
+    }      //line 1047
+      //line 1048
+    ret = memset_s(mp, sizeof(struct mount_point), 0, sizeof(struct mount_point));      //line 1049
+    if (ret != LOS_OK) {      //line 1050
+        free(mp);      //line 1051
+        (void)LOS_MuxPost(g_fsMutex);      //line 1052
+        return LOS_NOK;      //line 1053
+    }      //line 1054
+      //line 1055
+    mp->m_fs = fs;      //line 1056
+    mp->m_path = path;      //line 1057
+    mp->m_data = data;      //line 1058
+    mp->m_refs = 0;      //line 1059
+      //line 1060
+    if (LOS_MuxCreate(&mp->m_mutex) != LOS_OK) {      //line 1061
+        free(mp);      //line 1062
+        (void)LOS_MuxPost(g_fsMutex);      //line 1063
+        return LOS_NOK;      //line 1064
+    }      //line 1065
+      //line 1066
+    mp->m_next = g_mountPoints;      //line 1067
+    g_mountPoints = mp;      //line 1068
+      //line 1069
+    fs->fs_refs++;      //line 1070
+    (void)LOS_MuxPost(g_fsMutex);      //line 1071
+      //line 1072
+    return LOS_OK;      //line 1073
+}      //line 1074
+
+=== 不安全信息 ===
+Function LOS_FsMount has malloc at line 1042 that may not be freed before return at line 1046
+
+=== 分析结果 ===
+漏洞描述为误报。1046行返回的前提是1043行判定`mp == NULL`（`malloc`失败），此时`mp`未分配有效内存，无需执行`free`；且C标准中`free(NULL)`是合法操作（无操作），故不存在未释放的malloc内存。

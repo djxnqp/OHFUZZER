@@ -1,0 +1,295 @@
+LOS_SemPost(0x14b24) 
+<<<跳转指令: 00014ce0: bl	#0x141e0,跳转指令上下文: 00014cb8: mov	r1, #8
+00014cbc: ldr	r0, [fp, #-0x14]
+00014cc0: bl	#0x13578
+00014cc4: ldr	r3, [fp, #-0x20]
+00014cc8: mov	r1, r3
+00014ccc: movw	r0, #0x4b40
+00014cd0: movt	r0, #4
+00014cd4: bl	#0x142a4
+00014cd8: mov	r0, #0xf
+00014cdc: bl	#0x1ad0c
+00014ce0: bl	#0x141e0
+00014ce4: mov	r3, #0
+00014ce8: b	#0x14d20
+00014cec: ldr	r3, [fp, #-0x24]
+00014cf0: ldrh	r2, [r3, #2]
+00014cf4: add	r2, r2, #1
+00014cf8: uxth	r2, r2
+00014cfc: strh	r2, [r3, #2]
+00014d00: b	#0x14d08
+00014d04: nop>>>
+  LOS_Schedule(0x141e0) 
+<<<跳转指令: 0001420c: bl	#0x178e0,跳转指令上下文: 000141e4: add	fp, sp, #4
+000141e8: bl	#0x1a7d0
+000141ec: mov	r3, r0
+000141f0: cmp	r3, #0
+000141f4: beq	#0x1420c
+000141f8: bl	#0x14144
+000141fc: mov	r3, r0
+00014200: mov	r2, #1
+00014204: str	r2, [r3, #0x20]
+00014208: pop	{fp, pc}
+0001420c: bl	#0x178e0
+00014210: pop	{fp, pc}
+00014214: push	{fp, lr}
+00014218: add	fp, sp, #4
+0001421c: sub	sp, sp, #8
+00014220: str	r0, [fp, #-8]
+00014224: bl	#0x1378c
+00014228: ldr	r3, [fp, #-8]
+0001422c: mov	r0, r3
+00014230: bl	#0x25050>>>
+  OsSchedPreempt(0x178e0) 
+<<<跳转指令: 00017960: bl	#0x17dec,跳转指令上下文: 00017938: ldr	r3, [fp, #-8]
+0001793c: ldrh	r3, [r3, #0x68]
+00017940: cmp	r3, #0
+00017944: bne	#0x17968
+00017948: ldr	r3, [fp, #-8]
+0001794c: add	r2, r3, #0x34
+00017950: ldr	r3, [fp, #-8]
+00017954: ldrh	r3, [r3, #6]
+00017958: mov	r1, r3
+0001795c: mov	r0, r2
+00017960: bl	#0x17dec
+00017964: b	#0x17984
+00017968: ldr	r3, [fp, #-8]
+0001796c: add	r2, r3, #0x34
+00017970: ldr	r3, [fp, #-8]
+00017974: ldrh	r3, [r3, #6]
+00017978: mov	r1, r3
+0001797c: mov	r0, r2
+00017980: bl	#0x17d10
+00017984: bl	#0x1773c>>>
+  OsPriQueueEnqueue(0x17dec) 
+<<<跳转指令: 00017e3c: bl	#0x13e04,跳转指令上下文: 00017e14: movw	r0, #0x4ab0
+00017e18: movt	r0, #3
+00017e1c: bl	#0x13e04
+00017e20: movw	r3, #0x4b0c
+00017e24: movt	r3, #3
+00017e28: mov	r2, #0x57
+00017e2c: movw	r1, #0x4ab8
+00017e30: movt	r1, #3
+00017e34: movw	r0, #0x4ad8
+00017e38: movt	r0, #3
+00017e3c: bl	#0x13e04
+00017e40: b	#0x17e40
+00017e44: movw	r3, #0x4c5c
+00017e48: movt	r3, #4
+00017e4c: ldr	r2, [r3]
+00017e50: ldr	r3, [fp, #-0xc]
+00017e54: lsl	r3, r3, #3
+00017e58: add	r3, r2, r3
+00017e5c: mov	r0, r3
+00017e60: bl	#0x17b5c>>>
+  dprintf(0x13e04) 
+<<<跳转指令: 00013e28: bl	#0x13c00,跳转指令上下文: 00013e00: pop	{fp, pc}
+00013e04: push	{r0, r1, r2, r3}
+00013e08: push	{fp, lr}
+00013e0c: add	fp, sp, #4
+00013e10: sub	sp, sp, #8
+00013e14: add	r3, fp, #8
+00013e18: str	r3, [fp, #-8]
+00013e1c: mov	r2, #2
+00013e20: ldr	r1, [fp, #-8]
+00013e24: ldr	r0, [fp, #4]
+00013e28: bl	#0x13c00
+00013e2c: nop	
+00013e30: sub	sp, fp, #4
+00013e34: pop	{fp, lr}
+00013e38: add	sp, sp, #0x10
+00013e3c: bx	lr
+00013e40: push	{r0, r1, r2, r3}
+00013e44: push	{fp, lr}
+00013e48: add	fp, sp, #4
+00013e4c: sub	sp, sp, #8>>>
+  OsVprintf(0x13c00) 
+<<<跳转指令: 00013d54: bl	#0x25320,跳转指令上下文: 00013d2c: ldr	r0, [fp, #-0x14]
+00013d30: bl	#0x2084c
+00013d34: b	#0x13dcc
+00013d38: ldr	r3, [fp, #-0x10]
+00013d3c: sub	r2, r3, #1
+00013d40: ldr	r3, [fp, #-0x124]
+00013d44: str	r3, [sp]
+00013d48: ldr	r3, [fp, #-0x120]
+00013d4c: ldr	r1, [fp, #-0x10]
+00013d50: ldr	r0, [fp, #-0xc]
+00013d54: bl	#0x25320
+00013d58: str	r0, [fp, #-8]
+00013d5c: ldr	r3, [fp, #-0xc]
+00013d60: ldrb	r3, [r3]
+00013d64: cmp	r3, #0
+00013d68: bne	#0x13d8c
+00013d6c: movw	r3, #0x4c68
+00013d70: movt	r3, #4
+00013d74: ldr	r3, [r3]
+00013d78: ldr	r1, [fp, #-0xc]>>>
+  vsnprintf_s(0x25320) 
+<<<跳转指令: 000253d4: bl	#0x28c08,跳转指令上下文: 000253ac: b	#0x2542c
+000253b0: ldr	r2, [fp, #-0x14]
+000253b4: ldr	r3, [fp, #-0x18]
+000253b8: cmp	r2, r3
+000253bc: bls	#0x253f0
+000253c0: ldr	r3, [fp, #-0x18]
+000253c4: add	r1, r3, #1
+000253c8: ldr	r3, [fp, #4]
+000253cc: ldr	r2, [fp, #-0x1c]
+000253d0: ldr	r0, [fp, #-0x10]
+000253d4: bl	#0x28c08
+000253d8: str	r0, [fp, #-8]
+000253dc: ldr	r3, [fp, #-8]
+000253e0: cmn	r3, #2
+000253e4: bne	#0x25408
+000253e8: mvn	r3, #0
+000253ec: b	#0x2542c
+000253f0: ldr	r3, [fp, #4]
+000253f4: ldr	r2, [fp, #-0x1c]
+000253f8: ldr	r1, [fp, #-0x14]>>>
+  SecVsnprintfImpl(0x28c08) 
+<<<跳转指令: 00028c44: bl	#0x282c0,跳转指令上下文: 00028c1c: str	r2, [fp, #-0x20]
+00028c20: str	r3, [fp, #-0x24]
+00028c24: ldr	r3, [fp, #-0x1c]
+00028c28: str	r3, [fp, #-0x10]
+00028c2c: ldr	r3, [fp, #-0x18]
+00028c30: str	r3, [fp, #-0xc]
+00028c34: sub	r3, fp, #0x10
+00028c38: ldr	r2, [fp, #-0x24]
+00028c3c: ldr	r1, [fp, #-0x20]
+00028c40: mov	r0, r3
+00028c44: bl	#0x282c0
+00028c48: str	r0, [fp, #-8]
+00028c4c: ldr	r3, [fp, #-8]
+00028c50: cmp	r3, #0
+00028c54: blt	#0x28c78
+00028c58: sub	r3, fp, #0x10
+00028c5c: mov	r0, r3
+00028c60: bl	#0x28b94
+00028c64: mov	r3, r0
+00028c68: cmp	r3, #0>>>
+  SecOutput(0x282c0) 
+<<<跳转指令: 000286a8: bl	#0x27dd0,跳转指令上下文: 00028680: ldr	r1, [fp, #-0x20]
+00028684: mov	r0, r3
+00028688: bl	#0x276a0
+0002868c: b	#0x28ab4
+00028690: mov	r3, #1
+00028694: str	r3, [fp, #-8]
+00028698: ldr	r1, [fp, #-0x3c]
+0002869c: sub	r2, fp, #0x278
+000286a0: sub	r3, fp, #0x298
+000286a4: mov	r0, r3
+000286a8: bl	#0x27dd0
+000286ac: mov	r3, r0
+000286b0: cmp	r3, #0
+000286b4: bne	#0x28aa8
+000286b8: ldr	r3, [fp, #-0x264]
+000286bc: and	r3, r3, #0x400
+000286c0: cmp	r3, #0
+000286c4: beq	#0x286f8
+000286c8: ldr	r3, [fp, #-0x2a8]
+000286cc: add	r3, r3, #7>>>
+  SecInitFloatBuffer(0x27dd0) 
+<<<跳转指令: 00027f4c: bl	#0x27cac,跳转指令上下文: 00027f24: ldr	r2, [r3, #0x18]
+00027f28: ldr	r3, [fp, #-0x10]
+00027f2c: str	r2, [r3, #4]
+00027f30: b	#0x27f44
+00027f34: ldr	r3, [fp, #-0x10]
+00027f38: add	r2, r3, #0x34
+00027f3c: ldr	r3, [fp, #-0x10]
+00027f40: str	r2, [r3, #4]
+00027f44: ldr	r1, [fp, #-0xc]
+00027f48: ldr	r0, [fp, #-8]
+00027f4c: bl	#0x27cac
+00027f50: mov	r3, r0
+00027f54: cmp	r3, #0
+00027f58: beq	#0x27f90
+00027f5c: ldr	r3, [fp, #-8]
+00027f60: ldr	r3, [r3, #0x18]
+00027f64: cmp	r3, #0
+00027f68: beq	#0x27f88
+00027f6c: ldr	r3, [fp, #-8]
+00027f70: ldr	r3, [r3, #0x18]>>>
+  SecInitFloatFmt(0x27cac) 
+<<<跳转指令: 00027d00: bl	#0x2baec,跳转指令上下文: 00027cd8: ldr	r3, [fp, #-0x10]
+00027cdc: ldr	r2, [fp, #-0x1c]
+00027ce0: sub	r3, r2, r3
+00027ce4: add	r3, r3, #1
+00027ce8: str	r3, [fp, #-0xc]
+00027cec: ldr	r3, [fp, #-0xc]
+00027cf0: cmp	r3, #0x10
+00027cf4: ble	#0x27d3c
+00027cf8: ldr	r3, [fp, #-0xc]
+00027cfc: mov	r0, r3
+00027d00: bl	#0x2baec
+00027d04: mov	r2, r0
+00027d08: ldr	r3, [fp, #-0x18]
+00027d0c: str	r2, [r3, #0x14]
+00027d10: ldr	r3, [fp, #-0x18]
+00027d14: ldr	r3, [r3, #0x14]
+00027d18: cmp	r3, #0
+00027d1c: bne	#0x27d28
+00027d20: mvn	r3, #0
+00027d24: b	#0x27dc4>>>
+  malloc(0x2baec) 
+<<<跳转指令: 0002bb1c: bl	#0x19214,跳转指令上下文: 0002baf4: sub	sp, sp, #8
+0002baf8: str	r0, [fp, #-8]
+0002bafc: ldr	r3, [fp, #-8]
+0002bb00: cmp	r3, #0
+0002bb04: bne	#0x2bb10
+0002bb08: mov	r3, #0
+0002bb0c: b	#0x2bb24
+0002bb10: ldr	r1, [fp, #-8]
+0002bb14: movw	r0, #0x5900
+0002bb18: movt	r0, #4
+0002bb1c: bl	#0x19214
+0002bb20: mov	r3, r0
+0002bb24: mov	r0, r3
+0002bb28: sub	sp, fp, #4
+0002bb2c: pop	{fp, pc}
+0002bb30: push	{r2, r3}
+0002bb34: push	{fp, lr}
+0002bb38: add	fp, sp, #4
+0002bb3c: sub	sp, sp, #0x10
+0002bb40: str	r0, [fp, #-0x10]>>>
+  LOS_MemAlloc(0x19214) 
+<<<跳转指令: 000192e0: bl	#0x18420,跳转指令上下文: 000192b8: cmp	r3, #0
+000192bc: bne	#0x192d0
+000192c0: ldr	r1, [fp, #-0x14]
+000192c4: ldr	r0, [fp, #-0x10]
+000192c8: bl	#0x18e44
+000192cc: str	r0, [fp, #-8]
+000192d0: ldr	r3, [fp, #-0xc]
+000192d4: mov	r1, r3
+000192d8: movw	r0, #0x4c64
+000192dc: movt	r0, #4
+000192e0: bl	#0x18420
+000192e4: ldr	r3, [fp, #-8]
+000192e8: mov	r0, r3
+000192ec: sub	sp, fp, #4
+000192f0: pop	{fp, pc}
+000192f4: push	{fp, lr}
+000192f8: add	fp, sp, #4
+000192fc: sub	sp, sp, #0x28
+00019300: str	r0, [fp, #-0x20]
+00019304: str	r1, [fp, #-0x24]>>>
+  LOS_SpinUnlockRestore(0x18420) 
+<<<跳转指令: 00018440: bl	#0x18344,跳转指令上下文: 00018418: sub	sp, fp, #4
+0001841c: pop	{fp, pc}
+00018420: push	{fp, lr}
+00018424: add	fp, sp, #4
+00018428: sub	sp, sp, #8
+0001842c: str	r0, [fp, #-8]
+00018430: str	r1, [fp, #-0xc]
+00018434: ldr	r0, [fp, #-8]
+00018438: bl	#0x183bc
+0001843c: ldr	r0, [fp, #-0xc]
+00018440: bl	#0x18344
+00018444: nop	
+00018448: sub	sp, fp, #4
+0001844c: pop	{fp, pc}
+00018450: str	fp, [sp, #-4]!
+00018454: add	fp, sp, #0
+00018458: sub	sp, sp, #0xc
+0001845c: str	r0, [fp, #-8]
+00018460: str	r1, [fp, #-0xc]
+00018464: mov	r3, #0>>>
+  LOS_IntRestore(0x18344)

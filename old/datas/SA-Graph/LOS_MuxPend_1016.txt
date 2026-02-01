@@ -1,0 +1,64 @@
+LOS_MuxPend(0x1d99c) 
+<<<跳转指令: 0001db40: bl	#0x1d8ac,跳转指令上下文: 0001db18: str	r3, [fp, #-8]
+0001db1c: bl	#0x13a74
+0001db20: b	#0x1db50
+0001db24: ldr	r1, [fp, #-0xc]
+0001db28: ldr	r0, [fp, #-0x10]
+0001db2c: bl	#0x1d5ac
+0001db30: sub	r3, fp, #0x14
+0001db34: ldr	r2, [fp, #-0x1c]
+0001db38: ldr	r1, [fp, #-0xc]
+0001db3c: ldr	r0, [fp, #-0x10]
+0001db40: bl	#0x1d8ac
+0001db44: str	r0, [fp, #-8]
+0001db48: b	#0x1db50
+0001db4c: nop	
+0001db50: ldr	r3, [fp, #-0x14]
+0001db54: mov	r1, r3
+0001db58: movw	r0, #0x4b40
+0001db5c: movt	r0, #4
+0001db60: bl	#0x1d180
+0001db64: ldr	r2, [fp, #-8]>>>
+  OsMuxPendOp(0x1d8ac) 
+<<<跳转指令: 0001d90c: bl	#0x134bc,跳转指令上下文: 0001d8e4: ldr	r3, [fp, #-0x18]
+0001d8e8: ldr	r2, [fp, #-0x1c]
+0001d8ec: str	r2, [r3, #0x28]
+0001d8f0: ldr	r1, [fp, #-0x1c]
+0001d8f4: ldr	r0, [fp, #-0x18]
+0001d8f8: bl	#0x1d7b8
+0001d8fc: str	r0, [fp, #-0xc]
+0001d900: ldr	r2, [fp, #-0x20]
+0001d904: mov	r1, #8
+0001d908: ldr	r0, [fp, #-0xc]
+0001d90c: bl	#0x134bc
+0001d910: bl	#0x1773c
+0001d914: ldr	r3, [fp, #-0x24]
+0001d918: ldr	r3, [r3]
+0001d91c: mov	r1, r3
+0001d920: movw	r0, #0x4b40
+0001d924: movt	r0, #4
+0001d928: bl	#0x1d180
+0001d92c: ldr	r1, [fp, #-0x24]
+0001d930: movw	r0, #0x4b40>>>
+  OsTaskWait(0x134bc) 
+<<<跳转指令: 000134e8: bl	#0x11860,跳转指令上下文: 000134c0: add	fp, sp, #4
+000134c4: sub	sp, sp, #0x18
+000134c8: str	r0, [fp, #-0x10]
+000134cc: mov	r3, r1
+000134d0: str	r2, [fp, #-0x18]
+000134d4: strh	r3, [fp, #-0x12]
+000134d8: mov	r3, #0
+000134dc: str	r3, [fp, #-8]
+000134e0: mov	r3, #0
+000134e4: str	r3, [fp, #-0xc]
+000134e8: bl	#0x11860
+000134ec: str	r0, [fp, #-8]
+000134f0: ldr	r3, [fp, #-8]
+000134f4: ldrh	r3, [r3, #4]
+000134f8: bic	r3, r3, #4
+000134fc: uxth	r2, r3
+00013500: ldr	r3, [fp, #-8]
+00013504: strh	r2, [r3, #4]
+00013508: ldr	r3, [fp, #-8]
+0001350c: add	r3, r3, #0x34>>>
+  OsCurrTaskGet(0x11860)

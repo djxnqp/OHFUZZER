@@ -1,0 +1,41 @@
+=== 函数内容 ===
+int pthread_cond_init(pthread_cond_t *cond, const pthread_condattr_t *attr)      //line 153
+{      //line 154
+    int ret = ENOERR;      //line 155
+      //line 156
+    if (cond == NULL) {      //line 157
+        return EINVAL;      //line 158
+    }      //line 159
+      //line 160
+    if (attr != NULL) {      //line 161
+        if ((attr->clock != CLOCK_MONOTONIC) && (attr->clock != CLOCK_REALTIME)) {      //line 162
+            PRINT_ERR("%s: clockAttr only supports CLOCK_MONOTONIC and CLOCK_REALTIME.\n", __FUNCTION__);      //line 163
+            return EINVAL;      //line 164
+        }      //line 165
+        cond->stCondAttr.clock = attr->clock;      //line 166
+    } else {      //line 167
+        cond->stCondAttr.clock = CLOCK_REALTIME;      //line 168
+    }      //line 169
+      //line 170
+    (VOID)LOS_EventInit(&(cond->event));      //line 171
+      //line 172
+    cond->mutex = (pthread_mutex_t *)malloc(sizeof(pthread_mutex_t));      //line 173
+    if (cond->mutex == NULL) {      //line 174
+        return ENOMEM;      //line 175
+    }      //line 176
+      //line 177
+    (VOID)pthread_mutex_init(cond->mutex, NULL);      //line 178
+      //line 179
+    cond->value = 0;      //line 180
+    (VOID)pthread_mutex_lock(cond->mutex);      //line 181
+    cond->count = 0;      //line 182
+    (VOID)pthread_mutex_unlock(cond->mutex);      //line 183
+      //line 184
+    return ret;      //line 185
+}      //line 186
+
+=== 不安全信息 ===
+Function pthread_cond_init has malloc at line 173 that may not be freed before return at line 175
+
+=== 分析结果 ===
+不是漏洞(误报)。分析：line173的malloc若失败（返回NULL），则line175返回ENOMEM。此时未成功分配内存，无需释放；若malloc成功则继续后续流程（无提前返回），因此不存在“malloc未释放就返回”的漏洞，静态分析结果为误报。

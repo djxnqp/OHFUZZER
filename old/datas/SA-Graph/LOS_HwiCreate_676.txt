@@ -1,0 +1,85 @@
+LOS_HwiCreate(0x1a814) 
+<<<跳转指令: 0001a8d4: bl	#0x1a568,跳转指令上下文: 0001a8ac: ldr	r3, [fp, #-0xc]
+0001a8b0: cmp	r3, #0
+0001a8b4: bne	#0x1a8c4
+0001a8b8: mov	r3, #0x900
+0001a8bc: movt	r3, #0x200
+0001a8c0: b	#0x1a948
+0001a8c4: ldrh	r1, [fp, #-0x14]
+0001a8c8: ldr	r3, [fp, #4]
+0001a8cc: ldr	r2, [fp, #-0x18]
+0001a8d0: ldr	r0, [fp, #-0xc]
+0001a8d4: bl	#0x1a568
+0001a8d8: str	r0, [fp, #-8]
+0001a8dc: ldr	r3, [fp, #-8]
+0001a8e0: cmp	r3, #0
+0001a8e4: bne	#0x1a944
+0001a8e8: movw	r3, #0x4c88
+0001a8ec: movt	r3, #4
+0001a8f0: ldr	r3, [r3]
+0001a8f4: ldr	r3, [r3, #0x10]
+0001a8f8: cmp	r3, #0>>>
+  OsHwiCreate(0x1a568) 
+<<<跳转指令: 0001a760: bl	#0x195f8,跳转指令上下文: 0001a738: ldr	r3, [fp, #-0x18]
+0001a73c: mov	r1, r3
+0001a740: movw	r0, #0x4c74
+0001a744: movt	r0, #4
+0001a748: bl	#0x1a01c
+0001a74c: movw	r3, #0x4c68
+0001a750: movt	r3, #4
+0001a754: ldr	r3, [r3]
+0001a758: ldr	r1, [fp, #-0xc]
+0001a75c: mov	r0, r3
+0001a760: bl	#0x195f8
+0001a764: movw	r3, #0x903
+0001a768: movt	r3, #0x200
+0001a76c: b	#0x1a7c4
+0001a770: ldr	r3, [fp, #-0xc]
+0001a774: mov	r2, #0
+0001a778: str	r2, [r3, #4]
+0001a77c: ldr	r3, [fp, #-0xc]
+0001a780: ldr	r2, [fp, #-0x28]
+0001a784: str	r2, [r3]>>>
+  LOS_MemFree(0x195f8) 
+<<<跳转指令: 0001965c: bl	#0x183e8,跳转指令上下文: 00019634: ldr	r3, [fp, #-0x14]
+00019638: and	r3, r3, #3
+0001963c: cmp	r3, #0
+00019640: beq	#0x1964c
+00019644: mov	r3, #1
+00019648: b	#0x196ac
+0001964c: sub	r3, fp, #0xc
+00019650: mov	r1, r3
+00019654: movw	r0, #0x4c64
+00019658: movt	r0, #4
+0001965c: bl	#0x183e8
+00019660: ldr	r1, [fp, #-0x14]
+00019664: ldr	r0, [fp, #-0x10]
+00019668: bl	#0x182b0
+0001966c: mov	r3, r0
+00019670: cmp	r3, #0
+00019674: beq	#0x19684
+00019678: mov	r3, #0
+0001967c: str	r3, [fp, #-8]
+00019680: b	#0x19694>>>
+  LOS_SpinLockSave(0x183e8) 
+<<<跳转指令: 000183fc: bl	#0x1832c,跳转指令上下文: 000183d4: bl	#0x25090
+000183d8: bl	#0x137e0
+000183dc: nop	
+000183e0: sub	sp, fp, #4
+000183e4: pop	{fp, pc}
+000183e8: push	{fp, lr}
+000183ec: add	fp, sp, #4
+000183f0: sub	sp, sp, #8
+000183f4: str	r0, [fp, #-8]
+000183f8: str	r1, [fp, #-0xc]
+000183fc: bl	#0x1832c
+00018400: mov	r2, r0
+00018404: ldr	r3, [fp, #-0xc]
+00018408: str	r2, [r3]
+0001840c: ldr	r0, [fp, #-8]
+00018410: bl	#0x18390
+00018414: nop	
+00018418: sub	sp, fp, #4
+0001841c: pop	{fp, pc}
+00018420: push	{fp, lr}>>>
+  LOS_IntLock(0x1832c)

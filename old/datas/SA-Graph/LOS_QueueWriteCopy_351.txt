@@ -1,0 +1,106 @@
+LOS_QueueWriteCopy(0x1cd60) 
+<<<跳转指令: 0001cdcc: bl	#0x1c9c8,跳转指令上下文: 0001cda4: b	#0x1cdd4
+0001cda8: mov	r3, #3
+0001cdac: str	r3, [fp, #-0xc]
+0001cdb0: sub	r2, fp, #0x18
+0001cdb4: ldr	r3, [fp, #-0x1c]
+0001cdb8: str	r3, [sp]
+0001cdbc: mov	r3, r2
+0001cdc0: ldr	r2, [fp, #-0x14]
+0001cdc4: ldr	r1, [fp, #-0xc]
+0001cdc8: ldr	r0, [fp, #-0x10]
+0001cdcc: bl	#0x1c9c8
+0001cdd0: mov	r3, r0
+0001cdd4: mov	r0, r3
+0001cdd8: sub	sp, fp, #4
+0001cddc: pop	{fp, pc}
+0001cde0: str	fp, [sp, #-4]!
+0001cde4: add	fp, sp, #0
+0001cde8: sub	sp, sp, #0xc
+0001cdec: str	r0, [fp, #-8]
+0001cdf0: ldr	r3, [fp, #-8]>>>
+  OsQueueOperate(0x1c9c8) 
+<<<跳转指令: 0001cc30: bl	#0x13578,跳转指令上下文: 0001cc08: uxtb	r3, r3
+0001cc0c: ldr	r2, [fp, #-0x10]
+0001cc10: add	r3, r3, #3
+0001cc14: lsl	r3, r3, #3
+0001cc18: add	r3, r2, r3
+0001cc1c: ldr	r3, [r3, #4]
+0001cc20: sub	r3, r3, #0x34
+0001cc24: str	r3, [fp, #-0x18]
+0001cc28: mov	r1, #8
+0001cc2c: ldr	r0, [fp, #-0x18]
+0001cc30: bl	#0x13578
+0001cc34: ldr	r3, [fp, #-0x1c]
+0001cc38: mov	r1, r3
+0001cc3c: movw	r0, #0x4b40
+0001cc40: movt	r0, #4
+0001cc44: bl	#0x1bf14
+0001cc48: ldr	r0, [fp, #-8]
+0001cc4c: bl	#0x1c804
+0001cc50: mov	r0, #0xf
+0001cc54: bl	#0x1ad0c>>>
+  OsTaskWake(0x13578) 
+<<<跳转指令: 000135e4: bl	#0x11af0,跳转指令上下文: 000135bc: sxth	r3, r3
+000135c0: uxth	r2, r3
+000135c4: ldr	r3, [fp, #-8]
+000135c8: strh	r2, [r3, #4]
+000135cc: ldr	r3, [fp, #-8]
+000135d0: ldrh	r3, [r3, #4]
+000135d4: and	r3, r3, #0x80
+000135d8: cmp	r3, #0
+000135dc: beq	#0x13600
+000135e0: ldr	r0, [fp, #-8]
+000135e4: bl	#0x11af0
+000135e8: ldr	r3, [fp, #-8]
+000135ec: ldrh	r3, [r3, #4]
+000135f0: bic	r3, r3, #0x80
+000135f4: uxth	r2, r3
+000135f8: ldr	r3, [fp, #-8]
+000135fc: strh	r2, [r3, #4]
+00013600: ldr	r3, [fp, #-8]
+00013604: ldrh	r3, [r3, #4]
+00013608: and	r3, r3, #2>>>
+  OsTimerListDelete(0x11af0) 
+<<<跳转指令: 00011b40: bl	#0x1b4f8,跳转指令上下文: 00011b18: add	r3, r3, r2
+00011b1c: lsl	r3, r3, #4
+00011b20: movw	r2, #0x5710
+00011b24: movt	r2, #4
+00011b28: add	r3, r3, r2
+00011b2c: str	r3, [fp, #-8]
+00011b30: ldr	r3, [fp, #-0x10]
+00011b34: add	r3, r3, #0x3c
+00011b38: mov	r1, r3
+00011b3c: ldr	r0, [fp, #-8]
+00011b40: bl	#0x1b4f8
+00011b44: nop	
+00011b48: sub	sp, fp, #4
+00011b4c: pop	{fp, pc}
+00011b50: push	{fp, lr}
+00011b54: add	fp, sp, #4
+00011b58: sub	sp, sp, #0x18
+00011b5c: mov	r3, #0
+00011b60: str	r3, [fp, #-8]
+00011b64: mov	r3, #0>>>
+  OsDeleteSortLink(0x1b4f8) 
+<<<跳转指令: 0001b550: bl	#0x1b494,跳转指令上下文: 0001b528: str	r3, [fp, #-0x10]
+0001b52c: ldr	r3, [fp, #-0x18]
+0001b530: ldr	r2, [r3]
+0001b534: ldr	r3, [fp, #-0x10]
+0001b538: lsl	r3, r3, #3
+0001b53c: add	r3, r2, r3
+0001b540: str	r3, [fp, #-8]
+0001b544: ldr	r3, [fp, #-0x1c]
+0001b548: mov	r1, r3
+0001b54c: ldr	r0, [fp, #-8]
+0001b550: bl	#0x1b494
+0001b554: ldr	r3, [fp, #-0x1c]
+0001b558: ldr	r3, [r3, #4]
+0001b55c: ldr	r2, [fp, #-8]
+0001b560: cmp	r2, r3
+0001b564: beq	#0x1b5a8
+0001b568: ldr	r3, [fp, #-0x1c]
+0001b56c: ldr	r3, [r3, #4]
+0001b570: str	r3, [fp, #-0xc]
+0001b574: ldr	r3, [fp, #-0xc]>>>
+  OsCheckSortLink(0x1b494)

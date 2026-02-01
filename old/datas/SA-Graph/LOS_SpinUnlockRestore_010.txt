@@ -1,0 +1,22 @@
+LOS_SpinUnlockRestore(0x3276c) 
+<<<跳转指令: 0003278c: bl	#0x325c8,跳转指令上下文: 00032764: sub	sp, fp, #4
+00032768: pop	{fp, pc}
+0003276c: push	{fp, lr}
+00032770: add	fp, sp, #4
+00032774: sub	sp, sp, #8
+00032778: str	r0, [fp, #-8]
+0003277c: str	r1, [fp, #-0xc]
+00032780: ldr	r0, [fp, #-8]
+00032784: bl	#0x32708
+00032788: ldr	r0, [fp, #-0xc]
+0003278c: bl	#0x325c8
+00032790: nop	
+00032794: sub	sp, fp, #4
+00032798: pop	{fp, pc}
+0003279c: push	{fp, lr}
+000327a0: add	fp, sp, #4
+000327a4: bl	#0x325ec
+000327a8: mov	r3, r0
+000327ac: mov	r0, r3
+000327b0: pop	{fp, pc}>>>
+  LOS_IntRestore(0x325c8)

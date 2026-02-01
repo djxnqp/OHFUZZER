@@ -1,0 +1,3555 @@
+##################目标行:2272########################
+CJSON_PUBLIC(cJSON_bool) cJSON_InsertItemInArray(cJSON *array, int which, cJSON *newitem)      //line 2257
+{      //line 2258
+    cJSON *after_inserted = NULL;      //line 2259
+      //line 2260
+    if (which < 0)      //line 2261
+    {      //line 2262
+        return false;      //line 2263
+    }      //line 2264
+      //line 2265
+    after_inserted = get_array_item(array, (size_t)which);      //line 2266
+    if (after_inserted == NULL)      //line 2267
+    {      //line 2268
+        return add_item_to_array(array, newitem);      //line 2269
+    }      //line 2270
+      //line 2271
+    newitem->next = after_inserted;      //line 2272
+    newitem->prev = after_inserted->prev;      //line 2273
+    after_inserted->prev = newitem;      //line 2274
+    if (after_inserted == array->child)      //line 2275
+    {      //line 2276
+        array->child = newitem;      //line 2277
+    }      //line 2278
+    else      //line 2279
+    {      //line 2280
+        newitem->prev->next = newitem;      //line 2281
+    }      //line 2282
+    return true;      //line 2283
+}      //line 2284
+
+##################目标行:2273########################
+CJSON_PUBLIC(cJSON_bool) cJSON_InsertItemInArray(cJSON *array, int which, cJSON *newitem)      //line 2257
+{      //line 2258
+    cJSON *after_inserted = NULL;      //line 2259
+      //line 2260
+    if (which < 0)      //line 2261
+    {      //line 2262
+        return false;      //line 2263
+    }      //line 2264
+      //line 2265
+    after_inserted = get_array_item(array, (size_t)which);      //line 2266
+    if (after_inserted == NULL)      //line 2267
+    {      //line 2268
+        return add_item_to_array(array, newitem);      //line 2269
+    }      //line 2270
+      //line 2271
+    newitem->next = after_inserted;      //line 2272
+    newitem->prev = after_inserted->prev;      //line 2273
+    after_inserted->prev = newitem;      //line 2274
+    if (after_inserted == array->child)      //line 2275
+    {      //line 2276
+        array->child = newitem;      //line 2277
+    }      //line 2278
+    else      //line 2279
+    {      //line 2280
+        newitem->prev->next = newitem;      //line 2281
+    }      //line 2282
+    return true;      //line 2283
+}      //line 2284
+
+##################目标行:2281########################
+CJSON_PUBLIC(cJSON_bool) cJSON_InsertItemInArray(cJSON *array, int which, cJSON *newitem)      //line 2257
+{      //line 2258
+    cJSON *after_inserted = NULL;      //line 2259
+      //line 2260
+    if (which < 0)      //line 2261
+    {      //line 2262
+        return false;      //line 2263
+    }      //line 2264
+      //line 2265
+    after_inserted = get_array_item(array, (size_t)which);      //line 2266
+    if (after_inserted == NULL)      //line 2267
+    {      //line 2268
+        return add_item_to_array(array, newitem);      //line 2269
+    }      //line 2270
+      //line 2271
+    newitem->next = after_inserted;      //line 2272
+    newitem->prev = after_inserted->prev;      //line 2273
+    after_inserted->prev = newitem;      //line 2274
+    if (after_inserted == array->child)      //line 2275
+    {      //line 2276
+        array->child = newitem;      //line 2277
+    }      //line 2278
+    else      //line 2279
+    {      //line 2280
+        newitem->prev->next = newitem;      //line 2281
+    }      //line 2282
+    return true;      //line 2283
+}      //line 2284
+
+##################目标行:115########################
+int __clock_gettime(clockid_t clk, struct timespec *ts)      //line 59
+{      //line 60
+#ifndef __LITEOS__      //line 61
+	int r;      //line 62
+      //line 63
+#ifdef VDSO_CGT_SYM      //line 64
+	int (*f)(clockid_t, struct timespec *) =      //line 65
+		(int (*)(clockid_t, struct timespec *))vdso_func;      //line 66
+	if (f) {      //line 67
+		r = f(clk, ts);      //line 68
+		if (!r) return r;      //line 69
+		if (r == -EINVAL) return __syscall_ret(r);      //line 70
+		/* Fall through on errors other than EINVAL. Some buggy      //line 71
+		 * vdso implementations return ENOSYS for clocks they      //line 72
+		 * can't handle, rather than making the syscall. This      //line 73
+		 * also handles the case where cgt_init fails to find      //line 74
+		 * a vdso function to use. */      //line 75
+	}      //line 76
+#endif      //line 77
+      //line 78
+#ifdef SYS_clock_gettime64      //line 79
+	r = -ENOSYS;      //line 80
+	if (sizeof(time_t) > 4)      //line 81
+		r = __syscall(SYS_clock_gettime64, clk, ts);      //line 82
+	if (SYS_clock_gettime == SYS_clock_gettime64 || r!=-ENOSYS)      //line 83
+		return __syscall_ret(r);      //line 84
+	long ts32[2];      //line 85
+	r = __syscall(SYS_clock_gettime, clk, ts32);      //line 86
+	if (r==-ENOSYS && clk==CLOCK_REALTIME) {      //line 87
+		r = __syscall(SYS_gettimeofday, ts32, 0);      //line 88
+		ts32[1] *= 1000;      //line 89
+	}      //line 90
+	if (!r) {      //line 91
+		ts->tv_sec = ts32[0];      //line 92
+		ts->tv_nsec = ts32[1];      //line 93
+		return r;      //line 94
+	}      //line 95
+	return __syscall_ret(r);      //line 96
+#else      //line 97
+	r = __syscall(SYS_clock_gettime, clk, ts);      //line 98
+	if (r == -ENOSYS) {      //line 99
+		if (clk == CLOCK_REALTIME) {      //line 100
+			__syscall(SYS_gettimeofday, ts, 0);      //line 101
+			ts->tv_nsec = (int)ts->tv_nsec * 1000;      //line 102
+			return 0;      //line 103
+		}      //line 104
+		r = -EINVAL;      //line 105
+	}      //line 106
+	return __syscall_ret(r);      //line 107
+#endif      //line 108
+#else      //line 109
+	int r;      //line 110
+	r = clock_gettime(clk, ts);      //line 111
+	if (r == -ENOSYS) {      //line 112
+		if (clk == CLOCK_REALTIME) {      //line 113
+			gettimeofday((struct timeval *)ts, 0);      //line 114
+			ts->tv_nsec = (int)ts->tv_nsec * 1000;      //line 115
+			return 0;      //line 116
+		}      //line 117
+		r = -EINVAL;      //line 118
+	}      //line 119
+	return r;      //line 120
+#endif      //line 121
+}      //line 122
+
+##################目标行:34########################
+    int level;      //line 27
+{      //line 28
+    z_stream stream;      //line 29
+    int err;      //line 30
+    const uInt max = (uInt)-1;      //line 31
+    uLong left;      //line 32
+      //line 33
+    left = *destLen;      //line 34
+    *destLen = 0;      //line 35
+      //line 36
+    stream.zalloc = (alloc_func)0;      //line 37
+    stream.zfree = (free_func)0;      //line 38
+    stream.opaque = (voidpf)0;      //line 39
+      //line 40
+    err = deflateInit(&stream, level);      //line 41
+    if (err != Z_OK) return err;      //line 42
+      //line 43
+    stream.next_out = dest;      //line 44
+    stream.avail_out = 0;      //line 45
+    stream.next_in = (z_const Bytef *)source;      //line 46
+    stream.avail_in = 0;      //line 47
+      //line 48
+    do {      //line 49
+        if (stream.avail_out == 0) {      //line 50
+            stream.avail_out = left > (uLong)max ? max : (uInt)left;      //line 51
+            left -= stream.avail_out;      //line 52
+        }      //line 53
+        if (stream.avail_in == 0) {      //line 54
+            stream.avail_in = sourceLen > (uLong)max ? max : (uInt)sourceLen;      //line 55
+            sourceLen -= stream.avail_in;      //line 56
+        }      //line 57
+        err = deflate(&stream, sourceLen ? Z_NO_FLUSH : Z_FINISH);      //line 58
+    } while (err == Z_OK);      //line 59
+      //line 60
+    *destLen = stream.total_out;      //line 61
+    deflateEnd(&stream);      //line 62
+    return err == Z_STREAM_END ? Z_OK : err;      //line 63
+}      //line 64
+
+##################目标行:35########################
+    int level;      //line 27
+{      //line 28
+    z_stream stream;      //line 29
+    int err;      //line 30
+    const uInt max = (uInt)-1;      //line 31
+    uLong left;      //line 32
+      //line 33
+    left = *destLen;      //line 34
+    *destLen = 0;      //line 35
+      //line 36
+    stream.zalloc = (alloc_func)0;      //line 37
+    stream.zfree = (free_func)0;      //line 38
+    stream.opaque = (voidpf)0;      //line 39
+      //line 40
+    err = deflateInit(&stream, level);      //line 41
+    if (err != Z_OK) return err;      //line 42
+      //line 43
+    stream.next_out = dest;      //line 44
+    stream.avail_out = 0;      //line 45
+    stream.next_in = (z_const Bytef *)source;      //line 46
+    stream.avail_in = 0;      //line 47
+      //line 48
+    do {      //line 49
+        if (stream.avail_out == 0) {      //line 50
+            stream.avail_out = left > (uLong)max ? max : (uInt)left;      //line 51
+            left -= stream.avail_out;      //line 52
+        }      //line 53
+        if (stream.avail_in == 0) {      //line 54
+            stream.avail_in = sourceLen > (uLong)max ? max : (uInt)sourceLen;      //line 55
+            sourceLen -= stream.avail_in;      //line 56
+        }      //line 57
+        err = deflate(&stream, sourceLen ? Z_NO_FLUSH : Z_FINISH);      //line 58
+    } while (err == Z_OK);      //line 59
+      //line 60
+    *destLen = stream.total_out;      //line 61
+    deflateEnd(&stream);      //line 62
+    return err == Z_STREAM_END ? Z_OK : err;      //line 63
+}      //line 64
+
+##################目标行:61########################
+    int level;      //line 27
+{      //line 28
+    z_stream stream;      //line 29
+    int err;      //line 30
+    const uInt max = (uInt)-1;      //line 31
+    uLong left;      //line 32
+      //line 33
+    left = *destLen;      //line 34
+    *destLen = 0;      //line 35
+      //line 36
+    stream.zalloc = (alloc_func)0;      //line 37
+    stream.zfree = (free_func)0;      //line 38
+    stream.opaque = (voidpf)0;      //line 39
+      //line 40
+    err = deflateInit(&stream, level);      //line 41
+    if (err != Z_OK) return err;      //line 42
+      //line 43
+    stream.next_out = dest;      //line 44
+    stream.avail_out = 0;      //line 45
+    stream.next_in = (z_const Bytef *)source;      //line 46
+    stream.avail_in = 0;      //line 47
+      //line 48
+    do {      //line 49
+        if (stream.avail_out == 0) {      //line 50
+            stream.avail_out = left > (uLong)max ? max : (uInt)left;      //line 51
+            left -= stream.avail_out;      //line 52
+        }      //line 53
+        if (stream.avail_in == 0) {      //line 54
+            stream.avail_in = sourceLen > (uLong)max ? max : (uInt)sourceLen;      //line 55
+            sourceLen -= stream.avail_in;      //line 56
+        }      //line 57
+        err = deflate(&stream, sourceLen ? Z_NO_FLUSH : Z_FINISH);      //line 58
+    } while (err == Z_OK);      //line 59
+      //line 60
+    *destLen = stream.total_out;      //line 61
+    deflateEnd(&stream);      //line 62
+    return err == Z_STREAM_END ? Z_OK : err;      //line 63
+}      //line 64
+
+##################目标行:8########################
+int feof(FILE *f)      //line 5
+{      //line 6
+	FLOCK(f);      //line 7
+	int ret = !!(f->flags & F_EOF);      //line 8
+	FUNLOCK(f);      //line 9
+	return ret;      //line 10
+}      //line 11
+
+##################目标行:5########################
+int fsetpos(FILE *f, const fpos_t *pos)      //line 3
+{      //line 4
+	return __fseeko(f, *(const long long *)pos, SEEK_SET);      //line 5
+}      //line 6
+
+##################目标行:39########################
+unsigned long long __intscan(FILE *f, unsigned base, int pok, unsigned long long lim)      //line 26
+{      //line 27
+	const unsigned char *val = table+1;      //line 28
+	int c, neg=0;      //line 29
+	unsigned x;      //line 30
+	unsigned long long y;      //line 31
+	if (base > 36 || base == 1) {      //line 32
+		errno = EINVAL;      //line 33
+		return 0;      //line 34
+	}      //line 35
+	while (isspace((c=shgetc(f))));      //line 36
+	if (c=='+' || c=='-') {      //line 37
+		neg = -(c=='-');      //line 38
+		c = shgetc(f);      //line 39
+	}      //line 40
+	if ((base == 0 || base == 16) && c=='0') {      //line 41
+		c = shgetc(f);      //line 42
+		if ((c|32)=='x') {      //line 43
+			c = shgetc(f);      //line 44
+			if (val[c]>=16) {      //line 45
+				shunget(f);      //line 46
+				if (pok) shunget(f);      //line 47
+				else shlim(f, 0);      //line 48
+				return 0;      //line 49
+			}      //line 50
+			base = 16;      //line 51
+		} else if (base == 0) {      //line 52
+			base = 8;      //line 53
+		}      //line 54
+	} else {      //line 55
+		if (base == 0) base = 10;      //line 56
+		if (val[c] >= base) {      //line 57
+			shunget(f);      //line 58
+			shlim(f, 0);      //line 59
+			errno = EINVAL;      //line 60
+			return 0;      //line 61
+		}      //line 62
+	}      //line 63
+	if (base == 10) {      //line 64
+		for (x=0; c-'0'<10U && x<=UINT_MAX/10-1; c=shgetc(f))      //line 65
+			x = x*10 + (c-'0');      //line 66
+		for (y=x; c-'0'<10U && y<=ULLONG_MAX/10 && 10*y<=ULLONG_MAX-(c-'0'); c=shgetc(f))      //line 67
+			y = y*10 + (c-'0');      //line 68
+		if (c-'0'>=10U) goto done;      //line 69
+	} else if (!(base & (base-1))) {      //line 70
+		int bs = "\0\1\2\4\7\3\6\5"[(0x17*base)>>5&7];      //line 71
+		for (x=0; val[c]<base && x<=UINT_MAX/32; c=shgetc(f))      //line 72
+			x = x<<bs | val[c];      //line 73
+		for (y=x; val[c]<base && y<=ULLONG_MAX>>bs; c=shgetc(f))      //line 74
+			y = y<<bs | val[c];      //line 75
+	} else {      //line 76
+		for (x=0; val[c]<base && x<=UINT_MAX/36-1; c=shgetc(f))      //line 77
+			x = x*base + val[c];      //line 78
+		for (y=x; val[c]<base && y<=ULLONG_MAX/base && base*y<=ULLONG_MAX-val[c]; c=shgetc(f))      //line 79
+			y = y*base + val[c];      //line 80
+	}      //line 81
+	if (val[c]<base) {      //line 82
+		for (; val[c]<base; c=shgetc(f));      //line 83
+		errno = ERANGE;      //line 84
+		y = lim;      //line 85
+		if (lim&1) neg = 0;      //line 86
+	}      //line 87
+done:      //line 88
+	shunget(f);      //line 89
+	if (y>=lim) {      //line 90
+		if (!(lim&1) && !neg) {      //line 91
+			errno = ERANGE;      //line 92
+			return lim-1;      //line 93
+		} else if (y>lim) {      //line 94
+			errno = ERANGE;      //line 95
+			return lim;      //line 96
+		}      //line 97
+	}      //line 98
+	return (y^neg)-neg;      //line 99
+}      //line 100
+
+##################目标行:42########################
+unsigned long long __intscan(FILE *f, unsigned base, int pok, unsigned long long lim)      //line 26
+{      //line 27
+	const unsigned char *val = table+1;      //line 28
+	int c, neg=0;      //line 29
+	unsigned x;      //line 30
+	unsigned long long y;      //line 31
+	if (base > 36 || base == 1) {      //line 32
+		errno = EINVAL;      //line 33
+		return 0;      //line 34
+	}      //line 35
+	while (isspace((c=shgetc(f))));      //line 36
+	if (c=='+' || c=='-') {      //line 37
+		neg = -(c=='-');      //line 38
+		c = shgetc(f);      //line 39
+	}      //line 40
+	if ((base == 0 || base == 16) && c=='0') {      //line 41
+		c = shgetc(f);      //line 42
+		if ((c|32)=='x') {      //line 43
+			c = shgetc(f);      //line 44
+			if (val[c]>=16) {      //line 45
+				shunget(f);      //line 46
+				if (pok) shunget(f);      //line 47
+				else shlim(f, 0);      //line 48
+				return 0;      //line 49
+			}      //line 50
+			base = 16;      //line 51
+		} else if (base == 0) {      //line 52
+			base = 8;      //line 53
+		}      //line 54
+	} else {      //line 55
+		if (base == 0) base = 10;      //line 56
+		if (val[c] >= base) {      //line 57
+			shunget(f);      //line 58
+			shlim(f, 0);      //line 59
+			errno = EINVAL;      //line 60
+			return 0;      //line 61
+		}      //line 62
+	}      //line 63
+	if (base == 10) {      //line 64
+		for (x=0; c-'0'<10U && x<=UINT_MAX/10-1; c=shgetc(f))      //line 65
+			x = x*10 + (c-'0');      //line 66
+		for (y=x; c-'0'<10U && y<=ULLONG_MAX/10 && 10*y<=ULLONG_MAX-(c-'0'); c=shgetc(f))      //line 67
+			y = y*10 + (c-'0');      //line 68
+		if (c-'0'>=10U) goto done;      //line 69
+	} else if (!(base & (base-1))) {      //line 70
+		int bs = "\0\1\2\4\7\3\6\5"[(0x17*base)>>5&7];      //line 71
+		for (x=0; val[c]<base && x<=UINT_MAX/32; c=shgetc(f))      //line 72
+			x = x<<bs | val[c];      //line 73
+		for (y=x; val[c]<base && y<=ULLONG_MAX>>bs; c=shgetc(f))      //line 74
+			y = y<<bs | val[c];      //line 75
+	} else {      //line 76
+		for (x=0; val[c]<base && x<=UINT_MAX/36-1; c=shgetc(f))      //line 77
+			x = x*base + val[c];      //line 78
+		for (y=x; val[c]<base && y<=ULLONG_MAX/base && base*y<=ULLONG_MAX-val[c]; c=shgetc(f))      //line 79
+			y = y*base + val[c];      //line 80
+	}      //line 81
+	if (val[c]<base) {      //line 82
+		for (; val[c]<base; c=shgetc(f));      //line 83
+		errno = ERANGE;      //line 84
+		y = lim;      //line 85
+		if (lim&1) neg = 0;      //line 86
+	}      //line 87
+done:      //line 88
+	shunget(f);      //line 89
+	if (y>=lim) {      //line 90
+		if (!(lim&1) && !neg) {      //line 91
+			errno = ERANGE;      //line 92
+			return lim-1;      //line 93
+		} else if (y>lim) {      //line 94
+			errno = ERANGE;      //line 95
+			return lim;      //line 96
+		}      //line 97
+	}      //line 98
+	return (y^neg)-neg;      //line 99
+}      //line 100
+
+##################目标行:44########################
+unsigned long long __intscan(FILE *f, unsigned base, int pok, unsigned long long lim)      //line 26
+{      //line 27
+	const unsigned char *val = table+1;      //line 28
+	int c, neg=0;      //line 29
+	unsigned x;      //line 30
+	unsigned long long y;      //line 31
+	if (base > 36 || base == 1) {      //line 32
+		errno = EINVAL;      //line 33
+		return 0;      //line 34
+	}      //line 35
+	while (isspace((c=shgetc(f))));      //line 36
+	if (c=='+' || c=='-') {      //line 37
+		neg = -(c=='-');      //line 38
+		c = shgetc(f);      //line 39
+	}      //line 40
+	if ((base == 0 || base == 16) && c=='0') {      //line 41
+		c = shgetc(f);      //line 42
+		if ((c|32)=='x') {      //line 43
+			c = shgetc(f);      //line 44
+			if (val[c]>=16) {      //line 45
+				shunget(f);      //line 46
+				if (pok) shunget(f);      //line 47
+				else shlim(f, 0);      //line 48
+				return 0;      //line 49
+			}      //line 50
+			base = 16;      //line 51
+		} else if (base == 0) {      //line 52
+			base = 8;      //line 53
+		}      //line 54
+	} else {      //line 55
+		if (base == 0) base = 10;      //line 56
+		if (val[c] >= base) {      //line 57
+			shunget(f);      //line 58
+			shlim(f, 0);      //line 59
+			errno = EINVAL;      //line 60
+			return 0;      //line 61
+		}      //line 62
+	}      //line 63
+	if (base == 10) {      //line 64
+		for (x=0; c-'0'<10U && x<=UINT_MAX/10-1; c=shgetc(f))      //line 65
+			x = x*10 + (c-'0');      //line 66
+		for (y=x; c-'0'<10U && y<=ULLONG_MAX/10 && 10*y<=ULLONG_MAX-(c-'0'); c=shgetc(f))      //line 67
+			y = y*10 + (c-'0');      //line 68
+		if (c-'0'>=10U) goto done;      //line 69
+	} else if (!(base & (base-1))) {      //line 70
+		int bs = "\0\1\2\4\7\3\6\5"[(0x17*base)>>5&7];      //line 71
+		for (x=0; val[c]<base && x<=UINT_MAX/32; c=shgetc(f))      //line 72
+			x = x<<bs | val[c];      //line 73
+		for (y=x; val[c]<base && y<=ULLONG_MAX>>bs; c=shgetc(f))      //line 74
+			y = y<<bs | val[c];      //line 75
+	} else {      //line 76
+		for (x=0; val[c]<base && x<=UINT_MAX/36-1; c=shgetc(f))      //line 77
+			x = x*base + val[c];      //line 78
+		for (y=x; val[c]<base && y<=ULLONG_MAX/base && base*y<=ULLONG_MAX-val[c]; c=shgetc(f))      //line 79
+			y = y*base + val[c];      //line 80
+	}      //line 81
+	if (val[c]<base) {      //line 82
+		for (; val[c]<base; c=shgetc(f));      //line 83
+		errno = ERANGE;      //line 84
+		y = lim;      //line 85
+		if (lim&1) neg = 0;      //line 86
+	}      //line 87
+done:      //line 88
+	shunget(f);      //line 89
+	if (y>=lim) {      //line 90
+		if (!(lim&1) && !neg) {      //line 91
+			errno = ERANGE;      //line 92
+			return lim-1;      //line 93
+		} else if (y>lim) {      //line 94
+			errno = ERANGE;      //line 95
+			return lim;      //line 96
+		}      //line 97
+	}      //line 98
+	return (y^neg)-neg;      //line 99
+}      //line 100
+
+##################目标行:46########################
+unsigned long long __intscan(FILE *f, unsigned base, int pok, unsigned long long lim)      //line 26
+{      //line 27
+	const unsigned char *val = table+1;      //line 28
+	int c, neg=0;      //line 29
+	unsigned x;      //line 30
+	unsigned long long y;      //line 31
+	if (base > 36 || base == 1) {      //line 32
+		errno = EINVAL;      //line 33
+		return 0;      //line 34
+	}      //line 35
+	while (isspace((c=shgetc(f))));      //line 36
+	if (c=='+' || c=='-') {      //line 37
+		neg = -(c=='-');      //line 38
+		c = shgetc(f);      //line 39
+	}      //line 40
+	if ((base == 0 || base == 16) && c=='0') {      //line 41
+		c = shgetc(f);      //line 42
+		if ((c|32)=='x') {      //line 43
+			c = shgetc(f);      //line 44
+			if (val[c]>=16) {      //line 45
+				shunget(f);      //line 46
+				if (pok) shunget(f);      //line 47
+				else shlim(f, 0);      //line 48
+				return 0;      //line 49
+			}      //line 50
+			base = 16;      //line 51
+		} else if (base == 0) {      //line 52
+			base = 8;      //line 53
+		}      //line 54
+	} else {      //line 55
+		if (base == 0) base = 10;      //line 56
+		if (val[c] >= base) {      //line 57
+			shunget(f);      //line 58
+			shlim(f, 0);      //line 59
+			errno = EINVAL;      //line 60
+			return 0;      //line 61
+		}      //line 62
+	}      //line 63
+	if (base == 10) {      //line 64
+		for (x=0; c-'0'<10U && x<=UINT_MAX/10-1; c=shgetc(f))      //line 65
+			x = x*10 + (c-'0');      //line 66
+		for (y=x; c-'0'<10U && y<=ULLONG_MAX/10 && 10*y<=ULLONG_MAX-(c-'0'); c=shgetc(f))      //line 67
+			y = y*10 + (c-'0');      //line 68
+		if (c-'0'>=10U) goto done;      //line 69
+	} else if (!(base & (base-1))) {      //line 70
+		int bs = "\0\1\2\4\7\3\6\5"[(0x17*base)>>5&7];      //line 71
+		for (x=0; val[c]<base && x<=UINT_MAX/32; c=shgetc(f))      //line 72
+			x = x<<bs | val[c];      //line 73
+		for (y=x; val[c]<base && y<=ULLONG_MAX>>bs; c=shgetc(f))      //line 74
+			y = y<<bs | val[c];      //line 75
+	} else {      //line 76
+		for (x=0; val[c]<base && x<=UINT_MAX/36-1; c=shgetc(f))      //line 77
+			x = x*base + val[c];      //line 78
+		for (y=x; val[c]<base && y<=ULLONG_MAX/base && base*y<=ULLONG_MAX-val[c]; c=shgetc(f))      //line 79
+			y = y*base + val[c];      //line 80
+	}      //line 81
+	if (val[c]<base) {      //line 82
+		for (; val[c]<base; c=shgetc(f));      //line 83
+		errno = ERANGE;      //line 84
+		y = lim;      //line 85
+		if (lim&1) neg = 0;      //line 86
+	}      //line 87
+done:      //line 88
+	shunget(f);      //line 89
+	if (y>=lim) {      //line 90
+		if (!(lim&1) && !neg) {      //line 91
+			errno = ERANGE;      //line 92
+			return lim-1;      //line 93
+		} else if (y>lim) {      //line 94
+			errno = ERANGE;      //line 95
+			return lim;      //line 96
+		}      //line 97
+	}      //line 98
+	return (y^neg)-neg;      //line 99
+}      //line 100
+
+##################目标行:120########################
+float __lgammaf_r(float x, int *signgamp)      //line 105
+{      //line 106
+	union {float f; uint32_t i;} u = {x};      //line 107
+	float t,y,z,nadj=0.0f,p,p1,p2,p3,q,r,w;      //line 108
+	uint32_t ix;      //line 109
+	int i,sign;      //line 110
+      //line 111
+	/* purge off +-inf, NaN, +-0, tiny and negative arguments */      //line 112
+	*signgamp = 1;      //line 113
+	sign = u.i>>31;      //line 114
+	ix = u.i & 0x7fffffff;      //line 115
+	if (ix >= 0x7f800000)      //line 116
+		return x*x;      //line 117
+	if (ix < 0x35000000) {  /* |x| < 2**-21, return -log(|x|) */      //line 118
+		if (sign) {      //line 119
+			*signgamp = -1;      //line 120
+			x = -x;      //line 121
+		}      //line 122
+		return -logf(x);      //line 123
+	}      //line 124
+	if (sign) {      //line 125
+		x = -x;      //line 126
+		t = sin_pi(x);      //line 127
+		if (t == 0.0f) /* -integer */      //line 128
+			return 1.0f/(x-x);      //line 129
+		if (t > 0.0f)      //line 130
+			*signgamp = -1;      //line 131
+		else      //line 132
+			t = -t;      //line 133
+		nadj = logf(pi/(t*x));      //line 134
+	}      //line 135
+      //line 136
+	/* purge off 1 and 2 */      //line 137
+	if (ix == 0x3f800000 || ix == 0x40000000)      //line 138
+		r = 0;      //line 139
+	/* for x < 2.0 */      //line 140
+	else if (ix < 0x40000000) {      //line 141
+		if (ix <= 0x3f666666) {  /* lgamma(x) = lgamma(x+1)-log(x) */      //line 142
+			r = -logf(x);      //line 143
+			if (ix >= 0x3f3b4a20) {      //line 144
+				y = 1.0f - x;      //line 145
+				i = 0;      //line 146
+			} else if (ix >= 0x3e6d3308) {      //line 147
+				y = x - (tc-1.0f);      //line 148
+				i = 1;      //line 149
+			} else {      //line 150
+				y = x;      //line 151
+				i = 2;      //line 152
+			}      //line 153
+		} else {      //line 154
+			r = 0.0f;      //line 155
+			if (ix >= 0x3fdda618) {  /* [1.7316,2] */      //line 156
+				y = 2.0f - x;      //line 157
+				i = 0;      //line 158
+			} else if (ix >= 0x3F9da620) {  /* [1.23,1.73] */      //line 159
+				y = x - tc;      //line 160
+				i = 1;      //line 161
+			} else {      //line 162
+				y = x - 1.0f;      //line 163
+				i = 2;      //line 164
+			}      //line 165
+		}      //line 166
+		switch(i) {      //line 167
+		case 0:      //line 168
+			z = y*y;      //line 169
+			p1 = a0+z*(a2+z*(a4+z*(a6+z*(a8+z*a10))));      //line 170
+			p2 = z*(a1+z*(a3+z*(a5+z*(a7+z*(a9+z*a11)))));      //line 171
+			p = y*p1+p2;      //line 172
+			r += p - 0.5f*y;      //line 173
+			break;      //line 174
+		case 1:      //line 175
+			z = y*y;      //line 176
+			w = z*y;      //line 177
+			p1 = t0+w*(t3+w*(t6+w*(t9 +w*t12)));    /* parallel comp */      //line 178
+			p2 = t1+w*(t4+w*(t7+w*(t10+w*t13)));      //line 179
+			p3 = t2+w*(t5+w*(t8+w*(t11+w*t14)));      //line 180
+			p = z*p1-(tt-w*(p2+y*p3));      //line 181
+			r += (tf + p);      //line 182
+			break;      //line 183
+		case 2:      //line 184
+			p1 = y*(u0+y*(u1+y*(u2+y*(u3+y*(u4+y*u5)))));      //line 185
+			p2 = 1.0f+y*(v1+y*(v2+y*(v3+y*(v4+y*v5))));      //line 186
+			r += -0.5f*y + p1/p2;      //line 187
+		}      //line 188
+	} else if (ix < 0x41000000) {  /* x < 8.0 */      //line 189
+		i = (int)x;      //line 190
+		y = x - (float)i;      //line 191
+		p = y*(s0+y*(s1+y*(s2+y*(s3+y*(s4+y*(s5+y*s6))))));      //line 192
+		q = 1.0f+y*(r1+y*(r2+y*(r3+y*(r4+y*(r5+y*r6)))));      //line 193
+		r = 0.5f*y+p/q;      //line 194
+		z = 1.0f;    /* lgamma(1+s) = log(s) + lgamma(s) */      //line 195
+		switch (i) {      //line 196
+		case 7: z *= y + 6.0f;  /* FALLTHRU */      //line 197
+		case 6: z *= y + 5.0f;  /* FALLTHRU */      //line 198
+		case 5: z *= y + 4.0f;  /* FALLTHRU */      //line 199
+		case 4: z *= y + 3.0f;  /* FALLTHRU */      //line 200
+		case 3: z *= y + 2.0f;  /* FALLTHRU */      //line 201
+			r += logf(z);      //line 202
+			break;      //line 203
+		}      //line 204
+	} else if (ix < 0x5c800000) {  /* 8.0 <= x < 2**58 */      //line 205
+		t = logf(x);      //line 206
+		z = 1.0f/x;      //line 207
+		y = z*z;      //line 208
+		w = w0+z*(w1+y*(w2+y*(w3+y*(w4+y*(w5+y*w6)))));      //line 209
+		r = (x-0.5f)*(t-1.0f)+w;      //line 210
+	} else                         /* 2**58 <= x <= inf */      //line 211
+		r =  x*(logf(x)-1.0f);      //line 212
+	if (sign)      //line 213
+		r = nadj - r;      //line 214
+	return r;      //line 215
+}      //line 216
+
+##################目标行:133########################
+LITE_OS_SEC_TEXT VOID OsDeleteSortLink(const SortLinkAttribute *sortLinkHeader, SortLinkList *sortList)      //line 126
+{      //line 127
+    LOS_DL_LIST *listObject = NULL;      //line 128
+    SortLinkList *nextSortList = NULL;      //line 129
+    UINT32 sortIndex;      //line 130
+      //line 131
+    sortIndex = SORT_INDEX(sortList->idxRollNum);      //line 132
+    listObject = sortLinkHeader->sortLink + sortIndex;      //line 133
+      //line 134
+    /* check if pstSortList node is on the right sortlink */      //line 135
+    OsCheckSortLink(listObject, &sortList->sortLinkNode);      //line 136
+      //line 137
+    if (listObject != sortList->sortLinkNode.pstNext) {      //line 138
+        nextSortList = LOS_DL_LIST_ENTRY(sortList->sortLinkNode.pstNext, SortLinkList, sortLinkNode);      //line 139
+        ROLLNUM_ADD(nextSortList->idxRollNum, sortList->idxRollNum);      //line 140
+    }      //line 141
+    LOS_ListDelete(&sortList->sortLinkNode);      //line 142
+}      //line 143
+
+##################目标行:217########################
+LITE_OS_SEC_TEXT VOID OsTimerListDelete(LosTaskCB *taskCB)      //line 204
+{      //line 205
+    SortLinkAttribute *sortLinkHeader = NULL;      //line 206
+      //line 207
+#ifdef LOSCFG_KERNEL_SMP      //line 208
+    /*      //line 209
+     * the task delay timer is on the specific processor,      //line 210
+     * we need delete the timer from that processor's sortlink.      //line 211
+     */      //line 212
+    sortLinkHeader = &g_percpu[taskCB->timerCpu].taskSortLink;      //line 213
+#else      //line 214
+    sortLinkHeader = &g_percpu[0].taskSortLink;      //line 215
+#endif      //line 216
+    OsDeleteSortLink(sortLinkHeader, &taskCB->sortList);      //line 217
+}      //line 218
+
+##################目标行:842########################
+int MQTTDisconnect(MQTTClient* c)      //line 832
+{      //line 833
+    int rc = FAILURE;      //line 834
+    Timer timer;     // we might wait for incomplete incoming publishes to complete      //line 835
+    int len = 0;      //line 836
+      //line 837
+#if defined(MQTT_TASK)      //line 838
+	MutexLock(&c->mutex);      //line 839
+#endif      //line 840
+    TimerInit(&timer);      //line 841
+    TimerCountdownMS(&timer, c->command_timeout_ms);      //line 842
+      //line 843
+	  len = MQTTSerialize_disconnect(c->buf, c->buf_size);      //line 844
+    if (len > 0)      //line 845
+        rc = sendPacket(c, len, &timer);            // send the disconnect packet      //line 846
+    MQTTCloseSession(c);      //line 847
+      //line 848
+#if defined(MQTT_TASK)      //line 849
+	  MutexUnlock(&c->mutex);      //line 850
+#endif      //line 851
+    return rc;      //line 852
+}      //line 853
+
+##################目标行:844########################
+int MQTTDisconnect(MQTTClient* c)      //line 832
+{      //line 833
+    int rc = FAILURE;      //line 834
+    Timer timer;     // we might wait for incomplete incoming publishes to complete      //line 835
+    int len = 0;      //line 836
+      //line 837
+#if defined(MQTT_TASK)      //line 838
+	MutexLock(&c->mutex);      //line 839
+#endif      //line 840
+    TimerInit(&timer);      //line 841
+    TimerCountdownMS(&timer, c->command_timeout_ms);      //line 842
+      //line 843
+	  len = MQTTSerialize_disconnect(c->buf, c->buf_size);      //line 844
+    if (len > 0)      //line 845
+        rc = sendPacket(c, len, &timer);            // send the disconnect packet      //line 846
+    MQTTCloseSession(c);      //line 847
+      //line 848
+#if defined(MQTT_TASK)      //line 849
+	  MutexUnlock(&c->mutex);      //line 850
+#endif      //line 851
+    return rc;      //line 852
+}      //line 853
+
+##################目标行:154########################
+int MQTTDeserialize_connack(unsigned char *sessionPresent, unsigned char *connack_rc, unsigned char *buf, int buflen)      //line 133
+{      //line 134
+    MQTTHeader header = {0};      //line 135
+    unsigned char *curdata = buf;      //line 136
+    unsigned char *enddata = NULL;      //line 137
+    int rc = 0;      //line 138
+    int mylen;      //line 139
+    MQTTConnackFlags flags = {0};      //line 140
+      //line 141
+    FUNC_ENTRY;      //line 142
+    header.byte = readChar(&curdata);      //line 143
+    if (header.bits.type != CONNACK)      //line 144
+        goto exit;      //line 145
+      //line 146
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 147
+    enddata = curdata + mylen;      //line 148
+    if (enddata - curdata < 2)      //line 149
+        goto exit;      //line 150
+      //line 151
+    flags.all = readChar(&curdata);      //line 152
+    *sessionPresent = flags.bits.sessionpresent;      //line 153
+    *connack_rc = readChar(&curdata);      //line 154
+      //line 155
+    rc = 1;      //line 156
+exit:      //line 157
+    FUNC_EXIT_RC(rc);      //line 158
+    return rc;      //line 159
+}      //line 160
+
+##################目标行:49########################
+                            unsigned char **payload, int *payloadlen, unsigned char *buf, int buflen)      //line 37
+{      //line 38
+    MQTTHeader header = {0};      //line 39
+    unsigned char *curdata = buf;      //line 40
+    unsigned char *enddata = NULL;      //line 41
+    int rc = 0;      //line 42
+    int mylen = 0;      //line 43
+      //line 44
+    FUNC_ENTRY;      //line 45
+    header.byte = readChar(&curdata);      //line 46
+    if (header.bits.type != PUBLISH)      //line 47
+        goto exit;      //line 48
+    *dup = header.bits.dup;      //line 49
+    *qos = header.bits.qos;      //line 50
+    *retained = header.bits.retain;      //line 51
+      //line 52
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 53
+    enddata = curdata + mylen;      //line 54
+      //line 55
+    if (!readMQTTLenString(topicName, &curdata, enddata) ||      //line 56
+            ((enddata - curdata) <= 0)) /* do we have enough data to read the protocol version byte? */      //line 57
+        goto exit;      //line 58
+      //line 59
+    if (*qos > 0)      //line 60
+        *packetid = readInt(&curdata);      //line 61
+      //line 62
+    *payloadlen = enddata - curdata;      //line 63
+    *payload = curdata;      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:51########################
+                            unsigned char **payload, int *payloadlen, unsigned char *buf, int buflen)      //line 37
+{      //line 38
+    MQTTHeader header = {0};      //line 39
+    unsigned char *curdata = buf;      //line 40
+    unsigned char *enddata = NULL;      //line 41
+    int rc = 0;      //line 42
+    int mylen = 0;      //line 43
+      //line 44
+    FUNC_ENTRY;      //line 45
+    header.byte = readChar(&curdata);      //line 46
+    if (header.bits.type != PUBLISH)      //line 47
+        goto exit;      //line 48
+    *dup = header.bits.dup;      //line 49
+    *qos = header.bits.qos;      //line 50
+    *retained = header.bits.retain;      //line 51
+      //line 52
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 53
+    enddata = curdata + mylen;      //line 54
+      //line 55
+    if (!readMQTTLenString(topicName, &curdata, enddata) ||      //line 56
+            ((enddata - curdata) <= 0)) /* do we have enough data to read the protocol version byte? */      //line 57
+        goto exit;      //line 58
+      //line 59
+    if (*qos > 0)      //line 60
+        *packetid = readInt(&curdata);      //line 61
+      //line 62
+    *payloadlen = enddata - curdata;      //line 63
+    *payload = curdata;      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:61########################
+                            unsigned char **payload, int *payloadlen, unsigned char *buf, int buflen)      //line 37
+{      //line 38
+    MQTTHeader header = {0};      //line 39
+    unsigned char *curdata = buf;      //line 40
+    unsigned char *enddata = NULL;      //line 41
+    int rc = 0;      //line 42
+    int mylen = 0;      //line 43
+      //line 44
+    FUNC_ENTRY;      //line 45
+    header.byte = readChar(&curdata);      //line 46
+    if (header.bits.type != PUBLISH)      //line 47
+        goto exit;      //line 48
+    *dup = header.bits.dup;      //line 49
+    *qos = header.bits.qos;      //line 50
+    *retained = header.bits.retain;      //line 51
+      //line 52
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 53
+    enddata = curdata + mylen;      //line 54
+      //line 55
+    if (!readMQTTLenString(topicName, &curdata, enddata) ||      //line 56
+            ((enddata - curdata) <= 0)) /* do we have enough data to read the protocol version byte? */      //line 57
+        goto exit;      //line 58
+      //line 59
+    if (*qos > 0)      //line 60
+        *packetid = readInt(&curdata);      //line 61
+      //line 62
+    *payloadlen = enddata - curdata;      //line 63
+    *payload = curdata;      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:63########################
+                            unsigned char **payload, int *payloadlen, unsigned char *buf, int buflen)      //line 37
+{      //line 38
+    MQTTHeader header = {0};      //line 39
+    unsigned char *curdata = buf;      //line 40
+    unsigned char *enddata = NULL;      //line 41
+    int rc = 0;      //line 42
+    int mylen = 0;      //line 43
+      //line 44
+    FUNC_ENTRY;      //line 45
+    header.byte = readChar(&curdata);      //line 46
+    if (header.bits.type != PUBLISH)      //line 47
+        goto exit;      //line 48
+    *dup = header.bits.dup;      //line 49
+    *qos = header.bits.qos;      //line 50
+    *retained = header.bits.retain;      //line 51
+      //line 52
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 53
+    enddata = curdata + mylen;      //line 54
+      //line 55
+    if (!readMQTTLenString(topicName, &curdata, enddata) ||      //line 56
+            ((enddata - curdata) <= 0)) /* do we have enough data to read the protocol version byte? */      //line 57
+        goto exit;      //line 58
+      //line 59
+    if (*qos > 0)      //line 60
+        *packetid = readInt(&curdata);      //line 61
+      //line 62
+    *payloadlen = enddata - curdata;      //line 63
+    *payload = curdata;      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:109########################
+int MutexLock(Mutex *mutex)      //line 105
+{      //line 106
+    int ret = atiny_task_mutex_lock(mutex);      //line 107
+    if (ret != LOS_OK) {      //line 108
+        ATINY_LOG(LOG_ERR, "lock mutex fail,mutex %d,ret %d.", mutex->mutex, ret);      //line 109
+    }      //line 110
+    return ret;      //line 111
+}      //line 112
+
+##################目标行:118########################
+int MutexUnlock(Mutex *mutex)      //line 114
+{      //line 115
+    int ret = atiny_task_mutex_unlock(mutex);      //line 116
+    if (ret != LOS_OK) {      //line 117
+        ATINY_LOG(LOG_ERR, "unlock mutex fail,mutex %d,ret %d.", mutex->mutex, ret);      //line 118
+    }      //line 119
+    return ret;      //line 120
+}      //line 121
+
+##################目标行:127########################
+void MutexDestory(Mutex *mutex)      //line 123
+{      //line 124
+    int ret = atiny_task_mutex_delete(mutex);      //line 125
+    if (ret != LOS_OK) {      //line 126
+        ATINY_LOG(LOG_ERR, "delete mutex fail,mutex %d,ret %d.", mutex->mutex, ret);      //line 127
+    }      //line 128
+}      //line 129
+
+##################目标行:76########################
+char TimerIsExpired(Timer *timer)      //line 73
+{      //line 74
+    unsigned long long now = get_time_ms();      //line 75
+    return now >= timer->end_time;      //line 76
+}      //line 77
+
+##################目标行:88########################
+void TimerCountdown(Timer *timer, unsigned int timeout)      //line 85
+{      //line 86
+    unsigned long long now = get_time_ms();      //line 87
+    timer->end_time = now + timeout * 1000;      //line 88
+}      //line 89
+
+##################目标行:94########################
+int TimerLeftMS(Timer *timer)      //line 91
+{      //line 92
+    UINT64 now = get_time_ms();      //line 93
+    return timer->end_time <= now ? 0 : timer->end_time - now;      //line 94
+}      //line 95
+
+##################目标行:118########################
+int MQTTDeserialize_suback(unsigned short *packetid, int maxcount, int *count, int grantedQoSs[], unsigned char *buf, int buflen)      //line 100
+{      //line 101
+    MQTTHeader header = {0};      //line 102
+    unsigned char *curdata = buf;      //line 103
+    unsigned char *enddata = NULL;      //line 104
+    int rc = 0;      //line 105
+    int mylen;      //line 106
+      //line 107
+    FUNC_ENTRY;      //line 108
+    header.byte = readChar(&curdata);      //line 109
+    if (header.bits.type != SUBACK)      //line 110
+        goto exit;      //line 111
+      //line 112
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 113
+    enddata = curdata + mylen;      //line 114
+    if (enddata - curdata < 2)      //line 115
+        goto exit;      //line 116
+      //line 117
+    *packetid = readInt(&curdata);      //line 118
+      //line 119
+    *count = 0;      //line 120
+    while (curdata < enddata)      //line 121
+    {      //line 122
+        if (*count >= maxcount)      //line 123
+        {      //line 124
+            rc = -1;      //line 125
+            goto exit;      //line 126
+        }      //line 127
+        grantedQoSs[(*count)++] = readChar(&curdata);      //line 128
+    }      //line 129
+      //line 130
+    rc = 1;      //line 131
+exit:      //line 132
+    FUNC_EXIT_RC(rc);      //line 133
+    return rc;      //line 134
+}      //line 135
+
+##################目标行:48########################
+                              int requestedQoSs[], unsigned char *buf, int buflen)      //line 36
+{      //line 37
+    MQTTHeader header = {0};      //line 38
+    unsigned char *curdata = buf;      //line 39
+    unsigned char *enddata = NULL;      //line 40
+    int rc = -1;      //line 41
+    int mylen = 0;      //line 42
+      //line 43
+    FUNC_ENTRY;      //line 44
+    header.byte = readChar(&curdata);      //line 45
+    if (header.bits.type != SUBSCRIBE)      //line 46
+        goto exit;      //line 47
+    *dup = header.bits.dup;      //line 48
+      //line 49
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 50
+    enddata = curdata + mylen;      //line 51
+      //line 52
+    *packetid = readInt(&curdata);      //line 53
+      //line 54
+    *count = 0;      //line 55
+    while (curdata < enddata)      //line 56
+    {      //line 57
+        if (!readMQTTLenString(&topicFilters[*count], &curdata, enddata))      //line 58
+            goto exit;      //line 59
+        if (curdata >= enddata) /* do we have enough data to read the req_qos version byte? */      //line 60
+            goto exit;      //line 61
+        requestedQoSs[*count] = readChar(&curdata);      //line 62
+        (*count)++;      //line 63
+        if (*count >= maxcount) {      //line 64
+	    goto exit;      //line 65
+        }      //line 66
+    }      //line 67
+      //line 68
+    rc = 1;      //line 69
+exit:      //line 70
+    FUNC_EXIT_RC(rc);      //line 71
+    return rc;      //line 72
+}      //line 73
+
+##################目标行:47########################
+                                unsigned char *buf, int len)      //line 35
+{      //line 36
+    MQTTHeader header = {0};      //line 37
+    unsigned char *curdata = buf;      //line 38
+    unsigned char *enddata = NULL;      //line 39
+    int rc = 0;      //line 40
+    int mylen = 0;      //line 41
+      //line 42
+    FUNC_ENTRY;      //line 43
+    header.byte = readChar(&curdata);      //line 44
+    if (header.bits.type != UNSUBSCRIBE)      //line 45
+        goto exit;      //line 46
+    *dup = header.bits.dup;      //line 47
+      //line 48
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 49
+    enddata = curdata + mylen;      //line 50
+      //line 51
+    *packetid = readInt(&curdata);      //line 52
+      //line 53
+    *count = 0;      //line 54
+    while (curdata < enddata)      //line 55
+    {      //line 56
+        if (!readMQTTLenString(&topicFilters[*count], &curdata, enddata))      //line 57
+            goto exit;      //line 58
+        (*count)++;      //line 59
+        if (*count >= maxcount) {      //line 60
+	    goto exit;      //line 61
+        }      //line 62
+    }      //line 63
+      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:52########################
+                                unsigned char *buf, int len)      //line 35
+{      //line 36
+    MQTTHeader header = {0};      //line 37
+    unsigned char *curdata = buf;      //line 38
+    unsigned char *enddata = NULL;      //line 39
+    int rc = 0;      //line 40
+    int mylen = 0;      //line 41
+      //line 42
+    FUNC_ENTRY;      //line 43
+    header.byte = readChar(&curdata);      //line 44
+    if (header.bits.type != UNSUBSCRIBE)      //line 45
+        goto exit;      //line 46
+    *dup = header.bits.dup;      //line 47
+      //line 48
+    curdata += (rc = MQTTPacket_decodeBuf(curdata, &mylen)); /* read remaining length */      //line 49
+    enddata = curdata + mylen;      //line 50
+      //line 51
+    *packetid = readInt(&curdata);      //line 52
+      //line 53
+    *count = 0;      //line 54
+    while (curdata < enddata)      //line 55
+    {      //line 56
+        if (!readMQTTLenString(&topicFilters[*count], &curdata, enddata))      //line 57
+            goto exit;      //line 58
+        (*count)++;      //line 59
+        if (*count >= maxcount) {      //line 60
+	    goto exit;      //line 61
+        }      //line 62
+    }      //line 63
+      //line 64
+    rc = 1;      //line 65
+exit:      //line 66
+    FUNC_EXIT_RC(rc);      //line 67
+    return rc;      //line 68
+}      //line 69
+
+##################目标行:836########################
+                                void (*routine)(void *), void *arg)      //line 832
+{      //line 833
+    _pthread_data *self = __pthread_self();      //line 834
+      //line 835
+    buffer->routine = routine;      //line 836
+    buffer->arg = arg;      //line 837
+    buffer->next = self->cancelbuf;      //line 838
+    self->cancelbuf = buffer;      //line 839
+}      //line 840
+
+##################目标行:837########################
+                                void (*routine)(void *), void *arg)      //line 832
+{      //line 833
+    _pthread_data *self = __pthread_self();      //line 834
+      //line 835
+    buffer->routine = routine;      //line 836
+    buffer->arg = arg;      //line 837
+    buffer->next = self->cancelbuf;      //line 838
+    self->cancelbuf = buffer;      //line 839
+}      //line 840
+
+##################目标行:838########################
+                                void (*routine)(void *), void *arg)      //line 832
+{      //line 833
+    _pthread_data *self = __pthread_self();      //line 834
+      //line 835
+    buffer->routine = routine;      //line 836
+    buffer->arg = arg;      //line 837
+    buffer->next = self->cancelbuf;      //line 838
+    self->cancelbuf = buffer;      //line 839
+}      //line 840
+
+##################目标行:33########################
+int __pthread_key_create(pthread_key_t *k, void (*dtor)(void *))      //line 23
+{      //line 24
+      //line 25
+	/* Purely a sentinel value since null means slot is free. */      //line 26
+	if (!dtor) dtor = nodtor;      //line 27
+      //line 28
+	(void)pthread_mutex_lock(&key_lock);      //line 29
+	pthread_key_t j = next_key;      //line 30
+	do {      //line 31
+		if (!keys[j]) {      //line 32
+			keys[next_key = *k = j] = dtor;      //line 33
+			(void)pthread_mutex_unlock(&key_lock);      //line 34
+			return 0;      //line 35
+		}      //line 36
+	} while ((j=(j+1)%PTHREAD_KEYS_MAX) != next_key);      //line 37
+      //line 38
+	(void)pthread_mutex_unlock(&key_lock);      //line 39
+	return EAGAIN;      //line 40
+}      //line 41
+
+##################目标行:80########################
+double remquo(double x, double y, int *quo)      //line 4
+{      //line 5
+	union {double f; uint64_t i;} ux = {x}, uy = {y};      //line 6
+	int ex = ux.i>>52 & 0x7ff;      //line 7
+	int ey = uy.i>>52 & 0x7ff;      //line 8
+	int sx = ux.i>>63;      //line 9
+	int sy = uy.i>>63;      //line 10
+	uint32_t q;      //line 11
+	uint64_t i;      //line 12
+	uint64_t uxi = ux.i;      //line 13
+      //line 14
+	*quo = 0;      //line 15
+	if (uy.i<<1 == 0 || isnan(y) || ex == 0x7ff)      //line 16
+		return (x*y)/(x*y);      //line 17
+	if (ux.i<<1 == 0)      //line 18
+		return x;      //line 19
+      //line 20
+	/* normalize x and y */      //line 21
+	if (!ex) {      //line 22
+		for (i = uxi<<12; i>>63 == 0; ex--, i <<= 1);      //line 23
+		uxi <<= -ex + 1;      //line 24
+	} else {      //line 25
+		uxi &= -1ULL >> 12;      //line 26
+		uxi |= 1ULL << 52;      //line 27
+	}      //line 28
+	if (!ey) {      //line 29
+		for (i = uy.i<<12; i>>63 == 0; ey--, i <<= 1);      //line 30
+		uy.i <<= -ey + 1;      //line 31
+	} else {      //line 32
+		uy.i &= -1ULL >> 12;      //line 33
+		uy.i |= 1ULL << 52;      //line 34
+	}      //line 35
+      //line 36
+	q = 0;      //line 37
+	if (ex < ey) {      //line 38
+		if (ex+1 == ey)      //line 39
+			goto end;      //line 40
+		return x;      //line 41
+	}      //line 42
+      //line 43
+	/* x mod y */      //line 44
+	for (; ex > ey; ex--) {      //line 45
+		i = uxi - uy.i;      //line 46
+		if (i >> 63 == 0) {      //line 47
+			uxi = i;      //line 48
+			q++;      //line 49
+		}      //line 50
+		uxi <<= 1;      //line 51
+		q <<= 1;      //line 52
+	}      //line 53
+	i = uxi - uy.i;      //line 54
+	if (i >> 63 == 0) {      //line 55
+		uxi = i;      //line 56
+		q++;      //line 57
+	}      //line 58
+	if (uxi == 0)      //line 59
+		ex = -60;      //line 60
+	else      //line 61
+		for (; uxi>>52 == 0; uxi <<= 1, ex--);      //line 62
+end:      //line 63
+	/* scale result and decide between |x| and |x|-|y| */      //line 64
+	if (ex > 0) {      //line 65
+		uxi -= 1ULL << 52;      //line 66
+		uxi |= (uint64_t)ex << 52;      //line 67
+	} else {      //line 68
+		uxi >>= -ex + 1;      //line 69
+	}      //line 70
+	ux.i = uxi;      //line 71
+	x = ux.f;      //line 72
+	if (sy)      //line 73
+		y = -y;      //line 74
+	if (ex == ey || (ex+1 == ey && (2*x > y || (2*x == y && q%2)))) {      //line 75
+		x -= y;      //line 76
+		q++;      //line 77
+	}      //line 78
+	q &= 0x7fffffff;      //line 79
+	*quo = sx^sy ? -(int)q : (int)q;      //line 80
+	return sx ? -x : x;      //line 81
+}      //line 82
+
+##################目标行:631########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellKeyLinkDeInit(CmdKeyLink *cmdKeyLink)      //line 626
+{      //line 627
+    CmdKeyLink *cmd = NULL;      //line 628
+      //line 629
+    while (!LOS_ListEmpty(&cmdKeyLink->list)) {      //line 630
+        cmd = LOS_DL_LIST_ENTRY(cmdKeyLink->list.pstNext, CmdKeyLink, list);      //line 631
+        LOS_ListDelete(&cmd->list);      //line 632
+        (VOID)LOS_MemFree(m_aucSysMem0, cmd);      //line 633
+    }      //line 634
+      //line 635
+    cmdKeyLink->count = 0;      //line 636
+    (VOID)LOS_MemFree(m_aucSysMem0, cmdKeyLink);      //line 637
+}      //line 638
+
+##################目标行:636########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellKeyLinkDeInit(CmdKeyLink *cmdKeyLink)      //line 626
+{      //line 627
+    CmdKeyLink *cmd = NULL;      //line 628
+      //line 629
+    while (!LOS_ListEmpty(&cmdKeyLink->list)) {      //line 630
+        cmd = LOS_DL_LIST_ENTRY(cmdKeyLink->list.pstNext, CmdKeyLink, list);      //line 631
+        LOS_ListDelete(&cmd->list);      //line 632
+        (VOID)LOS_MemFree(m_aucSysMem0, cmd);      //line 633
+    }      //line 634
+      //line 635
+    cmdKeyLink->count = 0;      //line 636
+    (VOID)LOS_MemFree(m_aucSysMem0, cmdKeyLink);      //line 637
+}      //line 638
+
+##################目标行:643########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellKeyDeInit(const ShellCB *shellCB)      //line 640
+{      //line 641
+    OsShellKeyLinkDeInit(shellCB->cmdKeyLink);      //line 642
+    OsShellKeyLinkDeInit(shellCB->cmdHistoryKeyLink);      //line 643
+}      //line 644
+
+##################目标行:698########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellCmdPush(const CHAR *string, CmdKeyLink *cmdKeyLink)      //line 677
+{      //line 678
+    CmdKeyLink *cmdNewNode = NULL;      //line 679
+    UINT32 len;      //line 680
+      //line 681
+    if ((string == NULL) || (strlen(string) == 0)) {      //line 682
+        return;      //line 683
+    }      //line 684
+      //line 685
+    len = strlen(string);      //line 686
+    cmdNewNode = (CmdKeyLink *)LOS_MemAlloc(m_aucSysMem0, sizeof(CmdKeyLink) + len + 1);      //line 687
+    if (cmdNewNode == NULL) {      //line 688
+        return;      //line 689
+    }      //line 690
+      //line 691
+    (VOID)memset_s(cmdNewNode, sizeof(CmdKeyLink) + len + 1, 0, sizeof(CmdKeyLink) + len + 1);      //line 692
+    if (strncpy_s(cmdNewNode->cmdString, len + 1, string, len) != EOK) {      //line 693
+        (VOID)LOS_MemFree(m_aucSysMem0, cmdNewNode);      //line 694
+        return;      //line 695
+    }      //line 696
+      //line 697
+    LOS_ListTailInsert(&cmdKeyLink->list, &cmdNewNode->list);      //line 698
+      //line 699
+    return;      //line 700
+}      //line 701
+
+##################目标行:707########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:710########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:731########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:737########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:742########################
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!
+", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+##################目标行:69########################
+CHAR *ShellGetInputBuf(ShellCB *shellCB)      //line 67
+{      //line 68
+    CmdKeyLink *cmdKey = shellCB->cmdKeyLink;      //line 69
+    CmdKeyLink *cmdNode = NULL;      //line 70
+      //line 71
+    KEY_LOCK(shellCB);      //line 72
+    if ((cmdKey == NULL) || LOS_ListEmpty(&cmdKey->list)) {      //line 73
+        KEY_UNLOCK(shellCB);      //line 74
+        return NULL;      //line 75
+    }      //line 76
+      //line 77
+    cmdNode = LOS_DL_LIST_ENTRY(cmdKey->list.pstNext, CmdKeyLink, list);      //line 78
+    LOS_ListDelete(&(cmdNode->list));      //line 79
+    KEY_UNLOCK(shellCB);      //line 80
+      //line 81
+    return cmdNode->cmdString;      //line 82
+}      //line 83
+
+##################目标行:72########################
+CHAR *ShellGetInputBuf(ShellCB *shellCB)      //line 67
+{      //line 68
+    CmdKeyLink *cmdKey = shellCB->cmdKeyLink;      //line 69
+    CmdKeyLink *cmdNode = NULL;      //line 70
+      //line 71
+    KEY_LOCK(shellCB);      //line 72
+    if ((cmdKey == NULL) || LOS_ListEmpty(&cmdKey->list)) {      //line 73
+        KEY_UNLOCK(shellCB);      //line 74
+        return NULL;      //line 75
+    }      //line 76
+      //line 77
+    cmdNode = LOS_DL_LIST_ENTRY(cmdKey->list.pstNext, CmdKeyLink, list);      //line 78
+    LOS_ListDelete(&(cmdNode->list));      //line 79
+    KEY_UNLOCK(shellCB);      //line 80
+      //line 81
+    return cmdNode->cmdString;      //line 82
+}      //line 83
+
+##################目标行:74########################
+CHAR *ShellGetInputBuf(ShellCB *shellCB)      //line 67
+{      //line 68
+    CmdKeyLink *cmdKey = shellCB->cmdKeyLink;      //line 69
+    CmdKeyLink *cmdNode = NULL;      //line 70
+      //line 71
+    KEY_LOCK(shellCB);      //line 72
+    if ((cmdKey == NULL) || LOS_ListEmpty(&cmdKey->list)) {      //line 73
+        KEY_UNLOCK(shellCB);      //line 74
+        return NULL;      //line 75
+    }      //line 76
+      //line 77
+    cmdNode = LOS_DL_LIST_ENTRY(cmdKey->list.pstNext, CmdKeyLink, list);      //line 78
+    LOS_ListDelete(&(cmdNode->list));      //line 79
+    KEY_UNLOCK(shellCB);      //line 80
+      //line 81
+    return cmdNode->cmdString;      //line 82
+}      //line 83
+
+##################目标行:113########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:45########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:57########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:58########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:75########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:84########################
+void sincosf(float x, float *sin, float *cos)      //line 27
+{      //line 28
+	double y;      //line 29
+	float_t s, c;      //line 30
+	uint32_t ix;      //line 31
+	unsigned n, sign;      //line 32
+      //line 33
+	GET_FLOAT_WORD(ix, x);      //line 34
+	sign = ix >> 31;      //line 35
+	ix &= 0x7fffffff;      //line 36
+      //line 37
+	/* |x| ~<= pi/4 */      //line 38
+	if (ix <= 0x3f490fda) {      //line 39
+		/* |x| < 2**-12 */      //line 40
+		if (ix < 0x39800000) {      //line 41
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 42
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 43
+			*sin = x;      //line 44
+			*cos = 1.0f;      //line 45
+			return;      //line 46
+		}      //line 47
+		*sin = __sindf(x);      //line 48
+		*cos = __cosdf(x);      //line 49
+		return;      //line 50
+	}      //line 51
+      //line 52
+	/* |x| ~<= 5*pi/4 */      //line 53
+	if (ix <= 0x407b53d1) {      //line 54
+		if (ix <= 0x4016cbe3) {  /* |x| ~<= 3pi/4 */      //line 55
+			if (sign) {      //line 56
+				*sin = -__cosdf(x + s1pio2);      //line 57
+				*cos = __sindf(x + s1pio2);      //line 58
+			} else {      //line 59
+				*sin = __cosdf(s1pio2 - x);      //line 60
+				*cos = __sindf(s1pio2 - x);      //line 61
+			}      //line 62
+			return;      //line 63
+		}      //line 64
+		/* -sin(x+c) is not correct if x+c could be 0: -0 vs +0 */      //line 65
+		*sin = -__sindf(sign ? x + s2pio2 : x - s2pio2);      //line 66
+		*cos = -__cosdf(sign ? x + s2pio2 : x - s2pio2);      //line 67
+		return;      //line 68
+	}      //line 69
+      //line 70
+	/* |x| ~<= 9*pi/4 */      //line 71
+	if (ix <= 0x40e231d5) {      //line 72
+		if (ix <= 0x40afeddf) {  /* |x| ~<= 7*pi/4 */      //line 73
+			if (sign) {      //line 74
+				*sin = __cosdf(x + s3pio2);      //line 75
+				*cos = -__sindf(x + s3pio2);      //line 76
+			} else {      //line 77
+				*sin = -__cosdf(x - s3pio2);      //line 78
+				*cos = __sindf(x - s3pio2);      //line 79
+			}      //line 80
+			return;      //line 81
+		}      //line 82
+		*sin = __sindf(sign ? x + s4pio2 : x - s4pio2);      //line 83
+		*cos = __cosdf(sign ? x + s4pio2 : x - s4pio2);      //line 84
+		return;      //line 85
+	}      //line 86
+      //line 87
+	/* sin(Inf or NaN) is NaN */      //line 88
+	if (ix >= 0x7f800000) {      //line 89
+		*sin = *cos = x - x;      //line 90
+		return;      //line 91
+	}      //line 92
+      //line 93
+	/* general argument reduction needed */      //line 94
+	n = __rem_pio2f(x, &y);      //line 95
+	s = __sindf(y);      //line 96
+	c = __cosdf(y);      //line 97
+	switch (n&3) {      //line 98
+	case 0:      //line 99
+		*sin = s;      //line 100
+		*cos = c;      //line 101
+		break;      //line 102
+	case 1:      //line 103
+		*sin = c;      //line 104
+		*cos = -s;      //line 105
+		break;      //line 106
+	case 2:      //line 107
+		*sin = -s;      //line 108
+		*cos = -c;      //line 109
+		break;      //line 110
+	case 3:      //line 111
+	default:      //line 112
+		*sin = -c;      //line 113
+		*cos = s;      //line 114
+		break;      //line 115
+	}      //line 116
+}      //line 117
+
+##################目标行:35########################
+void sincos(double x, double *sin, double *cos)      //line 16
+{      //line 17
+	double y[2], s, c;      //line 18
+	uint32_t ix;      //line 19
+	unsigned n;      //line 20
+      //line 21
+	GET_HIGH_WORD(ix, x);      //line 22
+	ix &= 0x7fffffff;      //line 23
+      //line 24
+	/* |x| ~< pi/4 */      //line 25
+	if (ix <= 0x3fe921fb) {      //line 26
+		/* if |x| < 2**-27 * sqrt(2) */      //line 27
+		if (ix < 0x3e46a09e) {      //line 28
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 29
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 30
+			*sin = x;      //line 31
+			*cos = 1.0;      //line 32
+			return;      //line 33
+		}      //line 34
+		*sin = __sin(x, 0.0, 0);      //line 35
+		*cos = __cos(x, 0.0);      //line 36
+		return;      //line 37
+	}      //line 38
+      //line 39
+	/* sincos(Inf or NaN) is NaN */      //line 40
+	if (ix >= 0x7ff00000) {      //line 41
+		*sin = *cos = x - x;      //line 42
+		return;      //line 43
+	}      //line 44
+      //line 45
+	/* argument reduction needed */      //line 46
+	n = __rem_pio2(x, y);      //line 47
+	s = __sin(y[0], y[1], 1);      //line 48
+	c = __cos(y[0], y[1]);      //line 49
+	switch (n&3) {      //line 50
+	case 0:      //line 51
+		*sin = s;      //line 52
+		*cos = c;      //line 53
+		break;      //line 54
+	case 1:      //line 55
+		*sin = c;      //line 56
+		*cos = -s;      //line 57
+		break;      //line 58
+	case 2:      //line 59
+		*sin = -s;      //line 60
+		*cos = -c;      //line 61
+		break;      //line 62
+	case 3:      //line 63
+	default:      //line 64
+		*sin = -c;      //line 65
+		*cos = s;      //line 66
+		break;      //line 67
+	}      //line 68
+}      //line 69
+
+##################目标行:36########################
+void sincos(double x, double *sin, double *cos)      //line 16
+{      //line 17
+	double y[2], s, c;      //line 18
+	uint32_t ix;      //line 19
+	unsigned n;      //line 20
+      //line 21
+	GET_HIGH_WORD(ix, x);      //line 22
+	ix &= 0x7fffffff;      //line 23
+      //line 24
+	/* |x| ~< pi/4 */      //line 25
+	if (ix <= 0x3fe921fb) {      //line 26
+		/* if |x| < 2**-27 * sqrt(2) */      //line 27
+		if (ix < 0x3e46a09e) {      //line 28
+			/* raise inexact if x!=0 and underflow if subnormal */      //line 29
+			FORCE_EVAL(ix < 0x00100000 ? x/0x1p120f : x+0x1p120f);      //line 30
+			*sin = x;      //line 31
+			*cos = 1.0;      //line 32
+			return;      //line 33
+		}      //line 34
+		*sin = __sin(x, 0.0, 0);      //line 35
+		*cos = __cos(x, 0.0);      //line 36
+		return;      //line 37
+	}      //line 38
+      //line 39
+	/* sincos(Inf or NaN) is NaN */      //line 40
+	if (ix >= 0x7ff00000) {      //line 41
+		*sin = *cos = x - x;      //line 42
+		return;      //line 43
+	}      //line 44
+      //line 45
+	/* argument reduction needed */      //line 46
+	n = __rem_pio2(x, y);      //line 47
+	s = __sin(y[0], y[1], 1);      //line 48
+	c = __cos(y[0], y[1]);      //line 49
+	switch (n&3) {      //line 50
+	case 0:      //line 51
+		*sin = s;      //line 52
+		*cos = c;      //line 53
+		break;      //line 54
+	case 1:      //line 55
+		*sin = c;      //line 56
+		*cos = -s;      //line 57
+		break;      //line 58
+	case 2:      //line 59
+		*sin = -s;      //line 60
+		*cos = -c;      //line 61
+		break;      //line 62
+	case 3:      //line 63
+	default:      //line 64
+		*sin = -c;      //line 65
+		*cos = s;      //line 66
+		break;      //line 67
+	}      //line 68
+}      //line 69
+
+##################目标行:15########################
+size_t strcspn(const char *s, const char *c)      //line 6
+{      //line 7
+	const char *a = s;      //line 8
+	size_t byteset[32/sizeof(size_t)];      //line 9
+      //line 10
+	if (!c[0] || !c[1]) return __strchrnul(s, *c)-a;      //line 11
+      //line 12
+	memset(byteset, 0, sizeof byteset);      //line 13
+	for (; *c && BITOP(byteset, *(unsigned char *)c, |=); c++);      //line 14
+	for (; *s && !BITOP(byteset, *(unsigned char *)s, &); s++);      //line 15
+	return s-a;      //line 16
+}      //line 17
+
+##################目标行:176########################
+const char *__strftime_fmt_1(char (*s)[100], size_t *l, int f, const struct tm *tm, locale_t loc, int pad)      //line 48
+{      //line 49
+	nl_item item;      //line 50
+	long long val;      //line 51
+	const char *fmt = "-";      //line 52
+	int width = 2, def_pad = '0';      //line 53
+      //line 54
+	switch (f) {      //line 55
+	case 'a':      //line 56
+		if (tm->tm_wday > 6U) goto string;      //line 57
+		item = ABDAY_1 + tm->tm_wday;      //line 58
+		goto nl_strcat;      //line 59
+	case 'A':      //line 60
+		if (tm->tm_wday > 6U) goto string;      //line 61
+		item = DAY_1 + tm->tm_wday;      //line 62
+		goto nl_strcat;      //line 63
+	case 'h':      //line 64
+	case 'b':      //line 65
+		if (tm->tm_mon > 11U) goto string;      //line 66
+		item = ABMON_1 + tm->tm_mon;      //line 67
+		goto nl_strcat;      //line 68
+	case 'B':      //line 69
+		if (tm->tm_mon > 11U) goto string;      //line 70
+		item = MON_1 + tm->tm_mon;      //line 71
+		goto nl_strcat;      //line 72
+	case 'c':      //line 73
+		item = D_T_FMT;      //line 74
+		goto nl_strftime;      //line 75
+	case 'C':      //line 76
+		val = (1900LL+tm->tm_year) / 100;      //line 77
+		goto number;      //line 78
+	case 'e':      //line 79
+		def_pad = '_';      //line 80
+	case 'd':      //line 81
+		val = tm->tm_mday;      //line 82
+		goto number;      //line 83
+	case 'D':      //line 84
+		fmt = "%m/%d/%y";      //line 85
+		goto recu_strftime;      //line 86
+	case 'F':      //line 87
+		fmt = "%Y-%m-%d";      //line 88
+		goto recu_strftime;      //line 89
+	case 'g':      //line 90
+	case 'G':      //line 91
+		val = tm->tm_year + 1900LL;      //line 92
+		if (tm->tm_yday < 3 && week_num(tm) != 1) val--;      //line 93
+		else if (tm->tm_yday > 360 && week_num(tm) == 1) val++;      //line 94
+		if (f=='g') val %= 100;      //line 95
+		else width = 4;      //line 96
+		goto number;      //line 97
+	case 'k':      //line 98
+	case 'H':      //line 99
+		val = tm->tm_hour;      //line 100
+		if (f=='k') pad = '_';      //line 101
+		goto number;      //line 102
+	case 'l':      //line 103
+	case 'I':      //line 104
+		val = tm->tm_hour;      //line 105
+		if (!val) val = 12;      //line 106
+		else if (val > 12) val -= 12;      //line 107
+		if (f=='l') pad = '_';      //line 108
+		goto number;      //line 109
+	case 'j':      //line 110
+		val = tm->tm_yday+1;      //line 111
+		width = 3;      //line 112
+		goto number;      //line 113
+	case 'm':      //line 114
+		val = tm->tm_mon+1;      //line 115
+		goto number;      //line 116
+	case 'M':      //line 117
+		val = tm->tm_min;      //line 118
+		goto number;      //line 119
+	case 'n':      //line 120
+		*l = 1;      //line 121
+		return "
+";      //line 122
+	case 'P':      //line 123
+	case 'p':      //line 124
+		item = tm->tm_hour >= 12 ? PM_STR : AM_STR;      //line 125
+		goto nl_strcat;      //line 126
+	case 'r':      //line 127
+		item = T_FMT_AMPM;      //line 128
+		goto nl_strftime;      //line 129
+	case 'R':      //line 130
+		fmt = "%H:%M";      //line 131
+		goto recu_strftime;      //line 132
+	case 's':      //line 133
+		val = __tm_to_secs(tm) - tm->__tm_gmtoff;      //line 134
+		width = 1;      //line 135
+		goto number;      //line 136
+	case 'S':      //line 137
+		val = tm->tm_sec;      //line 138
+		goto number;      //line 139
+	case 't':      //line 140
+		*l = 1;      //line 141
+		return "\t";      //line 142
+	case 'T':      //line 143
+		fmt = "%H:%M:%S";      //line 144
+		goto recu_strftime;      //line 145
+	case 'u':      //line 146
+		val = tm->tm_wday ? tm->tm_wday : 7;      //line 147
+		width = 1;      //line 148
+		goto number;      //line 149
+	case 'U':      //line 150
+		val = (tm->tm_yday + 7U - tm->tm_wday) / 7;      //line 151
+		goto number;      //line 152
+	case 'W':      //line 153
+		val = (tm->tm_yday + 7U - (tm->tm_wday+6U)%7) / 7;      //line 154
+		goto number;      //line 155
+	case 'V':      //line 156
+		val = week_num(tm);      //line 157
+		goto number;      //line 158
+	case 'w':      //line 159
+		val = tm->tm_wday;      //line 160
+		width = 1;      //line 161
+		goto number;      //line 162
+	case 'x':      //line 163
+		item = D_FMT;      //line 164
+		goto nl_strftime;      //line 165
+	case 'X':      //line 166
+		item = T_FMT;      //line 167
+		goto nl_strftime;      //line 168
+	case 'y':      //line 169
+		val = (tm->tm_year + 1900LL) % 100;      //line 170
+		if (val < 0) val = -val;      //line 171
+		goto number;      //line 172
+	case 'Y':      //line 173
+		val = tm->tm_year + 1900LL;      //line 174
+		if (val >= 10000) {      //line 175
+			*l = snprintf(*s, sizeof *s, "+%lld", val);      //line 176
+			return *s;      //line 177
+		}      //line 178
+		width = 4;      //line 179
+		goto number;      //line 180
+#ifndef __LITEOS__      //line 181
+	case 'z':      //line 182
+		if (tm->tm_isdst < 0) {      //line 183
+			*l = 0;      //line 184
+			return "";      //line 185
+		}      //line 186
+		*l = snprintf(*s, sizeof *s, "%+.4ld",      //line 187
+			tm->__tm_gmtoff/3600*100 + tm->__tm_gmtoff%3600/60);      //line 188
+		return *s;      //line 189
+	case 'Z':      //line 190
+		if (tm->tm_isdst < 0) {      //line 191
+			*l = 0;      //line 192
+			return "";      //line 193
+		}      //line 194
+		fmt = __tm_to_tzname(tm);      //line 195
+		goto string;      //line 196
+#endif      //line 197
+	case '%':      //line 198
+		*l = 1;      //line 199
+		return "%";      //line 200
+	default:      //line 201
+		return 0;      //line 202
+	}      //line 203
+number:      //line 204
+	switch (pad ? pad : def_pad) {      //line 205
+	case '-': *l = snprintf(*s, sizeof *s, "%lld", val); break;      //line 206
+	case '_': *l = snprintf(*s, sizeof *s, "%*lld", width, val); break;      //line 207
+	case '0':      //line 208
+	default:  *l = snprintf(*s, sizeof *s, "%0*lld", width, val); break;      //line 209
+	}      //line 210
+	return *s;      //line 211
+nl_strcat:      //line 212
+	fmt = __nl_langinfo_l(item, loc);      //line 213
+string:      //line 214
+	*l = strlen(fmt);      //line 215
+	if (f=='P') {      //line 216
+		static char ampm[2][3] = {"am", "pm"};      //line 217
+		if (!strncmp(fmt, "AM", 2)) return ampm[0];      //line 218
+		else if (!strncmp(fmt, "PM", 2)) return ampm[1];      //line 219
+	}      //line 220
+	return fmt;      //line 221
+nl_strftime:      //line 222
+	fmt = __nl_langinfo_l(item, loc);      //line 223
+recu_strftime:      //line 224
+	*l = __strftime_l(*s, sizeof *s, fmt, tm, loc);      //line 225
+	if (!*l) return 0;      //line 226
+	return *s;      //line 227
+}      //line 228
+
+##################目标行:177########################
+const char *__strftime_fmt_1(char (*s)[100], size_t *l, int f, const struct tm *tm, locale_t loc, int pad)      //line 48
+{      //line 49
+	nl_item item;      //line 50
+	long long val;      //line 51
+	const char *fmt = "-";      //line 52
+	int width = 2, def_pad = '0';      //line 53
+      //line 54
+	switch (f) {      //line 55
+	case 'a':      //line 56
+		if (tm->tm_wday > 6U) goto string;      //line 57
+		item = ABDAY_1 + tm->tm_wday;      //line 58
+		goto nl_strcat;      //line 59
+	case 'A':      //line 60
+		if (tm->tm_wday > 6U) goto string;      //line 61
+		item = DAY_1 + tm->tm_wday;      //line 62
+		goto nl_strcat;      //line 63
+	case 'h':      //line 64
+	case 'b':      //line 65
+		if (tm->tm_mon > 11U) goto string;      //line 66
+		item = ABMON_1 + tm->tm_mon;      //line 67
+		goto nl_strcat;      //line 68
+	case 'B':      //line 69
+		if (tm->tm_mon > 11U) goto string;      //line 70
+		item = MON_1 + tm->tm_mon;      //line 71
+		goto nl_strcat;      //line 72
+	case 'c':      //line 73
+		item = D_T_FMT;      //line 74
+		goto nl_strftime;      //line 75
+	case 'C':      //line 76
+		val = (1900LL+tm->tm_year) / 100;      //line 77
+		goto number;      //line 78
+	case 'e':      //line 79
+		def_pad = '_';      //line 80
+	case 'd':      //line 81
+		val = tm->tm_mday;      //line 82
+		goto number;      //line 83
+	case 'D':      //line 84
+		fmt = "%m/%d/%y";      //line 85
+		goto recu_strftime;      //line 86
+	case 'F':      //line 87
+		fmt = "%Y-%m-%d";      //line 88
+		goto recu_strftime;      //line 89
+	case 'g':      //line 90
+	case 'G':      //line 91
+		val = tm->tm_year + 1900LL;      //line 92
+		if (tm->tm_yday < 3 && week_num(tm) != 1) val--;      //line 93
+		else if (tm->tm_yday > 360 && week_num(tm) == 1) val++;      //line 94
+		if (f=='g') val %= 100;      //line 95
+		else width = 4;      //line 96
+		goto number;      //line 97
+	case 'k':      //line 98
+	case 'H':      //line 99
+		val = tm->tm_hour;      //line 100
+		if (f=='k') pad = '_';      //line 101
+		goto number;      //line 102
+	case 'l':      //line 103
+	case 'I':      //line 104
+		val = tm->tm_hour;      //line 105
+		if (!val) val = 12;      //line 106
+		else if (val > 12) val -= 12;      //line 107
+		if (f=='l') pad = '_';      //line 108
+		goto number;      //line 109
+	case 'j':      //line 110
+		val = tm->tm_yday+1;      //line 111
+		width = 3;      //line 112
+		goto number;      //line 113
+	case 'm':      //line 114
+		val = tm->tm_mon+1;      //line 115
+		goto number;      //line 116
+	case 'M':      //line 117
+		val = tm->tm_min;      //line 118
+		goto number;      //line 119
+	case 'n':      //line 120
+		*l = 1;      //line 121
+		return "
+";      //line 122
+	case 'P':      //line 123
+	case 'p':      //line 124
+		item = tm->tm_hour >= 12 ? PM_STR : AM_STR;      //line 125
+		goto nl_strcat;      //line 126
+	case 'r':      //line 127
+		item = T_FMT_AMPM;      //line 128
+		goto nl_strftime;      //line 129
+	case 'R':      //line 130
+		fmt = "%H:%M";      //line 131
+		goto recu_strftime;      //line 132
+	case 's':      //line 133
+		val = __tm_to_secs(tm) - tm->__tm_gmtoff;      //line 134
+		width = 1;      //line 135
+		goto number;      //line 136
+	case 'S':      //line 137
+		val = tm->tm_sec;      //line 138
+		goto number;      //line 139
+	case 't':      //line 140
+		*l = 1;      //line 141
+		return "\t";      //line 142
+	case 'T':      //line 143
+		fmt = "%H:%M:%S";      //line 144
+		goto recu_strftime;      //line 145
+	case 'u':      //line 146
+		val = tm->tm_wday ? tm->tm_wday : 7;      //line 147
+		width = 1;      //line 148
+		goto number;      //line 149
+	case 'U':      //line 150
+		val = (tm->tm_yday + 7U - tm->tm_wday) / 7;      //line 151
+		goto number;      //line 152
+	case 'W':      //line 153
+		val = (tm->tm_yday + 7U - (tm->tm_wday+6U)%7) / 7;      //line 154
+		goto number;      //line 155
+	case 'V':      //line 156
+		val = week_num(tm);      //line 157
+		goto number;      //line 158
+	case 'w':      //line 159
+		val = tm->tm_wday;      //line 160
+		width = 1;      //line 161
+		goto number;      //line 162
+	case 'x':      //line 163
+		item = D_FMT;      //line 164
+		goto nl_strftime;      //line 165
+	case 'X':      //line 166
+		item = T_FMT;      //line 167
+		goto nl_strftime;      //line 168
+	case 'y':      //line 169
+		val = (tm->tm_year + 1900LL) % 100;      //line 170
+		if (val < 0) val = -val;      //line 171
+		goto number;      //line 172
+	case 'Y':      //line 173
+		val = tm->tm_year + 1900LL;      //line 174
+		if (val >= 10000) {      //line 175
+			*l = snprintf(*s, sizeof *s, "+%lld", val);      //line 176
+			return *s;      //line 177
+		}      //line 178
+		width = 4;      //line 179
+		goto number;      //line 180
+#ifndef __LITEOS__      //line 181
+	case 'z':      //line 182
+		if (tm->tm_isdst < 0) {      //line 183
+			*l = 0;      //line 184
+			return "";      //line 185
+		}      //line 186
+		*l = snprintf(*s, sizeof *s, "%+.4ld",      //line 187
+			tm->__tm_gmtoff/3600*100 + tm->__tm_gmtoff%3600/60);      //line 188
+		return *s;      //line 189
+	case 'Z':      //line 190
+		if (tm->tm_isdst < 0) {      //line 191
+			*l = 0;      //line 192
+			return "";      //line 193
+		}      //line 194
+		fmt = __tm_to_tzname(tm);      //line 195
+		goto string;      //line 196
+#endif      //line 197
+	case '%':      //line 198
+		*l = 1;      //line 199
+		return "%";      //line 200
+	default:      //line 201
+		return 0;      //line 202
+	}      //line 203
+number:      //line 204
+	switch (pad ? pad : def_pad) {      //line 205
+	case '-': *l = snprintf(*s, sizeof *s, "%lld", val); break;      //line 206
+	case '_': *l = snprintf(*s, sizeof *s, "%*lld", width, val); break;      //line 207
+	case '0':      //line 208
+	default:  *l = snprintf(*s, sizeof *s, "%0*lld", width, val); break;      //line 209
+	}      //line 210
+	return *s;      //line 211
+nl_strcat:      //line 212
+	fmt = __nl_langinfo_l(item, loc);      //line 213
+string:      //line 214
+	*l = strlen(fmt);      //line 215
+	if (f=='P') {      //line 216
+		static char ampm[2][3] = {"am", "pm"};      //line 217
+		if (!strncmp(fmt, "AM", 2)) return ampm[0];      //line 218
+		else if (!strncmp(fmt, "PM", 2)) return ampm[1];      //line 219
+	}      //line 220
+	return fmt;      //line 221
+nl_strftime:      //line 222
+	fmt = __nl_langinfo_l(item, loc);      //line 223
+recu_strftime:      //line 224
+	*l = __strftime_l(*s, sizeof *s, fmt, tm, loc);      //line 225
+	if (!*l) return 0;      //line 226
+	return *s;      //line 227
+}      //line 228
+
+##################目标行:209########################
+const char *__strftime_fmt_1(char (*s)[100], size_t *l, int f, const struct tm *tm, locale_t loc, int pad)      //line 48
+{      //line 49
+	nl_item item;      //line 50
+	long long val;      //line 51
+	const char *fmt = "-";      //line 52
+	int width = 2, def_pad = '0';      //line 53
+      //line 54
+	switch (f) {      //line 55
+	case 'a':      //line 56
+		if (tm->tm_wday > 6U) goto string;      //line 57
+		item = ABDAY_1 + tm->tm_wday;      //line 58
+		goto nl_strcat;      //line 59
+	case 'A':      //line 60
+		if (tm->tm_wday > 6U) goto string;      //line 61
+		item = DAY_1 + tm->tm_wday;      //line 62
+		goto nl_strcat;      //line 63
+	case 'h':      //line 64
+	case 'b':      //line 65
+		if (tm->tm_mon > 11U) goto string;      //line 66
+		item = ABMON_1 + tm->tm_mon;      //line 67
+		goto nl_strcat;      //line 68
+	case 'B':      //line 69
+		if (tm->tm_mon > 11U) goto string;      //line 70
+		item = MON_1 + tm->tm_mon;      //line 71
+		goto nl_strcat;      //line 72
+	case 'c':      //line 73
+		item = D_T_FMT;      //line 74
+		goto nl_strftime;      //line 75
+	case 'C':      //line 76
+		val = (1900LL+tm->tm_year) / 100;      //line 77
+		goto number;      //line 78
+	case 'e':      //line 79
+		def_pad = '_';      //line 80
+	case 'd':      //line 81
+		val = tm->tm_mday;      //line 82
+		goto number;      //line 83
+	case 'D':      //line 84
+		fmt = "%m/%d/%y";      //line 85
+		goto recu_strftime;      //line 86
+	case 'F':      //line 87
+		fmt = "%Y-%m-%d";      //line 88
+		goto recu_strftime;      //line 89
+	case 'g':      //line 90
+	case 'G':      //line 91
+		val = tm->tm_year + 1900LL;      //line 92
+		if (tm->tm_yday < 3 && week_num(tm) != 1) val--;      //line 93
+		else if (tm->tm_yday > 360 && week_num(tm) == 1) val++;      //line 94
+		if (f=='g') val %= 100;      //line 95
+		else width = 4;      //line 96
+		goto number;      //line 97
+	case 'k':      //line 98
+	case 'H':      //line 99
+		val = tm->tm_hour;      //line 100
+		if (f=='k') pad = '_';      //line 101
+		goto number;      //line 102
+	case 'l':      //line 103
+	case 'I':      //line 104
+		val = tm->tm_hour;      //line 105
+		if (!val) val = 12;      //line 106
+		else if (val > 12) val -= 12;      //line 107
+		if (f=='l') pad = '_';      //line 108
+		goto number;      //line 109
+	case 'j':      //line 110
+		val = tm->tm_yday+1;      //line 111
+		width = 3;      //line 112
+		goto number;      //line 113
+	case 'm':      //line 114
+		val = tm->tm_mon+1;      //line 115
+		goto number;      //line 116
+	case 'M':      //line 117
+		val = tm->tm_min;      //line 118
+		goto number;      //line 119
+	case 'n':      //line 120
+		*l = 1;      //line 121
+		return "
+";      //line 122
+	case 'P':      //line 123
+	case 'p':      //line 124
+		item = tm->tm_hour >= 12 ? PM_STR : AM_STR;      //line 125
+		goto nl_strcat;      //line 126
+	case 'r':      //line 127
+		item = T_FMT_AMPM;      //line 128
+		goto nl_strftime;      //line 129
+	case 'R':      //line 130
+		fmt = "%H:%M";      //line 131
+		goto recu_strftime;      //line 132
+	case 's':      //line 133
+		val = __tm_to_secs(tm) - tm->__tm_gmtoff;      //line 134
+		width = 1;      //line 135
+		goto number;      //line 136
+	case 'S':      //line 137
+		val = tm->tm_sec;      //line 138
+		goto number;      //line 139
+	case 't':      //line 140
+		*l = 1;      //line 141
+		return "\t";      //line 142
+	case 'T':      //line 143
+		fmt = "%H:%M:%S";      //line 144
+		goto recu_strftime;      //line 145
+	case 'u':      //line 146
+		val = tm->tm_wday ? tm->tm_wday : 7;      //line 147
+		width = 1;      //line 148
+		goto number;      //line 149
+	case 'U':      //line 150
+		val = (tm->tm_yday + 7U - tm->tm_wday) / 7;      //line 151
+		goto number;      //line 152
+	case 'W':      //line 153
+		val = (tm->tm_yday + 7U - (tm->tm_wday+6U)%7) / 7;      //line 154
+		goto number;      //line 155
+	case 'V':      //line 156
+		val = week_num(tm);      //line 157
+		goto number;      //line 158
+	case 'w':      //line 159
+		val = tm->tm_wday;      //line 160
+		width = 1;      //line 161
+		goto number;      //line 162
+	case 'x':      //line 163
+		item = D_FMT;      //line 164
+		goto nl_strftime;      //line 165
+	case 'X':      //line 166
+		item = T_FMT;      //line 167
+		goto nl_strftime;      //line 168
+	case 'y':      //line 169
+		val = (tm->tm_year + 1900LL) % 100;      //line 170
+		if (val < 0) val = -val;      //line 171
+		goto number;      //line 172
+	case 'Y':      //line 173
+		val = tm->tm_year + 1900LL;      //line 174
+		if (val >= 10000) {      //line 175
+			*l = snprintf(*s, sizeof *s, "+%lld", val);      //line 176
+			return *s;      //line 177
+		}      //line 178
+		width = 4;      //line 179
+		goto number;      //line 180
+#ifndef __LITEOS__      //line 181
+	case 'z':      //line 182
+		if (tm->tm_isdst < 0) {      //line 183
+			*l = 0;      //line 184
+			return "";      //line 185
+		}      //line 186
+		*l = snprintf(*s, sizeof *s, "%+.4ld",      //line 187
+			tm->__tm_gmtoff/3600*100 + tm->__tm_gmtoff%3600/60);      //line 188
+		return *s;      //line 189
+	case 'Z':      //line 190
+		if (tm->tm_isdst < 0) {      //line 191
+			*l = 0;      //line 192
+			return "";      //line 193
+		}      //line 194
+		fmt = __tm_to_tzname(tm);      //line 195
+		goto string;      //line 196
+#endif      //line 197
+	case '%':      //line 198
+		*l = 1;      //line 199
+		return "%";      //line 200
+	default:      //line 201
+		return 0;      //line 202
+	}      //line 203
+number:      //line 204
+	switch (pad ? pad : def_pad) {      //line 205
+	case '-': *l = snprintf(*s, sizeof *s, "%lld", val); break;      //line 206
+	case '_': *l = snprintf(*s, sizeof *s, "%*lld", width, val); break;      //line 207
+	case '0':      //line 208
+	default:  *l = snprintf(*s, sizeof *s, "%0*lld", width, val); break;      //line 209
+	}      //line 210
+	return *s;      //line 211
+nl_strcat:      //line 212
+	fmt = __nl_langinfo_l(item, loc);      //line 213
+string:      //line 214
+	*l = strlen(fmt);      //line 215
+	if (f=='P') {      //line 216
+		static char ampm[2][3] = {"am", "pm"};      //line 217
+		if (!strncmp(fmt, "AM", 2)) return ampm[0];      //line 218
+		else if (!strncmp(fmt, "PM", 2)) return ampm[1];      //line 219
+	}      //line 220
+	return fmt;      //line 221
+nl_strftime:      //line 222
+	fmt = __nl_langinfo_l(item, loc);      //line 223
+recu_strftime:      //line 224
+	*l = __strftime_l(*s, sizeof *s, fmt, tm, loc);      //line 225
+	if (!*l) return 0;      //line 226
+	return *s;      //line 227
+}      //line 228
+
+##################目标行:225########################
+const char *__strftime_fmt_1(char (*s)[100], size_t *l, int f, const struct tm *tm, locale_t loc, int pad)      //line 48
+{      //line 49
+	nl_item item;      //line 50
+	long long val;      //line 51
+	const char *fmt = "-";      //line 52
+	int width = 2, def_pad = '0';      //line 53
+      //line 54
+	switch (f) {      //line 55
+	case 'a':      //line 56
+		if (tm->tm_wday > 6U) goto string;      //line 57
+		item = ABDAY_1 + tm->tm_wday;      //line 58
+		goto nl_strcat;      //line 59
+	case 'A':      //line 60
+		if (tm->tm_wday > 6U) goto string;      //line 61
+		item = DAY_1 + tm->tm_wday;      //line 62
+		goto nl_strcat;      //line 63
+	case 'h':      //line 64
+	case 'b':      //line 65
+		if (tm->tm_mon > 11U) goto string;      //line 66
+		item = ABMON_1 + tm->tm_mon;      //line 67
+		goto nl_strcat;      //line 68
+	case 'B':      //line 69
+		if (tm->tm_mon > 11U) goto string;      //line 70
+		item = MON_1 + tm->tm_mon;      //line 71
+		goto nl_strcat;      //line 72
+	case 'c':      //line 73
+		item = D_T_FMT;      //line 74
+		goto nl_strftime;      //line 75
+	case 'C':      //line 76
+		val = (1900LL+tm->tm_year) / 100;      //line 77
+		goto number;      //line 78
+	case 'e':      //line 79
+		def_pad = '_';      //line 80
+	case 'd':      //line 81
+		val = tm->tm_mday;      //line 82
+		goto number;      //line 83
+	case 'D':      //line 84
+		fmt = "%m/%d/%y";      //line 85
+		goto recu_strftime;      //line 86
+	case 'F':      //line 87
+		fmt = "%Y-%m-%d";      //line 88
+		goto recu_strftime;      //line 89
+	case 'g':      //line 90
+	case 'G':      //line 91
+		val = tm->tm_year + 1900LL;      //line 92
+		if (tm->tm_yday < 3 && week_num(tm) != 1) val--;      //line 93
+		else if (tm->tm_yday > 360 && week_num(tm) == 1) val++;      //line 94
+		if (f=='g') val %= 100;      //line 95
+		else width = 4;      //line 96
+		goto number;      //line 97
+	case 'k':      //line 98
+	case 'H':      //line 99
+		val = tm->tm_hour;      //line 100
+		if (f=='k') pad = '_';      //line 101
+		goto number;      //line 102
+	case 'l':      //line 103
+	case 'I':      //line 104
+		val = tm->tm_hour;      //line 105
+		if (!val) val = 12;      //line 106
+		else if (val > 12) val -= 12;      //line 107
+		if (f=='l') pad = '_';      //line 108
+		goto number;      //line 109
+	case 'j':      //line 110
+		val = tm->tm_yday+1;      //line 111
+		width = 3;      //line 112
+		goto number;      //line 113
+	case 'm':      //line 114
+		val = tm->tm_mon+1;      //line 115
+		goto number;      //line 116
+	case 'M':      //line 117
+		val = tm->tm_min;      //line 118
+		goto number;      //line 119
+	case 'n':      //line 120
+		*l = 1;      //line 121
+		return "
+";      //line 122
+	case 'P':      //line 123
+	case 'p':      //line 124
+		item = tm->tm_hour >= 12 ? PM_STR : AM_STR;      //line 125
+		goto nl_strcat;      //line 126
+	case 'r':      //line 127
+		item = T_FMT_AMPM;      //line 128
+		goto nl_strftime;      //line 129
+	case 'R':      //line 130
+		fmt = "%H:%M";      //line 131
+		goto recu_strftime;      //line 132
+	case 's':      //line 133
+		val = __tm_to_secs(tm) - tm->__tm_gmtoff;      //line 134
+		width = 1;      //line 135
+		goto number;      //line 136
+	case 'S':      //line 137
+		val = tm->tm_sec;      //line 138
+		goto number;      //line 139
+	case 't':      //line 140
+		*l = 1;      //line 141
+		return "\t";      //line 142
+	case 'T':      //line 143
+		fmt = "%H:%M:%S";      //line 144
+		goto recu_strftime;      //line 145
+	case 'u':      //line 146
+		val = tm->tm_wday ? tm->tm_wday : 7;      //line 147
+		width = 1;      //line 148
+		goto number;      //line 149
+	case 'U':      //line 150
+		val = (tm->tm_yday + 7U - tm->tm_wday) / 7;      //line 151
+		goto number;      //line 152
+	case 'W':      //line 153
+		val = (tm->tm_yday + 7U - (tm->tm_wday+6U)%7) / 7;      //line 154
+		goto number;      //line 155
+	case 'V':      //line 156
+		val = week_num(tm);      //line 157
+		goto number;      //line 158
+	case 'w':      //line 159
+		val = tm->tm_wday;      //line 160
+		width = 1;      //line 161
+		goto number;      //line 162
+	case 'x':      //line 163
+		item = D_FMT;      //line 164
+		goto nl_strftime;      //line 165
+	case 'X':      //line 166
+		item = T_FMT;      //line 167
+		goto nl_strftime;      //line 168
+	case 'y':      //line 169
+		val = (tm->tm_year + 1900LL) % 100;      //line 170
+		if (val < 0) val = -val;      //line 171
+		goto number;      //line 172
+	case 'Y':      //line 173
+		val = tm->tm_year + 1900LL;      //line 174
+		if (val >= 10000) {      //line 175
+			*l = snprintf(*s, sizeof *s, "+%lld", val);      //line 176
+			return *s;      //line 177
+		}      //line 178
+		width = 4;      //line 179
+		goto number;      //line 180
+#ifndef __LITEOS__      //line 181
+	case 'z':      //line 182
+		if (tm->tm_isdst < 0) {      //line 183
+			*l = 0;      //line 184
+			return "";      //line 185
+		}      //line 186
+		*l = snprintf(*s, sizeof *s, "%+.4ld",      //line 187
+			tm->__tm_gmtoff/3600*100 + tm->__tm_gmtoff%3600/60);      //line 188
+		return *s;      //line 189
+	case 'Z':      //line 190
+		if (tm->tm_isdst < 0) {      //line 191
+			*l = 0;      //line 192
+			return "";      //line 193
+		}      //line 194
+		fmt = __tm_to_tzname(tm);      //line 195
+		goto string;      //line 196
+#endif      //line 197
+	case '%':      //line 198
+		*l = 1;      //line 199
+		return "%";      //line 200
+	default:      //line 201
+		return 0;      //line 202
+	}      //line 203
+number:      //line 204
+	switch (pad ? pad : def_pad) {      //line 205
+	case '-': *l = snprintf(*s, sizeof *s, "%lld", val); break;      //line 206
+	case '_': *l = snprintf(*s, sizeof *s, "%*lld", width, val); break;      //line 207
+	case '0':      //line 208
+	default:  *l = snprintf(*s, sizeof *s, "%0*lld", width, val); break;      //line 209
+	}      //line 210
+	return *s;      //line 211
+nl_strcat:      //line 212
+	fmt = __nl_langinfo_l(item, loc);      //line 213
+string:      //line 214
+	*l = strlen(fmt);      //line 215
+	if (f=='P') {      //line 216
+		static char ampm[2][3] = {"am", "pm"};      //line 217
+		if (!strncmp(fmt, "AM", 2)) return ampm[0];      //line 218
+		else if (!strncmp(fmt, "PM", 2)) return ampm[1];      //line 219
+	}      //line 220
+	return fmt;      //line 221
+nl_strftime:      //line 222
+	fmt = __nl_langinfo_l(item, loc);      //line 223
+recu_strftime:      //line 224
+	*l = __strftime_l(*s, sizeof *s, fmt, tm, loc);      //line 225
+	if (!*l) return 0;      //line 226
+	return *s;      //line 227
+}      //line 228
+
+##################目标行:227########################
+const char *__strftime_fmt_1(char (*s)[100], size_t *l, int f, const struct tm *tm, locale_t loc, int pad)      //line 48
+{      //line 49
+	nl_item item;      //line 50
+	long long val;      //line 51
+	const char *fmt = "-";      //line 52
+	int width = 2, def_pad = '0';      //line 53
+      //line 54
+	switch (f) {      //line 55
+	case 'a':      //line 56
+		if (tm->tm_wday > 6U) goto string;      //line 57
+		item = ABDAY_1 + tm->tm_wday;      //line 58
+		goto nl_strcat;      //line 59
+	case 'A':      //line 60
+		if (tm->tm_wday > 6U) goto string;      //line 61
+		item = DAY_1 + tm->tm_wday;      //line 62
+		goto nl_strcat;      //line 63
+	case 'h':      //line 64
+	case 'b':      //line 65
+		if (tm->tm_mon > 11U) goto string;      //line 66
+		item = ABMON_1 + tm->tm_mon;      //line 67
+		goto nl_strcat;      //line 68
+	case 'B':      //line 69
+		if (tm->tm_mon > 11U) goto string;      //line 70
+		item = MON_1 + tm->tm_mon;      //line 71
+		goto nl_strcat;      //line 72
+	case 'c':      //line 73
+		item = D_T_FMT;      //line 74
+		goto nl_strftime;      //line 75
+	case 'C':      //line 76
+		val = (1900LL+tm->tm_year) / 100;      //line 77
+		goto number;      //line 78
+	case 'e':      //line 79
+		def_pad = '_';      //line 80
+	case 'd':      //line 81
+		val = tm->tm_mday;      //line 82
+		goto number;      //line 83
+	case 'D':      //line 84
+		fmt = "%m/%d/%y";      //line 85
+		goto recu_strftime;      //line 86
+	case 'F':      //line 87
+		fmt = "%Y-%m-%d";      //line 88
+		goto recu_strftime;      //line 89
+	case 'g':      //line 90
+	case 'G':      //line 91
+		val = tm->tm_year + 1900LL;      //line 92
+		if (tm->tm_yday < 3 && week_num(tm) != 1) val--;      //line 93
+		else if (tm->tm_yday > 360 && week_num(tm) == 1) val++;      //line 94
+		if (f=='g') val %= 100;      //line 95
+		else width = 4;      //line 96
+		goto number;      //line 97
+	case 'k':      //line 98
+	case 'H':      //line 99
+		val = tm->tm_hour;      //line 100
+		if (f=='k') pad = '_';      //line 101
+		goto number;      //line 102
+	case 'l':      //line 103
+	case 'I':      //line 104
+		val = tm->tm_hour;      //line 105
+		if (!val) val = 12;      //line 106
+		else if (val > 12) val -= 12;      //line 107
+		if (f=='l') pad = '_';      //line 108
+		goto number;      //line 109
+	case 'j':      //line 110
+		val = tm->tm_yday+1;      //line 111
+		width = 3;      //line 112
+		goto number;      //line 113
+	case 'm':      //line 114
+		val = tm->tm_mon+1;      //line 115
+		goto number;      //line 116
+	case 'M':      //line 117
+		val = tm->tm_min;      //line 118
+		goto number;      //line 119
+	case 'n':      //line 120
+		*l = 1;      //line 121
+		return "
+";      //line 122
+	case 'P':      //line 123
+	case 'p':      //line 124
+		item = tm->tm_hour >= 12 ? PM_STR : AM_STR;      //line 125
+		goto nl_strcat;      //line 126
+	case 'r':      //line 127
+		item = T_FMT_AMPM;      //line 128
+		goto nl_strftime;      //line 129
+	case 'R':      //line 130
+		fmt = "%H:%M";      //line 131
+		goto recu_strftime;      //line 132
+	case 's':      //line 133
+		val = __tm_to_secs(tm) - tm->__tm_gmtoff;      //line 134
+		width = 1;      //line 135
+		goto number;      //line 136
+	case 'S':      //line 137
+		val = tm->tm_sec;      //line 138
+		goto number;      //line 139
+	case 't':      //line 140
+		*l = 1;      //line 141
+		return "\t";      //line 142
+	case 'T':      //line 143
+		fmt = "%H:%M:%S";      //line 144
+		goto recu_strftime;      //line 145
+	case 'u':      //line 146
+		val = tm->tm_wday ? tm->tm_wday : 7;      //line 147
+		width = 1;      //line 148
+		goto number;      //line 149
+	case 'U':      //line 150
+		val = (tm->tm_yday + 7U - tm->tm_wday) / 7;      //line 151
+		goto number;      //line 152
+	case 'W':      //line 153
+		val = (tm->tm_yday + 7U - (tm->tm_wday+6U)%7) / 7;      //line 154
+		goto number;      //line 155
+	case 'V':      //line 156
+		val = week_num(tm);      //line 157
+		goto number;      //line 158
+	case 'w':      //line 159
+		val = tm->tm_wday;      //line 160
+		width = 1;      //line 161
+		goto number;      //line 162
+	case 'x':      //line 163
+		item = D_FMT;      //line 164
+		goto nl_strftime;      //line 165
+	case 'X':      //line 166
+		item = T_FMT;      //line 167
+		goto nl_strftime;      //line 168
+	case 'y':      //line 169
+		val = (tm->tm_year + 1900LL) % 100;      //line 170
+		if (val < 0) val = -val;      //line 171
+		goto number;      //line 172
+	case 'Y':      //line 173
+		val = tm->tm_year + 1900LL;      //line 174
+		if (val >= 10000) {      //line 175
+			*l = snprintf(*s, sizeof *s, "+%lld", val);      //line 176
+			return *s;      //line 177
+		}      //line 178
+		width = 4;      //line 179
+		goto number;      //line 180
+#ifndef __LITEOS__      //line 181
+	case 'z':      //line 182
+		if (tm->tm_isdst < 0) {      //line 183
+			*l = 0;      //line 184
+			return "";      //line 185
+		}      //line 186
+		*l = snprintf(*s, sizeof *s, "%+.4ld",      //line 187
+			tm->__tm_gmtoff/3600*100 + tm->__tm_gmtoff%3600/60);      //line 188
+		return *s;      //line 189
+	case 'Z':      //line 190
+		if (tm->tm_isdst < 0) {      //line 191
+			*l = 0;      //line 192
+			return "";      //line 193
+		}      //line 194
+		fmt = __tm_to_tzname(tm);      //line 195
+		goto string;      //line 196
+#endif      //line 197
+	case '%':      //line 198
+		*l = 1;      //line 199
+		return "%";      //line 200
+	default:      //line 201
+		return 0;      //line 202
+	}      //line 203
+number:      //line 204
+	switch (pad ? pad : def_pad) {      //line 205
+	case '-': *l = snprintf(*s, sizeof *s, "%lld", val); break;      //line 206
+	case '_': *l = snprintf(*s, sizeof *s, "%*lld", width, val); break;      //line 207
+	case '0':      //line 208
+	default:  *l = snprintf(*s, sizeof *s, "%0*lld", width, val); break;      //line 209
+	}      //line 210
+	return *s;      //line 211
+nl_strcat:      //line 212
+	fmt = __nl_langinfo_l(item, loc);      //line 213
+string:      //line 214
+	*l = strlen(fmt);      //line 215
+	if (f=='P') {      //line 216
+		static char ampm[2][3] = {"am", "pm"};      //line 217
+		if (!strncmp(fmt, "AM", 2)) return ampm[0];      //line 218
+		else if (!strncmp(fmt, "PM", 2)) return ampm[1];      //line 219
+	}      //line 220
+	return fmt;      //line 221
+nl_strftime:      //line 222
+	fmt = __nl_langinfo_l(item, loc);      //line 223
+recu_strftime:      //line 224
+	*l = __strftime_l(*s, sizeof *s, fmt, tm, loc);      //line 225
+	if (!*l) return 0;      //line 226
+	return *s;      //line 227
+}      //line 228
+
+##################目标行:11########################
+char *strsep(char **str, const char *sep)      //line 4
+{      //line 5
+	char *s = *str, *end;      //line 6
+	if (!s) return NULL;      //line 7
+	end = s + strcspn(s, sep);      //line 8
+	if (*end) *end++ = 0;      //line 9
+	else end = 0;      //line 10
+	*str = end;      //line 11
+	return s;      //line 12
+}      //line 13
+
+##################目标行:6########################
+char *strsep(char **str, const char *sep)      //line 4
+{      //line 5
+	char *s = *str, *end;      //line 6
+	if (!s) return NULL;      //line 7
+	end = s + strcspn(s, sep);      //line 8
+	if (*end) *end++ = 0;      //line 9
+	else end = 0;      //line 10
+	*str = end;      //line 11
+	return s;      //line 12
+}      //line 13
+
+##################目标行:60########################
+int __rem_pio2f(float x, double *y)      //line 42
+{      //line 43
+	union {float f; uint32_t i;} u = {x};      //line 44
+	double tx[1],ty[1];      //line 45
+	double_t fn;      //line 46
+	uint32_t ix;      //line 47
+	int n, sign, e0;      //line 48
+      //line 49
+	ix = u.i & 0x7fffffff;      //line 50
+	/* 25+53 bit pi is good enough for medium size */      //line 51
+	if (ix < 0x4dc90fdb) {  /* |x| ~< 2^28*(pi/2), medium size */      //line 52
+		/* Use a specialized rint() to get fn.  Assume round-to-nearest. */      //line 53
+		fn = (double_t)x*invpio2 + toint - toint;      //line 54
+		n  = (int32_t)fn;      //line 55
+		*y = x - fn*pio2_1 - fn*pio2_1t;      //line 56
+		return n;      //line 57
+	}      //line 58
+	if(ix>=0x7f800000) {  /* x is inf or NaN */      //line 59
+		*y = x-x;      //line 60
+		return 0;      //line 61
+	}      //line 62
+	/* scale x into [2^23, 2^24-1] */      //line 63
+	sign = u.i>>31;      //line 64
+	e0 = (ix>>23) - (0x7f+23);  /* e0 = ilogb(|x|)-23, positive */      //line 65
+	u.i = ix - (e0<<23);      //line 66
+	tx[0] = u.f;      //line 67
+	n  =  __rem_pio2_large(tx,ty,e0,1,0);      //line 68
+	if (sign) {      //line 69
+		*y = -ty[0];      //line 70
+		return -n;      //line 71
+	}      //line 72
+	*y = ty[0];      //line 73
+	return n;      //line 74
+}      //line 75
+
+##################目标行:18########################
+size_t __stdio_read(FILE *f, unsigned char *buf, size_t len)      //line 5
+{      //line 6
+	/*      //line 7
+	 * Musl subtracts iov_len by '!!f->buf_size' to solve the bug in linux readv syscall.      //line 8
+	 * However, LiteOS does not need this operation, which reduces the fread performance.      //line 9
+	*/      //line 10
+	struct iovec iov[2] = {      //line 11
+		{ .iov_base = buf, .iov_len = len },      //line 12
+		{ .iov_base = f->buf, .iov_len = f->buf_size }      //line 13
+	};      //line 14
+	ssize_t cnt;      //line 15
+      //line 16
+	cnt = iov[0].iov_len ? readv(f->fd, iov, 2)      //line 17
+		: read(f->fd, iov[1].iov_base, iov[1].iov_len);      //line 18
+	if (cnt <= 0) {      //line 19
+		f->flags |= cnt ? F_ERR : F_EOF;      //line 20
+		return 0;      //line 21
+	}      //line 22
+	if (cnt <= len) return cnt;      //line 23
+	cnt -= len;      //line 24
+	f->rpos = f->buf;      //line 25
+	f->rend = f->buf + cnt;      //line 26
+	return len;      //line 27
+}      //line 28
+
+##################目标行:25########################
+size_t __stdio_read(FILE *f, unsigned char *buf, size_t len)      //line 5
+{      //line 6
+	/*      //line 7
+	 * Musl subtracts iov_len by '!!f->buf_size' to solve the bug in linux readv syscall.      //line 8
+	 * However, LiteOS does not need this operation, which reduces the fread performance.      //line 9
+	*/      //line 10
+	struct iovec iov[2] = {      //line 11
+		{ .iov_base = buf, .iov_len = len },      //line 12
+		{ .iov_base = f->buf, .iov_len = f->buf_size }      //line 13
+	};      //line 14
+	ssize_t cnt;      //line 15
+      //line 16
+	cnt = iov[0].iov_len ? readv(f->fd, iov, 2)      //line 17
+		: read(f->fd, iov[1].iov_base, iov[1].iov_len);      //line 18
+	if (cnt <= 0) {      //line 19
+		f->flags |= cnt ? F_ERR : F_EOF;      //line 20
+		return 0;      //line 21
+	}      //line 22
+	if (cnt <= len) return cnt;      //line 23
+	cnt -= len;      //line 24
+	f->rpos = f->buf;      //line 25
+	f->rend = f->buf + cnt;      //line 26
+	return len;      //line 27
+}      //line 28
+
+##################目标行:26########################
+size_t __stdio_read(FILE *f, unsigned char *buf, size_t len)      //line 5
+{      //line 6
+	/*      //line 7
+	 * Musl subtracts iov_len by '!!f->buf_size' to solve the bug in linux readv syscall.      //line 8
+	 * However, LiteOS does not need this operation, which reduces the fread performance.      //line 9
+	*/      //line 10
+	struct iovec iov[2] = {      //line 11
+		{ .iov_base = buf, .iov_len = len },      //line 12
+		{ .iov_base = f->buf, .iov_len = f->buf_size }      //line 13
+	};      //line 14
+	ssize_t cnt;      //line 15
+      //line 16
+	cnt = iov[0].iov_len ? readv(f->fd, iov, 2)      //line 17
+		: read(f->fd, iov[1].iov_base, iov[1].iov_len);      //line 18
+	if (cnt <= 0) {      //line 19
+		f->flags |= cnt ? F_ERR : F_EOF;      //line 20
+		return 0;      //line 21
+	}      //line 22
+	if (cnt <= len) return cnt;      //line 23
+	cnt -= len;      //line 24
+	f->rpos = f->buf;      //line 25
+	f->rend = f->buf + cnt;      //line 26
+	return len;      //line 27
+}      //line 28
+
+##################目标行:17########################
+size_t __stdio_write(FILE *f, const unsigned char *buf, size_t len)      //line 4
+{      //line 5
+	struct iovec iovs[2] = {      //line 6
+		{ .iov_base = f->wbase, .iov_len = f->wpos-f->wbase },      //line 7
+		{ .iov_base = (void *)buf, .iov_len = len }      //line 8
+	};      //line 9
+	struct iovec *iov = iovs;      //line 10
+	size_t rem = iov[0].iov_len + iov[1].iov_len;      //line 11
+	int iovcnt = 2;      //line 12
+	ssize_t cnt;      //line 13
+	for (;;) {      //line 14
+		cnt = writev(f->fd, iov, iovcnt);      //line 15
+		if (cnt == rem) {      //line 16
+			f->wend = f->buf + f->buf_size;      //line 17
+			f->wpos = f->wbase = f->buf;      //line 18
+			return len;      //line 19
+		}      //line 20
+#ifdef __LITEOS__      //line 21
+		if (cnt <= 0) {      //line 22
+#else      //line 23
+		if (cnt < 0) {      //line 24
+#endif      //line 25
+			f->wpos = f->wbase = f->wend = 0;      //line 26
+			f->flags |= F_ERR;      //line 27
+			return iovcnt == 2 ? 0 : len-iov[0].iov_len;      //line 28
+		}      //line 29
+		rem -= cnt;      //line 30
+		if (cnt > iov[0].iov_len) {      //line 31
+			cnt -= iov[0].iov_len;      //line 32
+			iov++; iovcnt--;      //line 33
+		}      //line 34
+		iov[0].iov_base = (char *)iov[0].iov_base + cnt;      //line 35
+		iov[0].iov_len -= cnt;      //line 36
+	}      //line 37
+}      //line 38
+
+##################目标行:18########################
+size_t __stdio_write(FILE *f, const unsigned char *buf, size_t len)      //line 4
+{      //line 5
+	struct iovec iovs[2] = {      //line 6
+		{ .iov_base = f->wbase, .iov_len = f->wpos-f->wbase },      //line 7
+		{ .iov_base = (void *)buf, .iov_len = len }      //line 8
+	};      //line 9
+	struct iovec *iov = iovs;      //line 10
+	size_t rem = iov[0].iov_len + iov[1].iov_len;      //line 11
+	int iovcnt = 2;      //line 12
+	ssize_t cnt;      //line 13
+	for (;;) {      //line 14
+		cnt = writev(f->fd, iov, iovcnt);      //line 15
+		if (cnt == rem) {      //line 16
+			f->wend = f->buf + f->buf_size;      //line 17
+			f->wpos = f->wbase = f->buf;      //line 18
+			return len;      //line 19
+		}      //line 20
+#ifdef __LITEOS__      //line 21
+		if (cnt <= 0) {      //line 22
+#else      //line 23
+		if (cnt < 0) {      //line 24
+#endif      //line 25
+			f->wpos = f->wbase = f->wend = 0;      //line 26
+			f->flags |= F_ERR;      //line 27
+			return iovcnt == 2 ? 0 : len-iov[0].iov_len;      //line 28
+		}      //line 29
+		rem -= cnt;      //line 30
+		if (cnt > iov[0].iov_len) {      //line 31
+			cnt -= iov[0].iov_len;      //line 32
+			iov++; iovcnt--;      //line 33
+		}      //line 34
+		iov[0].iov_base = (char *)iov[0].iov_base + cnt;      //line 35
+		iov[0].iov_len -= cnt;      //line 36
+	}      //line 37
+}      //line 38
+
+##################目标行:26########################
+size_t __stdio_write(FILE *f, const unsigned char *buf, size_t len)      //line 4
+{      //line 5
+	struct iovec iovs[2] = {      //line 6
+		{ .iov_base = f->wbase, .iov_len = f->wpos-f->wbase },      //line 7
+		{ .iov_base = (void *)buf, .iov_len = len }      //line 8
+	};      //line 9
+	struct iovec *iov = iovs;      //line 10
+	size_t rem = iov[0].iov_len + iov[1].iov_len;      //line 11
+	int iovcnt = 2;      //line 12
+	ssize_t cnt;      //line 13
+	for (;;) {      //line 14
+		cnt = writev(f->fd, iov, iovcnt);      //line 15
+		if (cnt == rem) {      //line 16
+			f->wend = f->buf + f->buf_size;      //line 17
+			f->wpos = f->wbase = f->buf;      //line 18
+			return len;      //line 19
+		}      //line 20
+#ifdef __LITEOS__      //line 21
+		if (cnt <= 0) {      //line 22
+#else      //line 23
+		if (cnt < 0) {      //line 24
+#endif      //line 25
+			f->wpos = f->wbase = f->wend = 0;      //line 26
+			f->flags |= F_ERR;      //line 27
+			return iovcnt == 2 ? 0 : len-iov[0].iov_len;      //line 28
+		}      //line 29
+		rem -= cnt;      //line 30
+		if (cnt > iov[0].iov_len) {      //line 31
+			cnt -= iov[0].iov_len;      //line 32
+			iov++; iovcnt--;      //line 33
+		}      //line 34
+		iov[0].iov_base = (char *)iov[0].iov_base + cnt;      //line 35
+		iov[0].iov_len -= cnt;      //line 36
+	}      //line 37
+}      //line 38
+
+##################目标行:27########################
+size_t __stdio_write(FILE *f, const unsigned char *buf, size_t len)      //line 4
+{      //line 5
+	struct iovec iovs[2] = {      //line 6
+		{ .iov_base = f->wbase, .iov_len = f->wpos-f->wbase },      //line 7
+		{ .iov_base = (void *)buf, .iov_len = len }      //line 8
+	};      //line 9
+	struct iovec *iov = iovs;      //line 10
+	size_t rem = iov[0].iov_len + iov[1].iov_len;      //line 11
+	int iovcnt = 2;      //line 12
+	ssize_t cnt;      //line 13
+	for (;;) {      //line 14
+		cnt = writev(f->fd, iov, iovcnt);      //line 15
+		if (cnt == rem) {      //line 16
+			f->wend = f->buf + f->buf_size;      //line 17
+			f->wpos = f->wbase = f->buf;      //line 18
+			return len;      //line 19
+		}      //line 20
+#ifdef __LITEOS__      //line 21
+		if (cnt <= 0) {      //line 22
+#else      //line 23
+		if (cnt < 0) {      //line 24
+#endif      //line 25
+			f->wpos = f->wbase = f->wend = 0;      //line 26
+			f->flags |= F_ERR;      //line 27
+			return iovcnt == 2 ? 0 : len-iov[0].iov_len;      //line 28
+		}      //line 29
+		rem -= cnt;      //line 30
+		if (cnt > iov[0].iov_len) {      //line 31
+			cnt -= iov[0].iov_len;      //line 32
+			iov++; iovcnt--;      //line 33
+		}      //line 34
+		iov[0].iov_base = (char *)iov[0].iov_base + cnt;      //line 35
+		iov[0].iov_len -= cnt;      //line 36
+	}      //line 37
+}      //line 38

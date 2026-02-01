@@ -1,0 +1,1167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/continuation.h" line="34" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Continuation::_flags,_sp,_ss,_cs,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Continuation::_flags,_sp,_ss,_cs,&quot;}" func_info="Continuation" content="24: {
+25:   MEMBER_OFFSET();
+26: 
+27: private:
+28:   Address _ip;
+29:   Mword   _flags;
+30:   Mword   _sp;
+31:   Unsigned16 _ss, _cs;
+32: 
+33: public:
+34:   Continuation() : _ip(~0UL) {}
+35: 
+36:   typedef Return_frame User_return_frame;
+37: 
+38:   bool valid(void const *) const
+39:   { return _ip != ~0UL; }
+40: 
+41:   Address ip() const { return _ip; }
+42:   void ip(Address ip) { _ip = ip; }
+43: 
+44:   Mword flags(Return_frame const *) const { return _flags; }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/dbg_page_info.h" line="44" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Dbg_page_info::_buf,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Dbg_page_info::_buf,&quot;}" func_info="Dbg_page_info" content="34: 
+35:   char *b() { return reinterpret_cast&lt;char*&gt;(_buf); }
+36:   char const *b() const { return reinterpret_cast&lt;char const*&gt;(_buf); }
+37: 
+38: public:
+39:   void *operator new (size_t) noexcept { return alloc(); }
+40:   void operator delete (void *p, size_t) { free(p); }
+41: 
+42:   enum { Buffer_size = sizeof(Buf) };
+43: 
+44:   Dbg_page_info(Page_number pfn) : _pfn(pfn) {}
+45: 
+46:   bool match(Page_number p) { return _pfn == p; }
+47: 
+48:   template&lt;typename T&gt;
+49:   T *info()
+50:   { return reinterpret_cast&lt;T*&gt;(b()); }
+51: 
+52:   template&lt;typename T&gt;
+53:   T const *info() const
+54:   { return reinterpret_cast&lt;T const*&gt;(b()); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/filter_console.h" line="91" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Filter_console::ibuf,args,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Filter_console::ibuf,args,&quot;}" func_info="global" content="81: };
+82: 
+83: //
+84: // IMPLEMENTATION of inline functions (and needed classes)
+85: //
+86: 
+87: 
+88: #line 60 &quot;/home/huangyunyou/JF/fiasco/src/drivers/filter_console.cpp&quot;
+89: 
+90: 
+91: inline Filter_console::Filter_console(Console *o, unsigned loops)
+92: : Console(ENABLED), _o(o), csi_timeout_loops(loops), state(NORMAL), pos(0), arg(0)
+93: {
+94:   if (o-&gt;failed())
+95:     fail();
+96: }
+97: 
+98: #endif // filter_console_h
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/jdb_core.cc" line="578" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [next_arg] to null at line 553 implies that [next_arg ] might be null.Dereferencing null pointer [next_arg]." web_identify="{&quot;identify&quot;:&quot;next_arg&quot;}" func_info="int Jdb_core::exec_cmd ( const Cmd cmd , const char * str , int push_next_char )" content="568: 			return 3;
+569: 
+570: 		      if((c==KEY_BACKSPACE || c==KEY_BACKSPACE_2) &amp;&amp; num_pos)
+571: 			{
+572: 			  putstr(&quot;\b \b&quot;);
+573: 			  num_pos--;
+574: 			}
+575: 		      else if(isprint(c) &amp;&amp; (num_pos+1 &lt; max_len))
+576: 			{
+577: 			  cmd_putchar(c);
+578: 			  next_arg[num_pos++] = c;
+579: 			}
+580: 
+581: 		      next_arg[num_pos] = &apos;\0&apos;;
+582: 
+583: 		      if (fm==&apos;S&apos;)
+584: 			{
+585: 			  int oldlen = num_pos;
+586: 			  (**offset_cast&lt;Jdb_module::Gotkey**&gt;(next_arg, max_len))
+587: 			    (next_arg, max_len, c);
+588: 			  int newlen = strlen(next_arg);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/kip-debug.cc" line="37" id="logic" subid="InvalidVarArgs" severity="Critical" msg="The count of parameters mismatches the format string in printf" web_identify="{&quot;identify&quot;:&quot;printf&quot;}" func_info="void Mem_desc::dump ( ) const" content="27: 
+28: //----------------------------------------------------------------------------
+29: 
+30: 
+31: #line 34 &quot;/home/huangyunyou/JF/fiasco/src/abi/kip-debug.cpp&quot;
+32: 
+33: 
+34: void
+35: Mem_desc::dump() const
+36: {
+37:   printf(&quot;%s [%016llx-%016llx] %s&quot;, is_virtual() ? &quot;virt&quot; : &quot;phys&quot;,
+38:          Unsigned64{start()}, Unsigned64{end()} + 1, memory_desc_types[type()]);
+39: }
+40: 
+41: #line 42 &quot;/home/huangyunyou/JF/fiasco/src/abi/kip-debug.cpp&quot;
+42: 
+43: 
+44: void
+45: Kip::debug_print_memory() const
+46: {
+47:   printf(&quot;Memory (max %u descriptors):\n&quot;,num_mem_descs());
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/obj_space_types.h" line="119" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Mapping::_pad,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Mapping::_pad,&quot;}" func_info="Mapping" content="109:       Ref_cnt = L4_snd_item::C_weak_ref,
+110: 
+111:       Initial_flags = Delete | Ref_cnt | L4_snd_item::C_ctl_rights
+112:     };
+113: 
+114:   protected:
+115:     Mword _flags : 8;
+116:     Mword _pad   : 24;
+117: 
+118:   public:
+119:     Mapping() : _flags(0) {}
+120:     // fake this really badly
+121:     Mapping *parent() { return this; }
+122:     Mword delete_rights() const { return _flags &amp; Delete; }
+123:     Mword is_ref_counted() const { return _flags &amp; Ref_cnt; }
+124: 
+125:     void put_as_root() { _flags = Initial_flags; }
+126:   };
+127: 
+128: 
+129:   class Entry : private Capability, public Mapping
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/auto/vga_console.cc" line="11" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Vga_console::ansi_esc_args,num_ansi_esc_args,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Vga_console::ansi_esc_args,num_ansi_esc_args,&quot;}" func_info="global" content="1: // AUTOMATICALLY GENERATED -- DO NOT EDIT!         -*- c++ -*-
+2: 
+3: #include &quot;vga_console.h&quot;
+4: #include &quot;vga_console_i.h&quot;
+5: 
+6: 
+7: #line 116 &quot;/home/huangyunyou/JF/fiasco/src/drivers/vga_console.cpp&quot;
+8: 
+9: 
+10: 
+11: Vga_console::Vga_console(Address vbase, unsigned width, unsigned height,
+12:                          bool light_white, bool use_color)
+13:   : Console(ENABLED), _video_base(reinterpret_cast&lt;VChar *&gt;(vbase)),
+14:     _width(width), _height(height), _x(0), _y(height - 1),
+15:     _attribute(light_white ? 0x0f : 0x07),
+16:     wr(&amp;Vga_console::normal_write), _light_white(light_white),
+17:     _use_color(use_color), _is_working(false)
+18: {
+19:   unsigned volatile *vm = reinterpret_cast&lt;unsigned volatile *&gt;(_video_base);
+20:   unsigned x = *vm;
+21:   *vm = 12;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/scripts/kconfig/lexer.lex.c" line="3964" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [name] suggests that it may be null, but it has already been dereferenced at line 3963." web_identify="{&quot;identify&quot;:&quot;name&quot;}" func_info="FILE * zconf_fopen ( const char * name )" content="3954:  * The latter is used when srctree is separate from objtree
+3955:  * when compiling the kernel.
+3956:  * Return NULL if file is not found.
+3957:  */
+3958: FILE *zconf_fopen(const char *name)
+3959: {
+3960: 	char *env, fullname[PATH_MAX+1];
+3961: 	FILE *f;
+3962: 
+3963: 	f = fopen(name, &quot;r&quot;);
+3964: 	if (!f &amp;&amp; name != NULL &amp;&amp; name[0] != &apos;/&apos;) {
+3965: 		env = getenv(SRCTREE);
+3966: 		if (env) {
+3967: 			snprintf(fullname, sizeof(fullname),
+3968: 				 &quot;%s/%s&quot;, env, name);
+3969: 			f = fopen(fullname, &quot;r&quot;);
+3970: 		}
+3971: 	}
+3972: 	return f;
+3973: }
+3974: 
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/drivers/arm/cache_func_gen.cpp" line="42" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ &lt;&lt; ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;wshiftways&lt;&lt;&quot;}" func_info="void num_way_l1_cache_op ( )" content="32:   int shiftways = __builtin_clz(numways);
+33:   int shiftset  = linesizel2 + 4;
+34: 
+35:   if (DEBUG)
+36:     printf(&quot;shiftways: %d shiftset: %d\n&quot;, shiftways, shiftset);
+37: 
+38:   unsigned int cnt = 0;
+39:   for (int w = numways; w &gt;= 0; --w)
+40:     for (int s = numsets; s &gt;= 0; --s)
+41:       {
+42:         unsigned long v = (w &lt;&lt; shiftways) | (s &lt;&lt; shiftset);
+43:         if (!DEBUG)
+44:           // invalidate num/way
+45:           asm volatile(&quot;mcr p15, 0, %0, c7, c6, 2&quot; : : &quot;r&quot; (v));
+46:         if (DEBUG)
+47:           printf(&quot;w=%d s=%d: %08lx\n&quot;, w, s, v);
+48:         if (DEBUG)
+49:           cnt++;
+50:       }
+51: 
+52:   asm volatile(&quot;isb&quot;);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/jdb/jdb_dump.cpp" line="406" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Jdb_dump::level,task,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Jdb_dump::level,task,&quot;}" func_info="global" content="396: }
+397: 
+398: PUBLIC
+399: int
+400: Jdb_dump::num_cmds() const override
+401: {
+402:   return 1;
+403: }
+404: 
+405: IMPLEMENT
+406: Jdb_dump::Jdb_dump()
+407:   : Jdb_module(&quot;INFO&quot;), dump_type(D_MODE)
+408: {}
+409: 
+410: static Jdb_dump jdb_dump INIT_PRIORITY(JDB_MODULE_INIT_PRIO);
+411: 
+412: int
+413: jdb_dump_addr_task(Jdb_address addr, int level)
+414: { return jdb_dump.dump(addr, level); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/jdb/jdb_space.cpp" line="51" id="bufoverrun" subid="arrayIndexThenCheck" severity="Critical" msg="Array index &apos;i&apos; is used before limits check." web_identify="{&quot;identify&quot;:&quot;i&quot;}" func_info="Jdb_space_image_info::Jdb_space_image_info ( Mword base , const char * name , int size ) : _base ( base )" content="41:   _sii_allocator-&gt;free(p);
+42: }
+43: 
+44: IMPLEMENT
+45: Jdb_space_image_info::Jdb_space_image_info(Mword base, char const *name, int size)
+46: : _base(base)
+47: {
+48:   int i = 0;
+49:   if (size &gt; max_len())
+50:     size = max_len();
+51:   for (; name[i] &amp;&amp; i &lt; size; ++i)
+52:     _name[i] = name[i];
+53: 
+54:   for (; i &lt; max_len(); ++i)
+55:     _name[i] = 0;
+56: }
+57: 
+58: PUBLIC inline
+59: int
+60: Jdb_space_image_info::max_len()
+61: { return sizeof(_name); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/arm/bsp/exynos/pic-arm-gic-exynos.cpp" line="238" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;irq2&gt;&gt;16*&quot;}" func_info="long Combiner_chip::offset ( int irq ) const" content="228:     Enable_set    = 0,
+229:     Enable_clear  = 4,
+230:     Status        = 12,
+231:   };
+232: 
+233:   enum
+234:   {
+235:     No_pending = ~0UL,
+236:   };
+237: 
+238:   Mword offset(unsigned irq) const { return (irq &gt;&gt; 2) * 0x10; }
+239: 
+240:   static unsigned shift(int irq)
+241:   { return (irq % 4) * 8; }
+242: 
+243:   static Mword bytemask(int irq)
+244:   { return 0xffUL &lt;&lt; shift(irq); }
+245: 
+246:   Mword status(int irq) const
+247:   { return read&lt;Mword&gt;(offset(irq) + Status) &amp; bytemask(irq); }
+248: 
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/arm/gic_its.cpp" line="233" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Lpi::index,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Lpi::index,&quot;}" func_info="Gic_its::Lpi" content="223:   };
+224: 
+225:   /**
+226:    * LPI base class that contains all the state of an LPI relevant for the
+227:    * ITS, and from which the MSI interrupt controller (Gic_msi) derives its LPI state
+228:    * representation class.
+229:    */
+230:   class Lpi
+231:   {
+232:   public:
+233:     Lpi() { reset(); }
+234: 
+235:     // Index of this LPI, assigned by the MSI interrupt controller.
+236:     unsigned index;
+237:     // Coordinates concurrent operations on this LPI.
+238:     mutable Spin_lock&lt;&gt; lock;
+239: 
+240:   private:
+241:     friend class Gic_its;
+242: 
+243:     Device *device;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/arm/gic_its.cpp" line="303" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 4, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="293:   private:
+294:     Dev_id _id;
+295:     Gic_its &amp;_its;
+296:     Gic_mem _itt;
+297:     unsigned _lpi_count = 0;
+298:   };
+299: 
+300:   class Cmd
+301:   {
+302:   private:
+303:     Unsigned64 raw[4] = { 0 };
+304: 
+305:   public:
+306:     enum : unsigned { Size = GITS_cmd_queue_entry_size };
+307: 
+308:     enum Op
+309:     {
+310:       Op_movi    = 0x01,
+311:       Op_sync    = 0x05,
+312:       Op_mapd    = 0x08,
+313:       Op_mapc    = 0x09,
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/arm/gic_its.cpp" line="330" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="320:     Cmd() = default;
+321:     explicit Cmd(Op cmd_op) { op() = cmd_op; };
+322: 
+323:     CXX_BITFIELD_MEMBER          ( 0,  7, op, raw[0]);
+324:     CXX_BITFIELD_MEMBER          (32, 63, dev_id, raw[0]);
+325: 
+326:     CXX_BITFIELD_MEMBER          ( 0, 31, event_id, raw[1]);
+327:     CXX_BITFIELD_MEMBER          (32, 63, intid, raw[1]);
+328:     CXX_BITFIELD_MEMBER          ( 0,  4, itt_size, raw[1]);
+329: 
+330:     CXX_BITFIELD_MEMBER          ( 0, 15, icid, raw[2]);
+331:     CXX_BITFIELD_MEMBER_UNSHIFTED(16, 50, rd_base, raw[2]);
+332:     CXX_BITFIELD_MEMBER_UNSHIFTED( 8, 51, itt_addr, raw[2]);
+333:     CXX_BITFIELD_MEMBER          (63, 63, valid, raw[2]);
+334: 
+335:     /**
+336:      * This command retargets an already mapped event to a different
+337:      * redistributor.
+338:      */
+339:     static Cmd movi(Dev_id dev_id, Event_id event_id, Icid icid)
+340:     {
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/arm/gic_its.cpp" line="331" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="321:     explicit Cmd(Op cmd_op) { op() = cmd_op; };
+322: 
+323:     CXX_BITFIELD_MEMBER          ( 0,  7, op, raw[0]);
+324:     CXX_BITFIELD_MEMBER          (32, 63, dev_id, raw[0]);
+325: 
+326:     CXX_BITFIELD_MEMBER          ( 0, 31, event_id, raw[1]);
+327:     CXX_BITFIELD_MEMBER          (32, 63, intid, raw[1]);
+328:     CXX_BITFIELD_MEMBER          ( 0,  4, itt_size, raw[1]);
+329: 
+330:     CXX_BITFIELD_MEMBER          ( 0, 15, icid, raw[2]);
+331:     CXX_BITFIELD_MEMBER_UNSHIFTED(16, 50, rd_base, raw[2]);
+332:     CXX_BITFIELD_MEMBER_UNSHIFTED( 8, 51, itt_addr, raw[2]);
+333:     CXX_BITFIELD_MEMBER          (63, 63, valid, raw[2]);
+334: 
+335:     /**
+336:      * This command retargets an already mapped event to a different
+337:      * redistributor.
+338:      */
+339:     static Cmd movi(Dev_id dev_id, Event_id event_id, Icid icid)
+340:     {
+341:       Cmd cmd(Op_movi);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/arm/gic_its.cpp" line="332" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="322: 
+323:     CXX_BITFIELD_MEMBER          ( 0,  7, op, raw[0]);
+324:     CXX_BITFIELD_MEMBER          (32, 63, dev_id, raw[0]);
+325: 
+326:     CXX_BITFIELD_MEMBER          ( 0, 31, event_id, raw[1]);
+327:     CXX_BITFIELD_MEMBER          (32, 63, intid, raw[1]);
+328:     CXX_BITFIELD_MEMBER          ( 0,  4, itt_size, raw[1]);
+329: 
+330:     CXX_BITFIELD_MEMBER          ( 0, 15, icid, raw[2]);
+331:     CXX_BITFIELD_MEMBER_UNSHIFTED(16, 50, rd_base, raw[2]);
+332:     CXX_BITFIELD_MEMBER_UNSHIFTED( 8, 51, itt_addr, raw[2]);
+333:     CXX_BITFIELD_MEMBER          (63, 63, valid, raw[2]);
+334: 
+335:     /**
+336:      * This command retargets an already mapped event to a different
+337:      * redistributor.
+338:      */
+339:     static Cmd movi(Dev_id dev_id, Event_id event_id, Icid icid)
+340:     {
+341:       Cmd cmd(Op_movi);
+342:       cmd.dev_id() = dev_id;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/kern/dbg_page_info.cpp" line="29" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Dbg_page_info::_buf,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Dbg_page_info::_buf,&quot;}" func_info="Dbg_page_info" content="19: 
+20:   char *b() { return reinterpret_cast&lt;char*&gt;(_buf); }
+21:   char const *b() const { return reinterpret_cast&lt;char const*&gt;(_buf); }
+22: 
+23: public:
+24:   void *operator new (size_t) noexcept { return alloc(); }
+25:   void operator delete (void *p, size_t) { free(p); }
+26: 
+27:   enum { Buffer_size = sizeof(Buf) };
+28: 
+29:   Dbg_page_info(Page_number pfn) : _pfn(pfn) {}
+30: 
+31:   bool match(Page_number p) { return _pfn == p; }
+32: 
+33:   template&lt;typename T&gt;
+34:   T *info()
+35:   { return reinterpret_cast&lt;T*&gt;(b()); }
+36: 
+37:   template&lt;typename T&gt;
+38:   T const *info() const
+39:   { return reinterpret_cast&lt;T const*&gt;(b()); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/disasm/capstone/arch/ARM/ARMDisassembler.c" line="977" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Either the condition &apos;RegNo==14&apos; is redundant or the array &apos;GPRPairDecoderTable[7]&apos; is accessed at index 7, which is out of bounds." web_identify="" func_info="static int DecodeGPRPairRegisterClass ( struct MCInst * Inst , int RegNo , long Address , const void * Decoder )" content="967: {
+968: 	unsigned RegisterPair;
+969: 	DecodeStatus S = MCDisassembler_Success;
+970: 
+971: 	if (RegNo &gt; 13)
+972: 		return MCDisassembler_Fail;
+973: 
+974: 	if ((RegNo &amp; 1) || RegNo == 0xe)
+975: 		S = MCDisassembler_SoftFail;
+976: 
+977: 	RegisterPair = GPRPairDecoderTable[RegNo/2];
+978: 	MCOperand_CreateReg0(Inst, RegisterPair);
+979: 	return S;
+980: }
+981: 
+982: static DecodeStatus DecodetcGPRRegisterClass(MCInst *Inst, unsigned RegNo,
+983: 		uint64_t Address, const void *Decoder)
+984: {
+985: 	unsigned Register = 0;
+986: 	switch (RegNo) {
+987: 		case 0:
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/disasm/capstone/arch/RISCV/RISCVDisassembler.c" line="110" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array FPR32DecoderTable[32] is accessed at index [RegNo] may out of bound, as the index range check defect at line 104 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;RegNo&quot;}" func_info="static int DecodeFPR32RegisterClass ( struct MCInst * Inst , long RegNo , long Address , const void * Decoder )" content="100: 			 uint64_t Address, const void *Decoder) 
+101: {
+102:   	unsigned Reg = 0;
+103: 
+104:   	if (RegNo &gt; sizeof(FPR32DecoderTable))
+105:     		return MCDisassembler_Fail;
+106: 
+107:   	// We must define our own mapping from RegNo to register identifier.
+108:   	// Accessing index RegNo in the register class will work in the case that
+109:   	// registers were added in ascending order, but not in general.
+110:   	Reg = FPR32DecoderTable[RegNo];
+111:   	MCOperand_CreateReg0(Inst, Reg);
+112:   	return MCDisassembler_Success;
+113: }
+114: 
+115: static DecodeStatus DecodeFPR32CRegisterClass(MCInst *Inst, uint64_t RegNo,
+116:                                               uint64_t Address,
+117:                                               const void *Decoder) 
+118: {
+119:   	unsigned Reg = 0;
+120: 
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/disasm/capstone/arch/RISCV/RISCVDisassembler.c" line="150" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array FPR64DecoderTable[32] is accessed at index [RegNo] may out of bound, as the index range check defect at line 144 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;RegNo&quot;}" func_info="static int DecodeFPR64RegisterClass ( struct MCInst * Inst , long RegNo , long Address , const void * Decoder )" content="140: 			 uint64_t Address, const void *Decoder) 
+141: {
+142:   	unsigned Reg = 0;
+143: 
+144:   	if (RegNo &gt; sizeof(FPR64DecoderTable))
+145:     		return MCDisassembler_Fail;
+146: 
+147:  	// We must define our own mapping from RegNo to register identifier.
+148:   	// Accessing index RegNo in the register class will work in the case that
+149:   	// registers were added in ascending order, but not in general.
+150:   	Reg = FPR64DecoderTable[RegNo];
+151:   	MCOperand_CreateReg0(Inst, Reg);
+152:   	return MCDisassembler_Success;
+153: }
+154: 
+155: static DecodeStatus DecodeFPR64CRegisterClass(MCInst *Inst, uint64_t RegNo,
+156:                                               uint64_t Address,
+157:                                               const void *Decoder) 
+158: {
+159:   	unsigned Reg = 0;
+160: 
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/disasm/capstone/arch/RISCV/RISCVDisassembler.c" line="82" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array GPRDecoderTable[32] is accessed at index [RegNo] may out of bound, as the index range check defect at line 76 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;RegNo&quot;}" func_info="static int DecodeGPRRegisterClass ( struct MCInst * Inst , long RegNo , long Address , const void * Decoder )" content="72: 		       	uint64_t Address, const void *Decoder) 
+73: {
+74:   	unsigned Reg = 0;
+75: 
+76:   	if (RegNo &gt; sizeof(GPRDecoderTable))
+77:     		return MCDisassembler_Fail;
+78: 
+79:   	// We must define our own mapping from RegNo to register identifier.
+80:   	// Accessing index RegNo in the register class will work in the case that
+81:   	// registers were added in ascending order, but not in general.
+82:   	Reg = GPRDecoderTable[RegNo];
+83:   	//Inst.addOperand(MCOperand::createReg(Reg));
+84:   	MCOperand_CreateReg0(Inst, Reg);
+85:   	return MCDisassembler_Success;
+86: }
+87: 
+88: static const unsigned FPR32DecoderTable[] = {
+89:   	RISCV_F0_32,  RISCV_F1_32,  RISCV_F2_32,  RISCV_F3_32,
+90:   	RISCV_F4_32,  RISCV_F5_32,  RISCV_F6_32,  RISCV_F7_32,
+91:   	RISCV_F8_32,  RISCV_F9_32,  RISCV_F10_32, RISCV_F11_32,
+92:   	RISCV_F12_32, RISCV_F13_32, RISCV_F14_32, RISCV_F15_32,
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/gcov/src/llvmcov-plain.c" line="16" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;elem_sizen_elem*&quot;}" func_info="int store_b64 ( const void * data , int elem_size , int n_elem )" content="6: #pragma clang diagnostic ignored &quot;-Wstrict-prototypes&quot;
+7: #include &quot;InstrProfilingInternal.h&quot;
+8: #pragma clang diagnostic pop
+9: #include &quot;output.h&quot;
+10: 
+11: extern char const *__COV_PATH;
+12: 
+13: unsigned
+14: store_b64(const void *data, unsigned elem_size, unsigned n_elem)
+15: {
+16:   size_t length = elem_size * n_elem;
+17:   store(data, length);
+18:   return length;
+19: }
+20: 
+21: 
+22: void
+23: output_llvmcov_data(void)
+24: {
+25:   cov_output(&quot;@@ llvmcov: PATH &apos;&quot;);
+26:   cov_output(__COV_PATH);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/gcov/src/llvmcov-zstd.c" line="13" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;elem_sizen_elem*&quot;}" func_info="int store_b64 ( const void * data , int elem_size , int n_elem )" content="3: #include &quot;llvmcov.h&quot;
+4: #include &quot;output.h&quot;
+5: #include &quot;zstd.h&quot;
+6: 
+7: extern char const *__COV_PATH;
+8: 
+9: 
+10: unsigned
+11: store_b64(void const *data, unsigned elem_size, unsigned n_elem)
+12: {
+13:   size_t length = elem_size * n_elem;
+14:   store(data, length);
+15:   return length;
+16: }
+17: 
+18: void
+19: output_llvmcov_data(void)
+20: {
+21:   init_zstd();
+22:   cov_output(&quot;@@ llvmcov: PATH &apos;&quot;);
+23:   cov_output(__COV_PATH);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/libc/src/stdio/fwrite.c" line="35" id="compute" subid="ZeroDivision" severity="Serious" msg="Either the condition &apos;!size&apos; is redundant or there is division by zero at line 35." web_identify="" func_info="long fwrite ( const void * src , long size , long nmemb , FILE * f )" content="25: 	return l+i;
+26: }
+27: 
+28: size_t fwrite(const void *restrict src, size_t size, size_t nmemb, FILE *restrict f)
+29: {
+30: 	size_t k, l = size*nmemb;
+31: 	if (!size) nmemb = 0;
+32: 	FLOCK(f);
+33: 	k = __fwritex(src, l, f);
+34: 	FUNLOCK(f);
+35: 	return k==l ? nmemb : k/size;
+36: }
+37: 
+38: #ifndef LIBCL4
+39: weak_alias(fwrite, fwrite_unlocked);
+40: #endif /* LIBCL4 */
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/libc/src/stdio/vfprintf.c" line="709" id="suspicious" subid="autovar" severity="Warning" msg="Address of local auto-variable assigned to a function parameter." web_identify="" func_info="int vfprintf ( FILE * f , const char * fmt , va_list ap )" content="699: 		return -1;
+700: 	}
+701: 
+702: 	FLOCK(f);
+703: #ifndef LIBCL4
+704: 	olderr = f-&gt;flags &amp; F_ERR;
+705: 	f-&gt;flags &amp;= ~F_ERR;
+706: #endif
+707: 	if (!f-&gt;buf_size) {
+708: 		saved_buf = f-&gt;buf;
+709: 		f-&gt;buf = internal_buf;
+710: 		f-&gt;buf_size = sizeof internal_buf;
+711: 		f-&gt;wpos = f-&gt;wbase = f-&gt;wend = 0;
+712: 	}
+713: 	if (!f-&gt;wend &amp;&amp; __towrite(f)) ret = -1;
+714: 	else ret = printf_core(f, fmt, &amp;ap2, nl_arg, nl_type);
+715: #ifdef LIBCL4
+716: 	/* allow to pass f with buf_size = 0 and buf = NULL */
+717: 	if (f-&gt;buf == internal_buf) {
+718: #else
+719: 	if (saved_buf) {
+" inconclusive="true"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/libk/cxx/bits/bst_iter.h" line="128" id="suspicious" subid="autovar" severity="Warning" msg="Reference to auto variable returned." web_identify="{&quot;identify&quot;:&quot;return&quot;}" func_info="__Bst_iter &amp; __Bst_iter::operator++ ( int )" content="118:    */
+119:   Node_type *operator -&gt; () const { return const_cast&lt;Node *&gt;(_n); }
+120:   /**
+121:    * \brief Set the iterator to the next element (pre increment).
+122:    */
+123:   __Bst_iter &amp;operator ++ () { inc(); return *this; }
+124:   /**
+125:    * \brief Set the iterator to the next element (post increment).
+126:    */
+127:   __Bst_iter &amp;operator ++ (int)
+128:   { __Bst_iter tmp = *this; inc(); return tmp; }
+129: };
+130: 
+131: 
+132: //----------------------------------------------------------------------------
+133: /* IMPLEMENTATION: __Bst_iter_b */
+134: 
+135: template&lt; typename Node, typename Node_op&gt;
+136: inline
+137: void __Bst_iter_b&lt;Node, Node_op&gt;::_downmost()
+138: {
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/libk/quad/qdivrem.c" line="92" id="compute" subid="ZeroDivision" severity="Serious" msg="Division by zero." web_identify="" func_info="__UINT64_TYPE__ __qdivrem ( __UINT64_TYPE__ uq , __UINT64_TYPE__ vq , __UINT64_TYPE__ * arq )" content="82: 	int m, n, d, j, i;
+83: 	digit uspace[5], vspace[5], qspace[5];
+84: 
+85: 	/*
+86: 	 * Take care of special cases: divide by zero, and u &lt; v.
+87: 	 */
+88: 	if (vq == 0) {
+89: 		/* divide by zero. */
+90: 		static volatile const unsigned int zero = 0;
+91: 
+92: 		tmp.ul[H] = tmp.ul[L] = 1 / zero;
+93: 		if (arq)
+94: 			*arq = uq;
+95: 		return (tmp.q);
+96: 	}
+97: 	if (uq &lt; vq) {
+98: 		if (arq)
+99: 			*arq = uq;
+100: 		return (0);
+101: 	}
+102: 	u = &amp;uspace[0];
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/build/source/lib/uart/of1275.h" line="20" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;prom_args::args,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;prom_args::args,&quot;}" func_info="L4::Of::prom_args" content="10: 	{
+11: 
+12: 	private:
+13: 		/* declarations */
+14: 		struct prom_args 
+15: 		{
+16: 			const char *service;
+17: 			int nargs;
+18: 			int nret;
+19: 			void *args[10];
+20: 			prom_args(const char *s, int na, int nr) : service(s), nargs(na), nret(nr) {}
+21: 		};
+22: 		
+23: 		typedef int (*prom_entry)(struct prom_args *);
+24: 		
+25: 		/* attributes */
+26: 		prom_entry _prom;
+27: 		
+28: 		//int prom_call(const char *service, int nargs, int nret, ...) const;
+29: 	protected:
+30: 		enum {
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/drivers/arm/cache_func_gen.cpp" line="42" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ &lt;&lt; ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;wshiftways&lt;&lt;&quot;}" func_info="void num_way_l1_cache_op ( )" content="32:   int shiftways = __builtin_clz(numways);
+33:   int shiftset  = linesizel2 + 4;
+34: 
+35:   if (DEBUG)
+36:     printf(&quot;shiftways: %d shiftset: %d\n&quot;, shiftways, shiftset);
+37: 
+38:   unsigned int cnt = 0;
+39:   for (int w = numways; w &gt;= 0; --w)
+40:     for (int s = numsets; s &gt;= 0; --s)
+41:       {
+42:         unsigned long v = (w &lt;&lt; shiftways) | (s &lt;&lt; shiftset);
+43:         if (!DEBUG)
+44:           // invalidate num/way
+45:           asm volatile(&quot;mcr p15, 0, %0, c7, c6, 2&quot; : : &quot;r&quot; (v));
+46:         if (DEBUG)
+47:           printf(&quot;w=%d s=%d: %08lx\n&quot;, w, s, v);
+48:         if (DEBUG)
+49:           cnt++;
+50:       }
+51: 
+52:   asm volatile(&quot;isb&quot;);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/jdb/jdb_dump.cpp" line="406" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Jdb_dump::level,task,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Jdb_dump::level,task,&quot;}" func_info="global" content="396: }
+397: 
+398: PUBLIC
+399: int
+400: Jdb_dump::num_cmds() const override
+401: {
+402:   return 1;
+403: }
+404: 
+405: IMPLEMENT
+406: Jdb_dump::Jdb_dump()
+407:   : Jdb_module(&quot;INFO&quot;), dump_type(D_MODE)
+408: {}
+409: 
+410: static Jdb_dump jdb_dump INIT_PRIORITY(JDB_MODULE_INIT_PRIO);
+411: 
+412: int
+413: jdb_dump_addr_task(Jdb_address addr, int level)
+414: { return jdb_dump.dump(addr, level); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/jdb/jdb_space.cpp" line="51" id="bufoverrun" subid="arrayIndexThenCheck" severity="Critical" msg="Array index &apos;i&apos; is used before limits check." web_identify="{&quot;identify&quot;:&quot;i&quot;}" func_info="Jdb_space_image_info::Jdb_space_image_info ( Mword base , const char * name , int size ) : _base ( base )" content="41:   _sii_allocator-&gt;free(p);
+42: }
+43: 
+44: IMPLEMENT
+45: Jdb_space_image_info::Jdb_space_image_info(Mword base, char const *name, int size)
+46: : _base(base)
+47: {
+48:   int i = 0;
+49:   if (size &gt; max_len())
+50:     size = max_len();
+51:   for (; name[i] &amp;&amp; i &lt; size; ++i)
+52:     _name[i] = name[i];
+53: 
+54:   for (; i &lt; max_len(); ++i)
+55:     _name[i] = 0;
+56: }
+57: 
+58: PUBLIC inline
+59: int
+60: Jdb_space_image_info::max_len()
+61: { return sizeof(_name); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/kern/arm/gic_its.cpp" line="233" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Lpi::index,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Lpi::index,&quot;}" func_info="Gic_its::Lpi" content="223:   };
+224: 
+225:   /**
+226:    * LPI base class that contains all the state of an LPI relevant for the
+227:    * ITS, and from which the MSI interrupt controller (Gic_msi) derives its LPI state
+228:    * representation class.
+229:    */
+230:   class Lpi
+231:   {
+232:   public:
+233:     Lpi() { reset(); }
+234: 
+235:     // Index of this LPI, assigned by the MSI interrupt controller.
+236:     unsigned index;
+237:     // Coordinates concurrent operations on this LPI.
+238:     mutable Spin_lock&lt;&gt; lock;
+239: 
+240:   private:
+241:     friend class Gic_its;
+242: 
+243:     Device *device;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/kern/arm/gic_its.cpp" line="303" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 4, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="293:   private:
+294:     Dev_id _id;
+295:     Gic_its &amp;_its;
+296:     Gic_mem _itt;
+297:     unsigned _lpi_count = 0;
+298:   };
+299: 
+300:   class Cmd
+301:   {
+302:   private:
+303:     Unsigned64 raw[4] = { 0 };
+304: 
+305:   public:
+306:     enum : unsigned { Size = GITS_cmd_queue_entry_size };
+307: 
+308:     enum Op
+309:     {
+310:       Op_movi    = 0x01,
+311:       Op_sync    = 0x05,
+312:       Op_mapd    = 0x08,
+313:       Op_mapc    = 0x09,
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/kern/arm/gic_its.cpp" line="330" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="320:     Cmd() = default;
+321:     explicit Cmd(Op cmd_op) { op() = cmd_op; };
+322: 
+323:     CXX_BITFIELD_MEMBER          ( 0,  7, op, raw[0]);
+324:     CXX_BITFIELD_MEMBER          (32, 63, dev_id, raw[0]);
+325: 
+326:     CXX_BITFIELD_MEMBER          ( 0, 31, event_id, raw[1]);
+327:     CXX_BITFIELD_MEMBER          (32, 63, intid, raw[1]);
+328:     CXX_BITFIELD_MEMBER          ( 0,  4, itt_size, raw[1]);
+329: 
+330:     CXX_BITFIELD_MEMBER          ( 0, 15, icid, raw[2]);
+331:     CXX_BITFIELD_MEMBER_UNSHIFTED(16, 50, rd_base, raw[2]);
+332:     CXX_BITFIELD_MEMBER_UNSHIFTED( 8, 51, itt_addr, raw[2]);
+333:     CXX_BITFIELD_MEMBER          (63, 63, valid, raw[2]);
+334: 
+335:     /**
+336:      * This command retargets an already mapped event to a different
+337:      * redistributor.
+338:      */
+339:     static Cmd movi(Dev_id dev_id, Event_id event_id, Icid icid)
+340:     {
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/kern/arm/gic_its.cpp" line="331" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="321:     explicit Cmd(Op cmd_op) { op() = cmd_op; };
+322: 
+323:     CXX_BITFIELD_MEMBER          ( 0,  7, op, raw[0]);
+324:     CXX_BITFIELD_MEMBER          (32, 63, dev_id, raw[0]);
+325: 
+326:     CXX_BITFIELD_MEMBER          ( 0, 31, event_id, raw[1]);
+327:     CXX_BITFIELD_MEMBER          (32, 63, intid, raw[1]);
+328:     CXX_BITFIELD_MEMBER          ( 0,  4, itt_size, raw[1]);
+329: 
+330:     CXX_BITFIELD_MEMBER          ( 0, 15, icid, raw[2]);
+331:     CXX_BITFIELD_MEMBER_UNSHIFTED(16, 50, rd_base, raw[2]);
+332:     CXX_BITFIELD_MEMBER_UNSHIFTED( 8, 51, itt_addr, raw[2]);
+333:     CXX_BITFIELD_MEMBER          (63, 63, valid, raw[2]);
+334: 
+335:     /**
+336:      * This command retargets an already mapped event to a different
+337:      * redistributor.
+338:      */
+339:     static Cmd movi(Dev_id dev_id, Event_id event_id, Icid icid)
+340:     {
+341:       Cmd cmd(Op_movi);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/kern/arm/gic_its.cpp" line="332" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;raw[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="Gic_its::Cmd" content="322: 
+323:     CXX_BITFIELD_MEMBER          ( 0,  7, op, raw[0]);
+324:     CXX_BITFIELD_MEMBER          (32, 63, dev_id, raw[0]);
+325: 
+326:     CXX_BITFIELD_MEMBER          ( 0, 31, event_id, raw[1]);
+327:     CXX_BITFIELD_MEMBER          (32, 63, intid, raw[1]);
+328:     CXX_BITFIELD_MEMBER          ( 0,  4, itt_size, raw[1]);
+329: 
+330:     CXX_BITFIELD_MEMBER          ( 0, 15, icid, raw[2]);
+331:     CXX_BITFIELD_MEMBER_UNSHIFTED(16, 50, rd_base, raw[2]);
+332:     CXX_BITFIELD_MEMBER_UNSHIFTED( 8, 51, itt_addr, raw[2]);
+333:     CXX_BITFIELD_MEMBER          (63, 63, valid, raw[2]);
+334: 
+335:     /**
+336:      * This command retargets an already mapped event to a different
+337:      * redistributor.
+338:      */
+339:     static Cmd movi(Dev_id dev_id, Event_id event_id, Icid icid)
+340:     {
+341:       Cmd cmd(Op_movi);
+342:       cmd.dev_id() = dev_id;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/kern/dbg_page_info.cpp" line="29" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Dbg_page_info::_buf,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Dbg_page_info::_buf,&quot;}" func_info="Dbg_page_info" content="19: 
+20:   char *b() { return reinterpret_cast&lt;char*&gt;(_buf); }
+21:   char const *b() const { return reinterpret_cast&lt;char const*&gt;(_buf); }
+22: 
+23: public:
+24:   void *operator new (size_t) noexcept { return alloc(); }
+25:   void operator delete (void *p, size_t) { free(p); }
+26: 
+27:   enum { Buffer_size = sizeof(Buf) };
+28: 
+29:   Dbg_page_info(Page_number pfn) : _pfn(pfn) {}
+30: 
+31:   bool match(Page_number p) { return _pfn == p; }
+32: 
+33:   template&lt;typename T&gt;
+34:   T *info()
+35:   { return reinterpret_cast&lt;T*&gt;(b()); }
+36: 
+37:   template&lt;typename T&gt;
+38:   T const *info() const
+39:   { return reinterpret_cast&lt;T const*&gt;(b()); }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/disasm/capstone/arch/ARM/ARMDisassembler.c" line="977" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Either the condition &apos;RegNo==14&apos; is redundant or the array &apos;GPRPairDecoderTable[7]&apos; is accessed at index 7, which is out of bounds." web_identify="" func_info="static int DecodeGPRPairRegisterClass ( struct MCInst * Inst , int RegNo , long Address , const void * Decoder )" content="967: {
+968: 	unsigned RegisterPair;
+969: 	DecodeStatus S = MCDisassembler_Success;
+970: 
+971: 	if (RegNo &gt; 13)
+972: 		return MCDisassembler_Fail;
+973: 
+974: 	if ((RegNo &amp; 1) || RegNo == 0xe)
+975: 		S = MCDisassembler_SoftFail;
+976: 
+977: 	RegisterPair = GPRPairDecoderTable[RegNo/2];
+978: 	MCOperand_CreateReg0(Inst, RegisterPair);
+979: 	return S;
+980: }
+981: 
+982: static DecodeStatus DecodetcGPRRegisterClass(MCInst *Inst, unsigned RegNo,
+983: 		uint64_t Address, const void *Decoder)
+984: {
+985: 	unsigned Register = 0;
+986: 	switch (RegNo) {
+987: 		case 0:
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/disasm/capstone/arch/RISCV/RISCVDisassembler.c" line="110" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array FPR32DecoderTable[32] is accessed at index [RegNo] may out of bound, as the index range check defect at line 104 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;RegNo&quot;}" func_info="static int DecodeFPR32RegisterClass ( struct MCInst * Inst , long RegNo , long Address , const void * Decoder )" content="100: 			 uint64_t Address, const void *Decoder) 
+101: {
+102:   	unsigned Reg = 0;
+103: 
+104:   	if (RegNo &gt; sizeof(FPR32DecoderTable))
+105:     		return MCDisassembler_Fail;
+106: 
+107:   	// We must define our own mapping from RegNo to register identifier.
+108:   	// Accessing index RegNo in the register class will work in the case that
+109:   	// registers were added in ascending order, but not in general.
+110:   	Reg = FPR32DecoderTable[RegNo];
+111:   	MCOperand_CreateReg0(Inst, Reg);
+112:   	return MCDisassembler_Success;
+113: }
+114: 
+115: static DecodeStatus DecodeFPR32CRegisterClass(MCInst *Inst, uint64_t RegNo,
+116:                                               uint64_t Address,
+117:                                               const void *Decoder) 
+118: {
+119:   	unsigned Reg = 0;
+120: 
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/disasm/capstone/arch/RISCV/RISCVDisassembler.c" line="150" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array FPR64DecoderTable[32] is accessed at index [RegNo] may out of bound, as the index range check defect at line 144 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;RegNo&quot;}" func_info="static int DecodeFPR64RegisterClass ( struct MCInst * Inst , long RegNo , long Address , const void * Decoder )" content="140: 			 uint64_t Address, const void *Decoder) 
+141: {
+142:   	unsigned Reg = 0;
+143: 
+144:   	if (RegNo &gt; sizeof(FPR64DecoderTable))
+145:     		return MCDisassembler_Fail;
+146: 
+147:  	// We must define our own mapping from RegNo to register identifier.
+148:   	// Accessing index RegNo in the register class will work in the case that
+149:   	// registers were added in ascending order, but not in general.
+150:   	Reg = FPR64DecoderTable[RegNo];
+151:   	MCOperand_CreateReg0(Inst, Reg);
+152:   	return MCDisassembler_Success;
+153: }
+154: 
+155: static DecodeStatus DecodeFPR64CRegisterClass(MCInst *Inst, uint64_t RegNo,
+156:                                               uint64_t Address,
+157:                                               const void *Decoder) 
+158: {
+159:   	unsigned Reg = 0;
+160: 
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/disasm/capstone/arch/RISCV/RISCVDisassembler.c" line="82" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array GPRDecoderTable[32] is accessed at index [RegNo] may out of bound, as the index range check defect at line 76 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;RegNo&quot;}" func_info="static int DecodeGPRRegisterClass ( struct MCInst * Inst , long RegNo , long Address , const void * Decoder )" content="72: 		       	uint64_t Address, const void *Decoder) 
+73: {
+74:   	unsigned Reg = 0;
+75: 
+76:   	if (RegNo &gt; sizeof(GPRDecoderTable))
+77:     		return MCDisassembler_Fail;
+78: 
+79:   	// We must define our own mapping from RegNo to register identifier.
+80:   	// Accessing index RegNo in the register class will work in the case that
+81:   	// registers were added in ascending order, but not in general.
+82:   	Reg = GPRDecoderTable[RegNo];
+83:   	//Inst.addOperand(MCOperand::createReg(Reg));
+84:   	MCOperand_CreateReg0(Inst, Reg);
+85:   	return MCDisassembler_Success;
+86: }
+87: 
+88: static const unsigned FPR32DecoderTable[] = {
+89:   	RISCV_F0_32,  RISCV_F1_32,  RISCV_F2_32,  RISCV_F3_32,
+90:   	RISCV_F4_32,  RISCV_F5_32,  RISCV_F6_32,  RISCV_F7_32,
+91:   	RISCV_F8_32,  RISCV_F9_32,  RISCV_F10_32, RISCV_F11_32,
+92:   	RISCV_F12_32, RISCV_F13_32, RISCV_F14_32, RISCV_F15_32,
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/gcov/src/llvmcov-plain.c" line="16" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;elem_sizen_elem*&quot;}" func_info="int store_b64 ( const void * data , int elem_size , int n_elem )" content="6: #pragma clang diagnostic ignored &quot;-Wstrict-prototypes&quot;
+7: #include &quot;InstrProfilingInternal.h&quot;
+8: #pragma clang diagnostic pop
+9: #include &quot;output.h&quot;
+10: 
+11: extern char const *__COV_PATH;
+12: 
+13: unsigned
+14: store_b64(const void *data, unsigned elem_size, unsigned n_elem)
+15: {
+16:   size_t length = elem_size * n_elem;
+17:   store(data, length);
+18:   return length;
+19: }
+20: 
+21: 
+22: void
+23: output_llvmcov_data(void)
+24: {
+25:   cov_output(&quot;@@ llvmcov: PATH &apos;&quot;);
+26:   cov_output(__COV_PATH);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/gcov/src/llvmcov-zstd.c" line="13" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;elem_sizen_elem*&quot;}" func_info="int store_b64 ( const void * data , int elem_size , int n_elem )" content="3: #include &quot;llvmcov.h&quot;
+4: #include &quot;output.h&quot;
+5: #include &quot;zstd.h&quot;
+6: 
+7: extern char const *__COV_PATH;
+8: 
+9: 
+10: unsigned
+11: store_b64(void const *data, unsigned elem_size, unsigned n_elem)
+12: {
+13:   size_t length = elem_size * n_elem;
+14:   store(data, length);
+15:   return length;
+16: }
+17: 
+18: void
+19: output_llvmcov_data(void)
+20: {
+21:   init_zstd();
+22:   cov_output(&quot;@@ llvmcov: PATH &apos;&quot;);
+23:   cov_output(__COV_PATH);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/libc/src/stdio/fwrite.c" line="35" id="compute" subid="ZeroDivision" severity="Serious" msg="Either the condition &apos;!size&apos; is redundant or there is division by zero at line 35." web_identify="" func_info="long fwrite ( const void * src , long size , long nmemb , FILE * f )" content="25: 	return l+i;
+26: }
+27: 
+28: size_t fwrite(const void *restrict src, size_t size, size_t nmemb, FILE *restrict f)
+29: {
+30: 	size_t k, l = size*nmemb;
+31: 	if (!size) nmemb = 0;
+32: 	FLOCK(f);
+33: 	k = __fwritex(src, l, f);
+34: 	FUNLOCK(f);
+35: 	return k==l ? nmemb : k/size;
+36: }
+37: 
+38: #ifndef LIBCL4
+39: weak_alias(fwrite, fwrite_unlocked);
+40: #endif /* LIBCL4 */
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/libc/src/stdio/vfprintf.c" line="709" id="suspicious" subid="autovar" severity="Warning" msg="Address of local auto-variable assigned to a function parameter." web_identify="" func_info="int vfprintf ( FILE * f , const char * fmt , va_list ap )" content="699: 		return -1;
+700: 	}
+701: 
+702: 	FLOCK(f);
+703: #ifndef LIBCL4
+704: 	olderr = f-&gt;flags &amp; F_ERR;
+705: 	f-&gt;flags &amp;= ~F_ERR;
+706: #endif
+707: 	if (!f-&gt;buf_size) {
+708: 		saved_buf = f-&gt;buf;
+709: 		f-&gt;buf = internal_buf;
+710: 		f-&gt;buf_size = sizeof internal_buf;
+711: 		f-&gt;wpos = f-&gt;wbase = f-&gt;wend = 0;
+712: 	}
+713: 	if (!f-&gt;wend &amp;&amp; __towrite(f)) ret = -1;
+714: 	else ret = printf_core(f, fmt, &amp;ap2, nl_arg, nl_type);
+715: #ifdef LIBCL4
+716: 	/* allow to pass f with buf_size = 0 and buf = NULL */
+717: 	if (f-&gt;buf == internal_buf) {
+718: #else
+719: 	if (saved_buf) {
+" inconclusive="true"/>
+    <error file="/home/huangyunyou/JF/fiasco/src/lib/libk/quad/qdivrem.c" line="92" id="compute" subid="ZeroDivision" severity="Serious" msg="Division by zero." web_identify="" func_info="__UINT64_TYPE__ __qdivrem ( __UINT64_TYPE__ uq , __UINT64_TYPE__ vq , __UINT64_TYPE__ * arq )" content="82: 	int m, n, d, j, i;
+83: 	digit uspace[5], vspace[5], qspace[5];
+84: 
+85: 	/*
+86: 	 * Take care of special cases: divide by zero, and u &lt; v.
+87: 	 */
+88: 	if (vq == 0) {
+89: 		/* divide by zero. */
+90: 		static volatile const unsigned int zero = 0;
+91: 
+92: 		tmp.ul[H] = tmp.ul[L] = 1 / zero;
+93: 		if (arq)
+94: 			*arq = uq;
+95: 		return (tmp.q);
+96: 	}
+97: 	if (uq &lt; vq) {
+98: 		if (arq)
+99: 			*arq = uq;
+100: 		return (0);
+101: 	}
+102: 	u = &amp;uspace[0];
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/conf.c" line="150" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [sym] to null at line 146 implies that [sym ] might be null.Dereferencing null pointer [sym]." web_identify="{&quot;identify&quot;:&quot;sym&quot;}" func_info="static void randomize_choice_values ( struct menu * choice )" content="140: 	while (cnt &gt; 0) {
+141: 		x = rand() % cnt;
+142: 
+143: 		menu_for_each_sub_entry(menu, choice) {
+144: 			struct symbol *sym = menu-&gt;sym;
+145: 
+146: 			if (sym &amp;&amp; !sym_has_value(sym))
+147: 				x--;
+148: 
+149: 			if (x &lt; 0) {
+150: 				sym-&gt;def[S_DEF_USER].tri = yes;
+151: 				sym-&gt;flags |= SYMBOL_DEF_USER;
+152: 				/*
+153: 				 * Move the selected item to the _tail_ because
+154: 				 * this needs to have a lower priority than the
+155: 				 * user input from KCONFIG_ALLCONFIG.
+156: 				 */
+157: 				list_move_tail(&amp;sym-&gt;choice_link,
+158: 					       &amp;choice-&gt;choice_members);
+159: 
+160: 				break;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/mconf.c" line="799" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [submenu] to null at line 789 implies that [submenu ] might be null.Dereferencing null pointer [submenu]." web_identify="{&quot;identify&quot;:&quot;submenu&quot;}" func_info="static void conf ( struct menu * menu , struct menu * active_menu )" content="789: 		if (submenu)
+790: 			sym = submenu-&gt;sym;
+791: 		else
+792: 			sym = NULL;
+793: 
+794: 		switch (res) {
+795: 		case 0:
+796: 			switch (item_tag()) {
+797: 			case &apos;m&apos;:
+798: 				if (single_menu_mode)
+799: 					submenu-&gt;data = (void *) (long) !submenu-&gt;data;
+800: 				else
+801: 					conf(submenu, NULL);
+802: 				break;
+803: 			case &apos;t&apos;:
+804: 				if (sym_is_choice(sym))
+805: 					conf_choice(submenu);
+806: 				else if (submenu-&gt;prompt-&gt;type == P_MENU)
+807: 					conf(submenu, NULL);
+808: 				break;
+809: 			case &apos;s&apos;:
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/mconf.c" line="815" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [sym] suggests that it may be null, but it has already been dereferenced at line 804." web_identify="{&quot;identify&quot;:&quot;sym&quot;}" func_info="static void conf ( struct menu * menu , struct menu * active_menu )" content="805: 					conf_choice(submenu);
+806: 				else if (submenu-&gt;prompt-&gt;type == P_MENU)
+807: 					conf(submenu, NULL);
+808: 				break;
+809: 			case &apos;s&apos;:
+810: 				conf_string(submenu);
+811: 				break;
+812: 			}
+813: 			break;
+814: 		case 2:
+815: 			if (sym)
+816: 				show_help(submenu);
+817: 			else {
+818: 				reset_subtitle();
+819: 				show_helptext(&quot;README&quot;, mconf_readme);
+820: 			}
+821: 			break;
+822: 		case 3:
+823: 			reset_subtitle();
+824: 			conf_save();
+825: 			break;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/menu.c" line="711" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [sym] to null at line 696 implies that [sym ] might be null.Dereferencing null pointer [sym]." web_identify="{&quot;identify&quot;:&quot;sym&quot;}" func_info="static void get_symbol_str ( struct gstr * r , struct symbol * sym , struct list_head * head )" content="701: 			prop = sym_get_range_prop(sym);
+702: 			if (prop) {
+703: 				str_printf(r, &quot;Range : &quot;);
+704: 				expr_gstr_print(prop-&gt;expr, r);
+705: 				str_append(r, &quot;\n&quot;);
+706: 			}
+707: 		}
+708: 	}
+709: 
+710: 	/* Print the definitions with prompts before the ones without */
+711: 	list_for_each_entry(menu, &amp;sym-&gt;menus, link) {
+712: 		if (menu-&gt;prompt) {
+713: 			get_def_str(r, menu);
+714: 			get_prompt_str(r, menu-&gt;prompt, head);
+715: 		}
+716: 	}
+717: 
+718: 	list_for_each_entry(menu, &amp;sym-&gt;menus, link) {
+719: 		if (!menu-&gt;prompt) {
+720: 			get_def_str(r, menu);
+721: 			get_dep_str(r, menu-&gt;dep, &quot;  Depends on: &quot;);
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/menu.c" line="767" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [sym] suggests that it may be null, but it has already been dereferenced at line 762." web_identify="{&quot;identify&quot;:&quot;sym&quot;}" func_info="void menu_get_ext_help ( struct menu * menu , struct gstr * help )" content="757: {
+758: 	struct symbol *sym = menu-&gt;sym;
+759: 	const char *help_text = nohelp_text;
+760: 
+761: 	if (menu-&gt;help) {
+762: 		if (sym-&gt;name)
+763: 			str_printf(help, &quot;%s%s:\n\n&quot;, CONFIG_, sym-&gt;name);
+764: 		help_text = menu-&gt;help;
+765: 	}
+766: 	str_printf(help, &quot;%s\n&quot;, help_text);
+767: 	if (sym)
+768: 		get_symbol_str(help, sym, NULL);
+769: }
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/nconf.gui.c" line="441" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;result&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;result&quot;}" func_info="" content="431: 			break;
+432: 		case KEY_END:
+433: 			cursor_position = len;
+434: 			cursor_form_win = min(cursor_position, prompt_width-1);
+435: 			break;
+436: 		default:
+437: 			if ((isgraph(res) || isspace(res))) {
+438: 				/* one for new char, one for &apos;\0&apos; */
+439: 				if (len+2 &gt; *result_len) {
+440: 					*result_len = len+2;
+441: 					*resultp = result = realloc(result,
+442: 								*result_len);
+443: 				}
+444: 				/* insert the char at the proper position */
+445: 				memmove(&amp;result[cursor_position+1],
+446: 						&amp;result[cursor_position],
+447: 						len-cursor_position+1);
+448: 				result[cursor_position] = res;
+449: 				cursor_position++;
+450: 				cursor_form_win++;
+451: 				len++;
+"/>
+    <error file="/home/huangyunyou/JF/fiasco/tool/kconfig/scripts/kconfig/symbol.c" line="1024" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [sym_match_arr] suggests that it may be null, but it has already been dereferenced at line 1022." web_identify="{&quot;identify&quot;:&quot;sym_match_arr&quot;}" func_info="struct symbol * * sym_re_search ( const char * pattern )" content="1014: 			sym_match_arr = tmp;
+1015: 		}
+1016: 		sym_calc_value(sym);
+1017: 		/* As regexec returned 0, we know we have a match, so
+1018: 		 * we can use match[0].rm_[se]o without further checks
+1019: 		 */
+1020: 		sym_match_arr[cnt].so = match[0].rm_so;
+1021: 		sym_match_arr[cnt].eo = match[0].rm_eo;
+1022: 		sym_match_arr[cnt++].sym = sym;
+1023: 	}
+1024: 	if (sym_match_arr) {
+1025: 		qsort(sym_match_arr, cnt, sizeof(struct sym_match), sym_rel_comp);
+1026: 		sym_arr = malloc((cnt+1) * sizeof(struct symbol *));
+1027: 		if (!sym_arr)
+1028: 			goto sym_re_search_free;
+1029: 		for (i = 0; i &lt; cnt; i++)
+1030: 			sym_arr[i] = sym_match_arr[i].sym;
+1031: 		sym_arr[cnt] = NULL;
+1032: 	}
+1033: sym_re_search_free:
+1034: 	/* sym_match_arr can be NULL if no match, but free(NULL) is OK */
+"/>
+
+</results>

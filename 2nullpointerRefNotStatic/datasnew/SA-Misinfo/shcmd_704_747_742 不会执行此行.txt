@@ -1,0 +1,53 @@
+=== 函数内容 ===
+LITE_OS_SEC_TEXT_MINOR VOID OsShellHistoryShow(UINT32 value, ShellCB *shellCB)      //line 703
+{      //line 704
+    CmdKeyLink *cmd = NULL;      //line 705
+    CmdKeyLink *cmdNode = shellCB->cmdHistoryKeyLink;      //line 706
+    CmdKeyLink *cmdMask = shellCB->cmdMaskKeyLink;      //line 707
+    errno_t ret;      //line 708
+      //line 709
+    HISTORY_LOCK(shellCB);      //line 710
+    if (value == CMD_KEY_DOWN) {      //line 711
+        if (cmdMask == cmdNode) {      //line 712
+            goto END;      //line 713
+        }      //line 714
+      //line 715
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstNext, CmdKeyLink, list);      //line 716
+        if (cmd != cmdNode) {      //line 717
+            cmdMask = cmd;      //line 718
+        } else {      //line 719
+            goto END;      //line 720
+        }      //line 721
+    } else if (value == CMD_KEY_UP) {      //line 722
+        cmd = LOS_DL_LIST_ENTRY(cmdMask->list.pstPrev, CmdKeyLink, list);      //line 723
+        if (cmd != cmdNode) {      //line 724
+            cmdMask = cmd;      //line 725
+        } else {      //line 726
+            goto END;      //line 727
+        }      //line 728
+    }      //line 729
+      //line 730
+    while (shellCB->shellBufOffset--) {      //line 731
+        PRINTK("\b \b");      //line 732
+    }      //line 733
+    PRINTK("%s", cmdMask->cmdString);      //line 734
+    shellCB->shellBufOffset = strlen(cmdMask->cmdString);      //line 735
+    (VOID)memset_s(shellCB->shellBuf, SHOW_MAX_LEN, 0, SHOW_MAX_LEN);      //line 736
+    ret = memcpy_s(shellCB->shellBuf, SHOW_MAX_LEN, cmdMask->cmdString, shellCB->shellBufOffset);      //line 737
+    if (ret != EOK) {      //line 738
+        PRINT_ERR("%s, %d memcpy failed!\n", __FUNCTION__, __LINE__);      //line 739
+        goto END;      //line 740
+    }      //line 741
+    shellCB->cmdMaskKeyLink = (VOID *)cmdMask;      //line 742
+      //line 743
+END:      //line 744
+    HISTORY_UNLOCK(shellCB);      //line 745
+    return;      //line 746
+}      //line 747
+
+=== 不安全信息 ===
+函数 'OsShellHistoryShow' 的指针参数 'shellCB' 在解引用前未进行 NULL 检查
+
+=== 分析结果 ===
+不是漏洞(误报)的分析过程：  
+函数中`shellCB`参数在第706、707、710等行已多次解引用（如`shellCB->cmdHistoryKeyLink`），若`shellCB`为NULL，前置操作早已触发空指针错误，而非第742行才发生。第742行的`shellCB->cmdMaskKeyLink`赋值是前置有效操作的延续，并非因未检查NULL导致的漏洞。

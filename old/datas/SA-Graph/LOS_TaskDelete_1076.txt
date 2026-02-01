@@ -1,0 +1,106 @@
+LOS_TaskDelete(0x12f18) 
+<<<跳转指令: 000130dc: bl	#0x12660,跳转指令上下文: 000130b4: strh	r2, [r3, #4]
+000130b8: ldr	r3, [fp, #-8]
+000130bc: mvn	r2, #0
+000130c0: str	r2, [r3, #0x48]
+000130c4: ldr	r3, [fp, #-8]
+000130c8: mov	r2, #0
+000130cc: str	r2, [r3, #0x54]
+000130d0: ldr	r0, [fp, #-0x18]
+000130d4: bl	#0x19cd0
+000130d8: ldr	r0, [fp, #-8]
+000130dc: bl	#0x12660
+000130e0: ldr	r3, [fp, #-8]
+000130e4: ldrb	r3, [r3, #0xb]
+000130e8: ubfx	r3, r3, #7, #1
+000130ec: uxtb	r3, r3
+000130f0: mov	r1, r3
+000130f4: ldr	r0, [fp, #-8]
+000130f8: bl	#0x127e8
+000130fc: mov	r3, r0
+00013100: cmp	r3, #0>>>
+  OsTaskSyncWake(0x12660) 
+<<<跳转指令: 00012720: bl	#0x14b24,跳转指令上下文: 000126f8: movw	r1, #0x4008
+000126fc: movt	r1, #3
+00012700: movw	r0, #0x4014
+00012704: movt	r0, #3
+00012708: bl	#0x13e04
+0001270c: b	#0x1270c
+00012710: movw	r0, #0x4b40
+00012714: movt	r0, #4
+00012718: bl	#0x11794
+0001271c: ldr	r0, [fp, #-8]
+00012720: bl	#0x14b24
+00012724: ldr	r0, [fp, #-8]
+00012728: bl	#0x1472c
+0001272c: movw	r0, #0x4b40
+00012730: movt	r0, #4
+00012734: bl	#0x11768
+00012738: nop	
+0001273c: sub	sp, fp, #4
+00012740: pop	{fp, pc}
+00012744: str	fp, [sp, #-4]!>>>
+  LOS_SemPost(0x14b24) 
+<<<跳转指令: 00014cc0: bl	#0x13578,跳转指令上下文: 00014c98: bne	#0x14cec
+00014c9c: ldr	r3, [fp, #-0x24]
+00014ca0: ldr	r3, [r3, #0xc]
+00014ca4: sub	r3, r3, #0x34
+00014ca8: str	r3, [fp, #-0x14]
+00014cac: ldr	r3, [fp, #-0x14]
+00014cb0: mov	r2, #0
+00014cb4: str	r2, [r3, #0x1c]
+00014cb8: mov	r1, #8
+00014cbc: ldr	r0, [fp, #-0x14]
+00014cc0: bl	#0x13578
+00014cc4: ldr	r3, [fp, #-0x20]
+00014cc8: mov	r1, r3
+00014ccc: movw	r0, #0x4b40
+00014cd0: movt	r0, #4
+00014cd4: bl	#0x142a4
+00014cd8: mov	r0, #0xf
+00014cdc: bl	#0x1ad0c
+00014ce0: bl	#0x141e0
+00014ce4: mov	r3, #0>>>
+  OsTaskWake(0x13578) 
+<<<跳转指令: 00013644: bl	#0x17dec,跳转指令上下文: 0001361c: orr	r3, r3, #4
+00013620: uxth	r2, r3
+00013624: ldr	r3, [fp, #-8]
+00013628: strh	r2, [r3, #4]
+0001362c: ldr	r3, [fp, #-8]
+00013630: add	r2, r3, #0x34
+00013634: ldr	r3, [fp, #-8]
+00013638: ldrh	r3, [r3, #6]
+0001363c: mov	r1, r3
+00013640: mov	r0, r2
+00013644: bl	#0x17dec
+00013648: nop	
+0001364c: sub	sp, fp, #4
+00013650: pop	{fp, pc}
+00013654: push	{fp, lr}
+00013658: add	fp, sp, #4
+0001365c: sub	sp, sp, #0x10
+00013660: mov	r3, #0
+00013664: str	r3, [fp, #-8]
+00013668: bl	#0x1a7d0>>>
+  OsPriQueueEnqueue(0x17dec) 
+<<<跳转指令: 00017eb8: bl	#0x17a9c,跳转指令上下文: 00017e90: movt	r3, #4
+00017e94: str	r2, [r3]
+00017e98: movw	r3, #0x4c5c
+00017e9c: movt	r3, #4
+00017ea0: ldr	r2, [r3]
+00017ea4: ldr	r3, [fp, #-0xc]
+00017ea8: lsl	r3, r3, #3
+00017eac: add	r3, r2, r3
+00017eb0: ldr	r1, [fp, #-8]
+00017eb4: mov	r0, r3
+00017eb8: bl	#0x17a9c
+00017ebc: nop	
+00017ec0: sub	sp, fp, #4
+00017ec4: pop	{fp, pc}
+00017ec8: push	{fp, lr}
+00017ecc: add	fp, sp, #4
+00017ed0: sub	sp, sp, #0x10
+00017ed4: str	r0, [fp, #-0x10]
+00017ed8: mov	r3, #0
+00017edc: str	r3, [fp, #-8]>>>
+  LOS_ListTailInsert(0x17a9c)

@@ -1,0 +1,428 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+void mutex_lock(mutex_t * mutex)
+{      //line 206
+#if (MAXTHREADS > 1)      //line 207
+    mutex_lock_internal(mutex, true);      //line 208
+#else      //line 209
+    /* dummy implementation for when no scheduler is used */      //line 210
+    /* (ab)use next pointer as lock variable */      //line 211
+    volatile uintptr_t *lock = (void *)&mutex->queue.next;      //line 212
+      //line 213
+    /* spin until lock is released (e.g. by interrupt).      //line 214
+     *      //line 215
+     * Note: since only the numbers 0 and 1 are ever stored in lock, this      //line 216
+     * read does not need to be atomic here - even while a concurrent write      //line 217
+     * is performed on lock, a read will still either yield 0 or 1 (so the old      //line 218
+     * or new value, which both is fine), even if the lock is read out byte-wise      //line 219
+     * (e.g. on AVR).      //line 220
+     */      //line 221
+    while (*lock) {}      //line 222
+      //line 223
+    /* set lock variable */      //line 224
+    *lock = 1;      //line 225
+#endif      //line 226
+}      //line 227
+此函数可能存在的漏洞:静态方法 'mutex_lock' 的参数 'mutex' 在解引用前未进行NULL检查，且调用者 'gnrc_tcp_send' 也未进行NULL检查
+[调用函数定义]
+ssize_t gnrc_tcp_send(gnrc_tcp_tcb_t * tcb, const void * data, const size_t len, const uint32_t timeout_duration_ms)
+{      //line 683
+    TCP_DEBUG_ENTER;      //line 684
+    assert(tcb != NULL);      //line 685
+    assert(data != NULL);      //line 686
+      //line 687
+    msg_t msg;      //line 688
+    msg_t msg_queue[TCP_MSG_QUEUE_SIZE];      //line 689
+    mbox_t mbox = MBOX_INIT(msg_queue, TCP_MSG_QUEUE_SIZE);      //line 690
+    evtimer_mbox_event_t event_user_timeout;      //line 691
+    evtimer_mbox_event_t event_probe_timeout;      //line 692
+    uint32_t probe_timeout_duration_ms = 0;      //line 693
+    ssize_t ret = 0;      //line 694
+    bool probing_mode = false;      //line 695
+    _gnrc_tcp_fsm_state_t state = 0;      //line 696
+      //line 697
+    /* Lock the TCB for this function call */      //line 698
+    mutex_lock(&(tcb->function_lock));      //line 699
+      //line 700
+    /* Check if connection is in a valid state */      //line 701
+    state = _gnrc_tcp_fsm_get_state(tcb);      //line 702
+    if (state != FSM_STATE_ESTABLISHED && state != FSM_STATE_CLOSE_WAIT) {      //line 703
+        mutex_unlock(&(tcb->function_lock));      //line 704
+        TCP_DEBUG_ERROR("-ENOTCONN: TCB is not connected.");      //line 705
+        TCP_DEBUG_LEAVE;      //line 706
+        return -ENOTCONN;      //line 707
+    }      //line 708
+      //line 709
+    /* Early return for zero length payloads to send */      //line 710
+    if (!len) {      //line 711
+        mutex_unlock(&(tcb->function_lock));      //line 712
+        TCP_DEBUG_LEAVE;      //line 713
+        return 0;      //line 714
+    }      //line 715
+      //line 716
+    /* Setup messaging */      //line 717
+    _gnrc_tcp_fsm_set_mbox(tcb, &mbox);      //line 718
+      //line 719
+    /* Setup connection timeout */      //line 720
+    _sched_connection_timeout(&tcb->event_misc, &mbox);      //line 721
+      //line 722
+    if ((0 < timeout_duration_ms) && (timeout_duration_ms != GNRC_TCP_NO_TIMEOUT)) {      //line 723
+        _sched_mbox(&event_user_timeout, timeout_duration_ms,      //line 724
+                    MSG_TYPE_USER_SPEC_TIMEOUT, &mbox);      //line 725
+    }      //line 726
+      //line 727
+    /* Loop until something was sent and acked */      //line 728
+    while (ret == 0 || tcb->pkt_retransmit != NULL) {      //line 729
+        state = _gnrc_tcp_fsm_get_state(tcb);      //line 730
+      //line 731
+        /* Check if the connections state is closed. If so, a reset was received */      //line 732
+        if (state == FSM_STATE_CLOSED) {      //line 733
+            TCP_DEBUG_ERROR("-ECONNRESET: Connection was reset by peer.");      //line 734
+            ret = -ECONNRESET;      //line 735
+            break;      //line 736
+        }      //line 737
+      //line 738
+        /* If the send window is closed: Setup Probing */      //line 739
+        if (tcb->snd_wnd <= 0) {      //line 740
+            /* If this is the first probe: Setup probing duration */      //line 741
+            if (!probing_mode) {      //line 742
+                probing_mode = true;      //line 743
+                probe_timeout_duration_ms = tcb->rto;      //line 744
+            }      //line 745
+            /* Setup probe timeout */      //line 746
+            _unsched_mbox(&event_probe_timeout);      //line 747
+            _sched_mbox(&event_probe_timeout, probe_timeout_duration_ms,      //line 748
+                        MSG_TYPE_PROBE_TIMEOUT, &mbox);      //line 749
+        }      //line 750
+      //line 751
+        /* Try to send data in case there nothing has been sent and we are not probing */      //line 752
+        if (ret == 0 && !probing_mode) {      //line 753
+            ret = _gnrc_tcp_fsm(tcb, FSM_EVENT_CALL_SEND, NULL, (void *) data, len);      //line 754
+        }      //line 755
+      //line 756
+        /* Wait for responses */      //line 757
+        mbox_get(&mbox, &msg);      //line 758
+        switch (msg.type) {      //line 759
+            case MSG_TYPE_CONNECTION_TIMEOUT:      //line 760
+                TCP_DEBUG_INFO("Received MSG_TYPE_CONNECTION_TIMEOUT.");      //line 761
+                _gnrc_tcp_fsm(tcb, FSM_EVENT_TIMEOUT_CONNECTION, NULL, NULL, 0);      //line 762
+                TCP_DEBUG_ERROR("-ECONNABORTED: Connection timed out.");      //line 763
+                ret = -ECONNABORTED;      //line 764
+                break;      //line 765
+      //line 766
+            case MSG_TYPE_USER_SPEC_TIMEOUT:      //line 767
+                TCP_DEBUG_INFO("Received MSG_TYPE_USER_SPEC_TIMEOUT.");      //line 768
+                _gnrc_tcp_fsm(tcb, FSM_EVENT_CLEAR_RETRANSMIT, NULL, NULL, 0);      //line 769
+                TCP_DEBUG_ERROR("-ETIMEDOUT: User specified timeout expired.");      //line 770
+                ret = -ETIMEDOUT;      //line 771
+                break;      //line 772
+      //line 773
+            case MSG_TYPE_PROBE_TIMEOUT:      //line 774
+                TCP_DEBUG_INFO("Received MSG_TYPE_PROBE_TIMEOUT.");      //line 775
+                /* Send probe */      //line 776
+                _gnrc_tcp_fsm(tcb, FSM_EVENT_SEND_PROBE, NULL, NULL, 0);      //line 777
+                probe_timeout_duration_ms += probe_timeout_duration_ms;      //line 778
+      //line 779
+                /* Boundary check for time interval between probes */      //line 780
+                if (probe_timeout_duration_ms < CONFIG_GNRC_TCP_PROBE_LOWER_BOUND_MS) {      //line 781
+                    probe_timeout_duration_ms = CONFIG_GNRC_TCP_PROBE_LOWER_BOUND_MS;      //line 782
+                }      //line 783
+                else if (probe_timeout_duration_ms > CONFIG_GNRC_TCP_PROBE_UPPER_BOUND_MS) {      //line 784
+                    probe_timeout_duration_ms = CONFIG_GNRC_TCP_PROBE_UPPER_BOUND_MS;      //line 785
+                }      //line 786
+                break;      //line 787
+      //line 788
+            case MSG_TYPE_NOTIFY_USER:      //line 789
+                TCP_DEBUG_INFO("Received MSG_TYPE_NOTIFY_USER.");      //line 790
+      //line 791
+                /* Connection is alive: Reset Connection Timeout */      //line 792
+                _unsched_mbox(&tcb->event_misc);      //line 793
+                _sched_connection_timeout(&tcb->event_misc, &mbox);      //line 794
+      //line 795
+                /* If the window re-opened and we are probing: Stop it */      //line 796
+                if (tcb->snd_wnd > 0 && probing_mode) {      //line 797
+                    probing_mode = false;      //line 798
+                    _unsched_mbox(&event_probe_timeout);      //line 799
+                }      //line 800
+                break;      //line 801
+      //line 802
+            default:      //line 803
+                TCP_DEBUG_ERROR("Received unexpected message.");      //line 804
+        }      //line 805
+    }      //line 806
+      //line 807
+    /* Cleanup */      //line 808
+    _gnrc_tcp_fsm_set_mbox(tcb, NULL);      //line 809
+    _unsched_mbox(&tcb->event_misc);      //line 810
+    _unsched_mbox(&event_probe_timeout);      //line 811
+    _unsched_mbox(&event_user_timeout);      //line 812
+    mutex_unlock(&(tcb->function_lock));      //line 813
+    TCP_DEBUG_LEAVE;      //line 814
+    return ret;      //line 815
+}      //line 816
+调用函数在第699行调用了被测函数
+[潜在漏洞描述]
+调用函数在第699行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 'mutex_lock' 的参数 'mutex' 在解引用前未进行NULL检查，且调用者 'gnrc_tcp_send' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第208行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+tcp.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

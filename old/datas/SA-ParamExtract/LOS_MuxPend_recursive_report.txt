@@ -1,0 +1,54 @@
+递归结构体API参数提取报告 - LOS_MuxPend
+================================================================================
+
+1. 文件: cmsis_liteos2.c:1012
+   位置: osMutexAcquire 函数中
+   完整声明: LOS_MuxPend(muxCB->muxId, timeout);
+   详细参数分析:
+     参数 0: muxCB->muxId
+       参数名: muxId
+       基础类型: muxCB
+       是否指针: False
+
+     参数 1: timeout
+       参数名: timeout
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: los_vfs.c:641
+   位置: LOS_Sync 函数中
+   完整声明: LOS_MuxPend(mp->m_mutex, LOS_WAIT_FOREVER);
+   详细参数分析:
+     参数 0: mp->m_mutex
+       参数名: m_mutex
+       基础类型: mp
+       是否指针: False
+
+     参数 1: LOS_WAIT_FOREVER
+       参数名: LOS_WAIT_FOREVER
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: bc95.c:202
+   位置: sota_cmd 函数中
+   完整声明: LOS_MuxPend(at->cmdMux, LOS_WAIT_FOREVER);
+   详细参数分析:
+     参数 0: at->cmdMux
+       参数名: cmdMux
+       基础类型: at
+       是否指针: False
+
+     参数 1: LOS_WAIT_FOREVER
+       参数名: LOS_WAIT_FOREVER
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

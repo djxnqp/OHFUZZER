@@ -1,0 +1,568 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+int SecSetupBracketTable(const SecUnsignedChar ** format, SecBracketTable * bracketTable)
+{      //line 1482
+    const SecUnsignedChar *fmt = *format;      //line 1483
+    SecUnsignedChar prevChar = 0;      //line 1484
+#if !(defined(SECUREC_COMPATIBLE_WIN_FORMAT))      //line 1485
+    if (*fmt == SECUREC_CHAR('{')) {      //line 1486
+        return -1;      //line 1487
+    }      //line 1488
+#endif      //line 1489
+    /* For building "table" data */      //line 1490
+    ++fmt; /* Skip [ */      //line 1491
+    bracketTable->mask = 0; /* Set all bits to 0 */      //line 1492
+    if (*fmt == SECUREC_CHAR('^')) {      //line 1493
+        ++fmt;      //line 1494
+        bracketTable->mask = (unsigned char)0xffU; /* Use 0xffU to set all bits to 1 */      //line 1495
+    }      //line 1496
+    if (*fmt == SECUREC_CHAR(']')) {      //line 1497
+        prevChar = SECUREC_CHAR(']');      //line 1498
+        ++fmt;      //line 1499
+        SecBracketSetBit(bracketTable->table, SECUREC_CHAR(']'));      //line 1500
+    }      //line 1501
+    while (*fmt != SECUREC_CHAR('\0') && *fmt != SECUREC_CHAR(']')) {      //line 1502
+        SecUnsignedChar expCh = *fmt;      //line 1503
+        ++fmt;      //line 1504
+        if (expCh != SECUREC_CHAR('-') || prevChar == 0 || *fmt == SECUREC_CHAR(']')) {      //line 1505
+            /* Normal character */      //line 1506
+            prevChar = expCh;      //line 1507
+            SecBracketSetBit(bracketTable->table, expCh);      //line 1508
+        } else {      //line 1509
+            /* For %[a-z] */      //line 1510
+            expCh = *fmt;   /* Get end of range */      //line 1511
+            ++fmt;      //line 1512
+            if (prevChar <= expCh) {  /* %[a-z] %[a-a] */      //line 1513
+                SecBracketSetBitRange(bracketTable->table, prevChar, expCh);      //line 1514
+            } else {      //line 1515
+                /* For %[z-a] */      //line 1516
+#if defined(SECUREC_COMPATIBLE_WIN_FORMAT)      //line 1517
+                /* Swap start and end characters */      //line 1518
+                SecBracketSetBitRange(bracketTable->table, expCh, prevChar);      //line 1519
+#else      //line 1520
+                SecBracketSetBit(bracketTable->table, SECUREC_CHAR('-'));      //line 1521
+                SecBracketSetBit(bracketTable->table, expCh);      //line 1522
+#endif      //line 1523
+            }      //line 1524
+            prevChar = 0;      //line 1525
+        }      //line 1526
+    }      //line 1527
+    *format = fmt;      //line 1528
+    return 0;      //line 1529
+}      //line 1530
+此函数可能存在的漏洞:静态方法 'SecSetupBracketTable' 的参数 'format' 在解引用前未进行NULL检查，且调用者 'SecInputSW' 也未进行NULL检查
+[调用函数定义]
+int SecInputSW(SecFileStream * stream, const wchar_t * cFormat, va_list argList)
+{      //line 1826
+    const SecUnsignedChar *format = (const SecUnsignedChar *)cFormat;      //line 1827
+    SecBracketTable bracketTable = SECUREC_INIT_BRACKET_TABLE;      //line 1828
+    SecScanSpec spec;      //line 1829
+    int doneCount = 0;      //line 1830
+    int formatError = 0;      //line 1831
+    int paraIsNull = 0;      //line 1832
+    int match = 0; /* When % is found , inc this value */      //line 1833
+    int errRet = 0;      //line 1834
+#if SECUREC_ENABLE_SCANF_FLOAT      //line 1835
+    SecFloatSpec floatSpec;      //line 1836
+    SecInitFloatSpec(&floatSpec);      //line 1837
+#endif      //line 1838
+    spec.ch = 0; /* Need to initialize to 0 */      //line 1839
+    spec.charCount = 0; /* Need to initialize to 0 */      //line 1840
+      //line 1841
+    /* Format must not NULL, use err < 1 to claer 845 */      //line 1842
+    while (errRet < 1 && *format != SECUREC_CHAR('\0')) {      //line 1843
+        /* Skip space in format and space in input */      //line 1844
+        if (SecIsSpace((SecInt)(int)(*format)) != 0) {      //line 1845
+            /* Read first no space char */      //line 1846
+            spec.ch = SecSkipSpaceChar(stream, &(spec.charCount));      //line 1847
+            /* Read the EOF cannot be returned directly here, because the case of " %n" needs to be handled */      //line 1848
+            /* Put fist no space char backup. put EOF back is also OK, and to modify the character count */      //line 1849
+            SecUnGetChar(spec.ch, stream, &(spec.charCount));      //line 1850
+            SecSkipSpaceFormat(&format);      //line 1851
+            continue;      //line 1852
+        }      //line 1853
+      //line 1854
+        if (*format != SECUREC_CHAR('%')) {      //line 1855
+            spec.ch = SecGetChar(stream, &(spec.charCount));      //line 1856
+            if ((int)(*format) != (int)(spec.ch)) {      //line 1857
+                SecUnGetChar(spec.ch, stream, &(spec.charCount));      //line 1858
+                break;      //line 1859
+            }      //line 1860
+            ++format;      //line 1861
+#if !defined(SECUREC_FOR_WCHAR) && defined(SECUREC_COMPATIBLE_VERSION)      //line 1862
+            if (SecFilterWcharInFormat(&spec, &format, stream) != 0) {      //line 1863
+                break;      //line 1864
+            }      //line 1865
+#endif      //line 1866
+            continue;      //line 1867
+        }      //line 1868
+      //line 1869
+        /* Now *format is % */      //line 1870
+        /* Set default value for each % */      //line 1871
+        SecSetDefaultScanSpec(&spec);      //line 1872
+        if (SecDecodeScanFlag(&format, &spec) != 0) {      //line 1873
+            formatError = 1;      //line 1874
+            ++errRet;      //line 1875
+            continue;      //line 1876
+        }      //line 1877
+        if (!SECUREC_FILED_WIDTH_ENOUGH(&spec)) {      //line 1878
+            /* 0 width in format */      //line 1879
+            ++errRet;      //line 1880
+            continue;      //line 1881
+        }      //line 1882
+      //line 1883
+        /* Update wchar flag for %S %C */      //line 1884
+        SecUpdateWcharFlagByType(*format, &spec);      //line 1885
+      //line 1886
+        spec.convChr = SECUREC_TO_LOWERCASE(*format);      //line 1887
+        spec.oriConvChr = spec.convChr; /* convChr may be modified to handle integer logic */      //line 1888
+        if (spec.convChr != 'n') {      //line 1889
+            if (spec.convChr != 'c' && spec.convChr != SECUREC_BRACE) {      //line 1890
+                spec.ch = SecSkipSpaceChar(stream, &(spec.charCount));      //line 1891
+            } else {      //line 1892
+                spec.ch = SecGetChar(stream, &(spec.charCount));      //line 1893
+            }      //line 1894
+            if (spec.ch == SECUREC_EOF) {      //line 1895
+                ++errRet;      //line 1896
+                continue;      //line 1897
+            }      //line 1898
+        }      //line 1899
+      //line 1900
+        /* Now no 0 width in format and get one char from input */      //line 1901
+        switch (spec.oriConvChr) {      //line 1902
+            case 'c': /* Also 'C' */      //line 1903
+                if (spec.widthSet == 0) {      //line 1904
+                    spec.widthSet = 1;      //line 1905
+                    spec.width = 1;      //line 1906
+                }      //line 1907
+                /* fall-through */ /* FALLTHRU */      //line 1908
+            case 's': /* Also 'S': */      //line 1909
+                /* fall-through */ /* FALLTHRU */      //line 1910
+            case SECUREC_BRACE:      //line 1911
+                /* Unset last char to stream */      //line 1912
+                SecUnGetChar(spec.ch, stream, &(spec.charCount));      //line 1913
+                /* Check dest buffer and size */      //line 1914
+                if (spec.suppress == 0) {      //line 1915
+                    spec.argPtr = (void *)va_arg(argList, void *);      //line 1916
+                    if (spec.argPtr == NULL) {      //line 1917
+                        paraIsNull = 1;      //line 1918
+                        ++errRet;      //line 1919
+                        continue;      //line 1920
+                    }      //line 1921
+                    /* Get the next argument, size of the array in characters */      //line 1922
+                    spec.arrayWidth = SECUREC_GET_ARRAYWIDTH(argList);      //line 1923
+                    if (SECUREC_ARRAY_WIDTH_IS_WRONG(spec)) {      //line 1924
+                        /* Do not clear buffer just go error */      //line 1925
+                        ++errRet;      //line 1926
+                        continue;      //line 1927
+                    }      //line 1928
+                    /* One element is needed for '\0' for %s and %[ */      //line 1929
+                    if (spec.convChr != 'c') {      //line 1930
+                        --spec.arrayWidth;      //line 1931
+                    }      //line 1932
+                } else {      //line 1933
+                    /* Set argPtr to  NULL  is necessary, in supress mode we don't use argPtr to store data */      //line 1934
+                    spec.argPtr = NULL;      //line 1935
+                }      //line 1936
+      //line 1937
+                if (spec.convChr == SECUREC_BRACE) {      //line 1938
+                    /* Malloc when first %[ is meet  for wchar version */      //line 1939
+#ifdef SECUREC_FOR_WCHAR      //line 1940
+                    if (SecAllocBracketTable(&bracketTable) != 0) {      //line 1941
+                        ++errRet;      //line 1942
+                        continue;      //line 1943
+                    }      //line 1944
+#endif      //line 1945
+                    (void)SECUREC_MEMSET_FUNC_OPT(bracketTable.table, 0, (size_t)SECUREC_BRACKET_TABLE_SIZE);      //line 1946
+                    if (SecSetupBracketTable(&format, &bracketTable) != 0) {      //line 1947
+                        ++errRet;      //line 1948
+                        continue;      //line 1949
+                    }      //line 1950
+      //line 1951
+                    if (*format == SECUREC_CHAR('\0')) {      //line 1952
+                        /* Default add string terminator */      //line 1953
+                        SecAddEndingZero(spec.argPtr, &spec);      //line 1954
+                        ++errRet;      //line 1955
+                        /* Truncated format */      //line 1956
+                        continue;      //line 1957
+                    }      //line 1958
+                }      //line 1959
+      //line 1960
+                /* Set completed.  Now read string or character */      //line 1961
+                if (SecInputString(stream, &spec, &bracketTable, &doneCount) != 0) {      //line 1962
+                    ++errRet;      //line 1963
+                    continue;      //line 1964
+                }      //line 1965
+                break;      //line 1966
+            case 'p':      //line 1967
+                /* Make %hp same as %p */      //line 1968
+                spec.numberWidth = SECUREC_NUM_WIDTH_INT;      //line 1969
+#ifdef SECUREC_ON_64BITS      //line 1970
+                spec.numberArgType = 1;      //line 1971
+#endif      //line 1972
+                /* fall-through */ /* FALLTHRU */      //line 1973
+            case 'o': /* fall-through */ /* FALLTHRU */      //line 1974
+            case 'u': /* fall-through */ /* FALLTHRU */      //line 1975
+            case 'd': /* fall-through */ /* FALLTHRU */      //line 1976
+            case 'i': /* fall-through */ /* FALLTHRU */      //line 1977
+            case 'x':      //line 1978
+                /* Unset last char to stream */      //line 1979
+                SecUnGetChar(spec.ch, stream, &(spec.charCount));      //line 1980
+                if (SecInputNumber(stream, &spec) != 0) {      //line 1981
+                    ++errRet;      //line 1982
+                    continue;      //line 1983
+                }      //line 1984
+                if (spec.suppress == 0) {      //line 1985
+                    spec.argPtr = (void *)va_arg(argList, void *);      //line 1986
+                    if (spec.argPtr == NULL) {      //line 1987
+                        paraIsNull = 1;      //line 1988
+                        ++errRet;      //line 1989
+                        continue;      //line 1990
+                    }      //line 1991
+                    SecAssignNumber(&spec);      //line 1992
+                    ++doneCount;      //line 1993
+                }      //line 1994
+                break;      //line 1995
+            case 'n': /* Char count */      //line 1996
+                if (spec.suppress == 0) {      //line 1997
+                    spec.argPtr = (void *)va_arg(argList, void *);      //line 1998
+                    if (spec.argPtr == NULL) {      //line 1999
+                        paraIsNull = 1;      //line 2000
+                        ++errRet;      //line 2001
+                        continue;      //line 2002
+                    }      //line 2003
+                    spec.number = (unsigned long)(unsigned int)(spec.charCount);      //line 2004
+                    spec.numberArgType = 0;      //line 2005
+                    SecAssignNumber(&spec);      //line 2006
+                }      //line 2007
+                break;      //line 2008
+            case 'e': /* fall-through */ /* FALLTHRU */      //line 2009
+            case 'f': /* fall-through */ /* FALLTHRU */      //line 2010
+            case 'g': /* Scan a float */      //line 2011
+                /* Unset last char to stream */      //line 2012
+                SecUnGetChar(spec.ch, stream, &(spec.charCount));      //line 2013
+#if SECUREC_ENABLE_SCANF_FLOAT      //line 2014
+                if (SecInputFloat(stream, &spec, &floatSpec) != 0) {      //line 2015
+                    ++errRet;      //line 2016
+                    continue;      //line 2017
+                }      //line 2018
+                if (spec.suppress == 0) {      //line 2019
+                    spec.argPtr = (void *)va_arg(argList, void *);      //line 2020
+                    if (spec.argPtr == NULL) {      //line 2021
+                        ++errRet;      //line 2022
+                        paraIsNull = 1;      //line 2023
+                        continue;      //line 2024
+                    }      //line 2025
+                    if (SecAssignFloat(&floatSpec, &spec) != 0) {      //line 2026
+                        ++errRet;      //line 2027
+                        continue;      //line 2028
+                    }      //line 2029
+                    ++doneCount;      //line 2030
+                }      //line 2031
+                break;      //line 2032
+#else /* SECUREC_ENABLE_SCANF_FLOAT */      //line 2033
+                ++errRet;      //line 2034
+                continue;      //line 2035
+#endif      //line 2036
+            default:      //line 2037
+                if ((int)(*format) != (int)spec.ch) {      //line 2038
+                    SecUnGetChar(spec.ch, stream, &(spec.charCount));      //line 2039
+                    formatError = 1;      //line 2040
+                    ++errRet;      //line 2041
+                    continue;      //line 2042
+                } else {      //line 2043
+                    --match; /* Compensate for the self-increment of the following code */      //line 2044
+                }      //line 2045
+                break;      //line 2046
+        }      //line 2047
+        ++match;      //line 2048
+        ++format;      //line 2049
+    }      //line 2050
+      //line 2051
+#ifdef SECUREC_FOR_WCHAR      //line 2052
+    SecFreeBracketTable(&bracketTable);      //line 2053
+#endif      //line 2054
+      //line 2055
+#if SECUREC_ENABLE_SCANF_FLOAT      //line 2056
+    SecFreeFloatSpec(&floatSpec, &doneCount);      //line 2057
+#endif      //line 2058
+      //line 2059
+#if SECUREC_ENABLE_SCANF_FILE      //line 2060
+    SecAdjustStream(stream);      //line 2061
+#endif      //line 2062
+      //line 2063
+    if (spec.ch == SECUREC_EOF) {      //line 2064
+        return ((doneCount != 0 || match != 0) ? doneCount : SECUREC_SCANF_EINVAL);      //line 2065
+    }      //line 2066
+    if (formatError != 0 || paraIsNull != 0) {      //line 2067
+        /* Invalid Input Format or parameter, but not meet EOF */      //line 2068
+        return SECUREC_SCANF_ERROR_PARA;      //line 2069
+    }      //line 2070
+    return doneCount;      //line 2071
+}      //line 2072
+调用函数在第1947行调用了被测函数
+[潜在漏洞描述]
+调用函数在第1947行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 'SecSetupBracketTable' 的参数 'format' 在解引用前未进行NULL检查，且调用者 'SecInputSW' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第1483行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+secinput.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

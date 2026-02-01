@@ -1,0 +1,2719 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results>
+    <error file="/home/huangyunyou/JF/riot-os/build/pkg/paho-mqtt/MQTTClient/src/mbed/MQTTmbed.h" line="26" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Countdown::interval_end_ms,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Countdown::interval_end_ms,&quot;}" func_info="Countdown" content="16:  *******************************************************************************/
+17: 
+18: #if !defined(MQTT_MBED_H)
+19: #define MQTT_MBED_H
+20: 
+21: #include &quot;mbed.h&quot;
+22: 
+23: class Countdown
+24: {
+25: public:
+26:     Countdown() : t()
+27:     {
+28: 
+29:     }
+30: 
+31:     Countdown(int ms) : t()
+32:     {
+33:         countdown_ms(ms);
+34:     }
+35: 
+36: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/cc2538/periph/timer.c" line="384" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;isr_ctx[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void irq_handler ( tim_t tim , int channel )" content="374:     uint32_t mis;
+375:     /* Latch the active interrupt flags */
+376:     mis = dev(tim)-&gt;MIS &amp; chn_isr_cfg[channel].mask;
+377:     /* Clear the latched interrupt flags */
+378:     dev(tim)-&gt;ICR = mis;
+379: 
+380:     if (mis &amp; chn_isr_cfg[channel].flag) {
+381:         /* Disable further match interrupts for this timer/channel */
+382:         dev(tim)-&gt;IMR &amp;= ~chn_isr_cfg[channel].flag;
+383:         /* Invoke the callback function */
+384:         isr_ctx[tim].cb(isr_ctx[tim].arg, channel);
+385:     }
+386: 
+387:     cortexm_isr_end();
+388: }
+389: 
+390: void isr_timer0_chan0(void)
+391: {
+392:     irq_handler(0, 0);
+393: }
+394: void isr_timer0_chan1(void)
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/cc26xx_cc13xx/periph/uart.c" line="222" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;ctx[1]&apos; accessed at index 1, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void isr_uart ( uart_t uart )" content="212: 
+213:     uart_regs_t *uart_reg = uart_config[uart].regs;
+214: 
+215:     /* remember pending interrupts */
+216:     uint32_t mis = uart_reg-&gt;MIS;
+217:     /* clear them */
+218:     uart_reg-&gt;ICR = mis;
+219: 
+220:     /* read received byte and pass it to the RX callback */
+221:     if (mis &amp; UART_MIS_RXMIS) {
+222:         ctx[uart].rx_cb(ctx[uart].arg, (uint8_t)uart_reg-&gt;DR);
+223:     }
+224: 
+225:     cortexm_isr_end();
+226: }
+227: 
+228: void isr_uart0(void) {
+229:     isr_uart(0);
+230: }
+231: 
+232: void isr_uart1(void) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/cc26xx_cc13xx/periph/uart.c" line="85" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Either the condition &apos;uart==1&apos; is redundant or the array &apos;ctx[1]&apos; is accessed at index 1, which is out of bounds." web_identify="" func_info="int uart_init ( uart_t uart , int baudrate , uart_rx_cb_t rx_cb , void * arg )" content="75:         }
+76:     }
+77: #endif
+78: 
+79:     uart_poweron(uart);
+80: 
+81:     /* disable and reset the UART */
+82:     uart_reg-&gt;CTL = 0;
+83: 
+84:     /* save context */
+85:     ctx[uart].rx_cb = rx_cb;
+86:     ctx[uart].arg = arg;
+87: 
+88:     /* configure pins */
+89:     if (uart == 0) {
+90:         IOC-&gt;CFG[tx_pin] =  IOCFG_PORTID_UART0_TX;
+91:         IOC-&gt;CFG[rx_pin] = (IOCFG_PORTID_UART0_RX | IOCFG_INPUT_ENABLE);
+92: #ifdef MODULE_PERIPH_UART_HW_FC
+93:         if (rts_pin != GPIO_UNDEF &amp;&amp; cts_pin != GPIO_UNDEF) {
+94:             IOC-&gt;CFG[rts_pin] =  IOCFG_PORTID_UART0_RTS;
+95:             IOC-&gt;CFG[cts_pin] = (IOCFG_PORTID_UART0_CTS | IOCFG_INPUT_ENABLE);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/cc26xx_cc13xx/periph/uart.c" line="86" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Either the condition &apos;uart==1&apos; is redundant or the array &apos;ctx[1]&apos; is accessed at index 1, which is out of bounds." web_identify="" func_info="int uart_init ( uart_t uart , int baudrate , uart_rx_cb_t rx_cb , void * arg )" content="76:     }
+77: #endif
+78: 
+79:     uart_poweron(uart);
+80: 
+81:     /* disable and reset the UART */
+82:     uart_reg-&gt;CTL = 0;
+83: 
+84:     /* save context */
+85:     ctx[uart].rx_cb = rx_cb;
+86:     ctx[uart].arg = arg;
+87: 
+88:     /* configure pins */
+89:     if (uart == 0) {
+90:         IOC-&gt;CFG[tx_pin] =  IOCFG_PORTID_UART0_TX;
+91:         IOC-&gt;CFG[rx_pin] = (IOCFG_PORTID_UART0_RX | IOCFG_INPUT_ENABLE);
+92: #ifdef MODULE_PERIPH_UART_HW_FC
+93:         if (rts_pin != GPIO_UNDEF &amp;&amp; cts_pin != GPIO_UNDEF) {
+94:             IOC-&gt;CFG[rts_pin] =  IOCFG_PORTID_UART0_RTS;
+95:             IOC-&gt;CFG[cts_pin] = (IOCFG_PORTID_UART0_CTS | IOCFG_INPUT_ENABLE);
+96:         }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/efm32/periph/timer_series01.c" line="304" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;isr_ctx[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void _timer_isr ( tim_t dev )" content="294: {
+295:     if (_is_letimer(dev)) {
+296: #if LETIMER_COUNT
+297:         LETIMER_TypeDef *tim = timer_config[dev].timer.dev;
+298: 
+299:         for (int i = 0; i &lt; timer_config[dev].channel_numof; i++) {
+300:             if (tim-&gt;IF &amp; (LETIMER_IF_COMP0 &lt;&lt; i))
+301:             {
+302:                 LETIMER_IntDisable(tim, LETIMER_IEN_COMP0 &lt;&lt; i);
+303:                 LETIMER_IntClear(tim, LETIMER_IFC_COMP0 &lt;&lt; i);
+304:                 isr_ctx[dev].cb(isr_ctx[dev].arg, i);
+305:             }
+306:         }
+307: #endif
+308:     }
+309:     else {
+310:         TIMER_TypeDef *tim = timer_config[dev].timer.dev;
+311: 
+312:         for (int i = 0; i &lt; timer_config[dev].channel_numof; i++) {
+313:             if (tim-&gt;IF &amp; (TIMER_IF_CC0 &lt;&lt; i)) {
+314:                 tim-&gt;CC[i].CTRL = _TIMER_CC_CTRL_MODE_OFF;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/efm32/periph/timer_series01.c" line="316" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;isr_ctx[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void _timer_isr ( tim_t dev )" content="306:         }
+307: #endif
+308:     }
+309:     else {
+310:         TIMER_TypeDef *tim = timer_config[dev].timer.dev;
+311: 
+312:         for (int i = 0; i &lt; timer_config[dev].channel_numof; i++) {
+313:             if (tim-&gt;IF &amp; (TIMER_IF_CC0 &lt;&lt; i)) {
+314:                 tim-&gt;CC[i].CTRL = _TIMER_CC_CTRL_MODE_OFF;
+315:                 tim-&gt;IFC = (TIMER_IFC_CC0 &lt;&lt; i);
+316:                 isr_ctx[dev].cb(isr_ctx[dev].arg, i);
+317:             }
+318:         }
+319:     }
+320:     cortexm_isr_end();
+321: }
+322: 
+323: #ifdef TIMER_0_ISR
+324: void TIMER_0_ISR(void)
+325: {
+326:     _timer_isr(0);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/esp8266/vendor/esp-idf/nvs_flash/src/nvs_page.hpp" line="141" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Header::mState,mSeqNumber,mCrc32,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Header::mState,mSeqNumber,mCrc32,&quot;}" func_info="nvs::Page::Header" content="131: 
+132:     esp_err_t erase();
+133: 
+134:     void debugDump() const;
+135: 
+136: protected:
+137: 
+138:     class Header
+139:     {
+140:     public:
+141:         Header()
+142:         {
+143:             std::fill_n(mReserved, sizeof(mReserved)/sizeof(mReserved[0]), UINT32_MAX);
+144:         }
+145: 
+146:         PageState mState;       // page state
+147:         uint32_t mSeqNumber;    // sequence number of this page
+148:         uint32_t mReserved[5];  // unused, must be 0xffffffff
+149:         uint32_t mCrc32;        // crc of everything except mState
+150: 
+151:         uint32_t calculateCrc32();
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/esp8266/vendor/esp-idf/nvs_flash/src/nvs_storage.hpp" line="48" id="uninit" subid="uninitMemberVar" severity="Warning" msg="Member variable &apos;Storage::mPageCount,mNamespaceUsage,&apos; is not initialized in the constructor." web_identify="{&quot;identify&quot;:&quot;Storage::mPageCount,mNamespaceUsage,&quot;}" func_info="nvs::Storage" content="38:     public:
+39:         char mName[Item::MAX_KEY_LENGTH + 1];
+40:         uint8_t mIndex;
+41:     };
+42: 
+43:     typedef intrusive_list&lt;NamespaceEntry&gt; TNamespaces;
+44: 
+45: public:
+46:     ~Storage();
+47: 
+48:     Storage(const char *pName = NVS_DEFAULT_PART_NAME) : mPartitionName(pName) { };
+49: 
+50:     esp_err_t init(uint32_t baseSector, uint32_t sectorCount);
+51: 
+52:     bool isValid() const;
+53: 
+54:     esp_err_t createOrOpenNamespace(const char* nsName, bool canCreate, uint8_t&amp; nsIndex);
+55: 
+56:     esp_err_t writeItem(uint8_t nsIndex, ItemType datatype, const char* key, const void* data, size_t dataSize);
+57: 
+58:     esp_err_t readItem(uint8_t nsIndex, ItemType datatype, const char* key, void* data, size_t dataSize);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/esp8266/vendor/esp-idf/spi_flash/spi_flash.c" line="84" id="nullpointer" subid="checkNullDefect" severity="Critical" msg="It&apos;s wrong way to check if [p_cmd] is null, this is usually caused by misusing &amp;&amp; and ||, e.g. if(p != NULL || p-&gt;a == 42)" web_identify="{&quot;identify&quot;:&quot;p_cmd&quot;}" func_info="bool spi_user_cmd ( spi_cmd_dir_t mode , spi_cmd_t * p_cmd )" content="74:     0xffff
+75: };
+76: 
+77: uint8_t FlashIsOnGoing = 0;
+78: 
+79: bool spi_user_cmd(spi_cmd_dir_t mode, spi_cmd_t *p_cmd)
+80: {
+81:     bool ret;
+82:     FLASH_INTR_DECLARE(c_tmp);
+83: 
+84:     if ((p_cmd-&gt;addr_len != 0 &amp;&amp; p_cmd-&gt;addr == NULL)
+85:             || (p_cmd-&gt;data_len != 0 &amp;&amp; p_cmd-&gt;data == NULL)
+86:             || (p_cmd == NULL)) {
+87:         return false;
+88:     }
+89: 
+90:     FLASH_INTR_LOCK(c_tmp);
+91:     FlashIsOnGoing = 1;
+92: 
+93:     ret = spi_user_cmd_raw(&amp;flashchip, mode, p_cmd);
+94: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/gd32v/periph/spi.c" line="263" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [outbuf] suggests that it may be null, but it has already been dereferenced at line 254." web_identify="{&quot;identify&quot;:&quot;outbuf&quot;}" func_info="static void _transfer_no_dma ( spi_t bus , const void * out , void * in , long len )" content="253:             while (!(dev(bus)-&gt;STAT &amp; SPI0_STAT_TBE_Msk)) {}
+254:             *DR = outbuf[i];
+255:         }
+256:         /* wait until everything is finished and empty the receive buffer */
+257:         while (!(dev(bus)-&gt;STAT &amp; SPI0_STAT_TBE_Msk)) {}
+258:         while (dev(bus)-&gt;STAT &amp; SPI0_STAT_TRANS_Msk) {}
+259:         while (dev(bus)-&gt;STAT &amp; SPI0_STAT_RBNE_Msk) {
+260:             dev(bus)-&gt;DATA;       /* we might just read 2 bytes at once here */
+261:         }
+262:     }
+263:     else if (!outbuf) {
+264:         for (size_t i = 0; i &lt; len; i++) {
+265:             while (!(dev(bus)-&gt;STAT &amp; SPI0_STAT_TBE_Msk)) {}
+266:             *DR = 0;
+267:             while (!(dev(bus)-&gt;STAT &amp; SPI0_STAT_RBNE_Msk)) {}
+268:             inbuf[i] = *DR;
+269:         }
+270:     }
+271:     else {
+272:         for (size_t i = 0; i &lt; len; i++) {
+273:             while (!(dev(bus)-&gt;STAT &amp; SPI0_STAT_TBE_Msk)) {}
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/kinetis/periph/i2c.c" line="170" id="logic" subid="selfAssignment" severity="Warning" msg="Redundant assignment of &apos;i2c.S&apos; to itself." web_identify="{&quot;identify&quot;:&quot;i2c.S&quot;}" func_info="static void i2c_clear_irq_flags ( I2C_Type * i2c )" content="160:     if (ENABLE_INIT_DEBUG) {
+161:         DEBUG(&quot;i2c_divider: speed = %u, freq = %u, diff = %u, F = 0x%02x\n&quot;, speed, freq, diff, F);
+162:     }
+163:     return F;
+164: }
+165: 
+166: static inline void i2c_clear_irq_flags(I2C_Type *i2c)
+167: {
+168:     /* cppcheck-suppress selfAssignment
+169:      * (reason: intentional self assignment to clear all pending IRQs) */
+170:     i2c-&gt;S = i2c-&gt;S;
+171: }
+172: 
+173: void i2c_init(i2c_t dev)
+174: {
+175:     if (ENABLE_INIT_DEBUG) {
+176:         DEBUG(&quot;i2c_init: %u\n&quot;, (unsigned) dev);
+177:     }
+178:     assert((unsigned)dev &lt; I2C_NUMOF);
+179:     const i2c_conf_t *conf = &amp;i2c_config[dev];
+180:     I2C_Type *i2c = conf-&gt;i2c;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/kinetis/periph/timer.c" line="461" id="logic" subid="selfAssignment" severity="Warning" msg="Redundant assignment of &apos;hw.CSR&apos; to itself." web_identify="{&quot;identify&quot;:&quot;hw.CSR&quot;}" func_info="static int lptmr_set ( char dev , short timeout )" content="451:         else {
+452:             lptmr[dev].cmr = 0;
+453:         }
+454:     }
+455:     else if ((timeout &gt; 0) &amp;&amp; (hw-&gt;CSR &amp; LPTMR_CSR_TCF_MASK)) {
+456:         /* TCF is set, safe to update CMR live */
+457:         hw-&gt;CNR = 0;
+458:         hw-&gt;CMR = timeout + hw-&gt;CNR;
+459:         /* cppcheck-suppress selfAssignment
+460:          * (reason: intentional self assignment to clear all pending IRQs) */
+461:         hw-&gt;CSR = hw-&gt;CSR;
+462:         /* Enable timer and IRQ */
+463:         hw-&gt;CSR = LPTMR_CSR_TEN_MASK | LPTMR_CSR_TFC_MASK | LPTMR_CSR_TIE_MASK;
+464:     }
+465:     else {
+466:         lptmr_reload(dev, timeout);
+467:     }
+468:     irq_restore(mask);
+469:     return 0;
+470: }
+471: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/kinetis/periph/timer.c" line="495" id="logic" subid="selfAssignment" severity="Warning" msg="Redundant assignment of &apos;hw.CSR&apos; to itself." web_identify="{&quot;identify&quot;:&quot;hw.CSR&quot;}" func_info="static int lptmr_set_absolute ( char dev , short target )" content="485:         }
+486:         else {
+487:             lptmr[dev].cmr = 0;
+488:         }
+489:     }
+490:     else if (hw-&gt;CSR &amp; LPTMR_CSR_TCF_MASK) {
+491:         /* TCF is set, safe to update CMR live */
+492:         hw-&gt;CMR = target - lptmr[dev].cnr;
+493:         /* cppcheck-suppress selfAssignment
+494:          * (reason: intentional self assignment to clear all pending IRQs) */
+495:         hw-&gt;CSR = hw-&gt;CSR;
+496:         /* Enable timer and IRQ */
+497:         hw-&gt;CSR = LPTMR_CSR_TEN_MASK | LPTMR_CSR_TFC_MASK | LPTMR_CSR_TIE_MASK;
+498:     }
+499:     else {
+500:         uint16_t timeout = target - lptmr_read(dev);
+501:         lptmr_reload(dev, timeout);
+502:     }
+503:     irq_restore(mask);
+504:     return 0;
+505: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/lpc1768/periph/uart.c" line="138" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;config[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void irq_handler ( uart_t uart )" content="128: {
+129:     assert(uart &lt; UART_NUMOF);
+130:     LPC_SC-&gt;PCONP &amp;= ~(1 &lt;&lt; uart_config[uart].clk_offset);
+131: }
+132: 
+133: static void irq_handler(uart_t uart)
+134: {
+135:     assert(uart &lt; UART_NUMOF);
+136:     if (dev(uart)-&gt;LSR &amp; (1 &lt;&lt; 0)) {
+137:         uint8_t data = (uint8_t)dev(uart)-&gt;RBR;
+138:         config[uart].rx_cb(config[uart].arg, data);
+139:     }
+140:     cortexm_isr_end();
+141: }
+142: 
+143: #ifdef UART_0_ISR
+144: void UART_0_ISR(void)
+145: {
+146:     irq_handler(UART_DEV(0));
+147: }
+148: #endif
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/native/netdev_tap/netdev_tap.c" line="130" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [value] suggests that it may be null, but it has already been dereferenced at line 123." web_identify="{&quot;identify&quot;:&quot;value&quot;}" func_info="static int _get ( netdev_t * dev , netopt_t opt , void * value , long max_len )" content="120:             }
+121:             break;
+122:         case NETOPT_PROMISCUOUSMODE:
+123:             *((bool*)value) = (bool)_get_promiscuous(dev);
+124:             res = sizeof(bool);
+125:             break;
+126:         case NETOPT_IS_WIRED:
+127:             if (!_get_wired(dev)) {
+128:                 res = -ENOTSUP;
+129:             } else {
+130:                 if (value) {
+131:                     *((bool*)value) = true;
+132:                 }
+133:                 res = sizeof(bool);
+134:             }
+135:             break;
+136:         default:
+137:             res = netdev_eth_get(dev, opt, value, max_len);
+138:             break;
+139:     }
+140: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/native/periph/gpio_linux.c" line="113" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [ports] suggests that it may be null, but it has already been dereferenced at line 107." web_identify="{&quot;identify&quot;:&quot;ports&quot;}" func_info="void gpio_linux_teardown ( )" content="103:         if (ports[i].fd) {
+104:             real_close(ports[i].fd);
+105:         }
+106: #ifdef MODULE_PERIPH_GPIO_IRQ
+107:         if (ports[i].cbs) {
+108:             real_free(ports[i].cbs);
+109:         }
+110: #endif
+111:     }
+112: 
+113:     if (ports) {
+114:         real_free(ports);
+115:         ports = NULL;
+116:     }
+117: 
+118:     port_numof = 0;
+119: }
+120: 
+121: int gpio_init(gpio_t pin, gpio_mode_t mode)
+122: {
+123:     int res;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/native/startup.c" line="438" id="memleak" subid="memleak" severity="Warning" msg="Memory leak: zep_str" web_identify="{&quot;identify&quot;:&quot;zep_str&quot;}" func_info="" content="428:         socket_zep_params[zep].local_port = NULL;
+429:         _parse_ep_str(first_ep, &amp;socket_zep_params[zep].remote_addr,
+430:                       &amp;socket_zep_params[zep].remote_port);
+431:     }
+432:     else {
+433:         _parse_ep_str(first_ep, &amp;socket_zep_params[zep].local_addr,
+434:                       &amp;socket_zep_params[zep].local_port);
+435:         _parse_ep_str(second_ep, &amp;socket_zep_params[zep].remote_addr,
+436:                       &amp;socket_zep_params[zep].remote_port);
+437:     }
+438: }
+439: 
+440: #endif
+441: 
+442: /** @brief Initialization function pointer type */
+443: typedef void (*init_func_t)(int argc, char **argv, char **envp);
+444: #ifdef __APPLE__
+445: /* Taken from the sources of Apple&apos;s dyld launcher
+446:  * https://github.com/opensource-apple/dyld/blob/3f928f32597888c5eac6003b9199d972d49857b5/src/dyldInitialization.cpp#L85-L104
+447:  */
+448: /* Find the extents of the __DATA __mod_init_func section */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/native/startup.c" line="492" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;cmdline&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;cmdline&quot;}" func_info="" content="482:             count = real_read(cmdfd, cmdline + cmdlen, bufsize - cmdlen);
+483:             if (count &lt; 0) {
+484:                 if ((errno == EWOULDBLOCK) || (errno == EAGAIN)) {
+485:                     continue;
+486:                 }
+487:                 expect(0);
+488:             }
+489:             cmdlen += count;
+490:         } while (count &gt; 0);
+491:         real_close(cmdfd);
+492:         cmdline = realloc(cmdline, cmdlen);
+493: 
+494:         char *argpos = cmdline;
+495:         while ((size_t)argc &lt; argc_max) {
+496:             if (argpos == cmdline + cmdlen) {
+497:                 argv[argc] = NULL;
+498:                 break;
+499:             }
+500:             size_t len = strlen(argpos);
+501: 
+502:             argv[argc++] = argpos;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/native/syscalls.c" line="367" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [m] to null at line 361 implies that [m ] might be null.Dereferencing null pointer [m]." web_identify="{&quot;identify&quot;:&quot;m&quot;}" func_info="void vwarn ( const char * fmt , va_list args )" content="357:     char *m, *e;
+358: 
+359:     e = strerror(errno);
+360: 
+361:     if ((m = make_message(fmt, args)) == NULL) {
+362:         _native_write(STDERR_FILENO, &quot;malloc\n&quot;, 7);
+363:         real_exit(EXIT_FAILURE);
+364:     }
+365:     _native_write(STDERR_FILENO, _progname, strlen(_progname));
+366:     _native_write(STDERR_FILENO, &quot;: &quot;, 2);
+367:     _native_write(STDERR_FILENO, m, strlen(m));
+368:     _native_write(STDERR_FILENO, &quot;: &quot;, 2);
+369:     _native_write(STDERR_FILENO, e, strlen(e));
+370:     _native_write(STDERR_FILENO, &quot;\n&quot;, 1);
+371:     free(m);
+372: }
+373: 
+374: void vwarnx(const char *fmt, va_list args)
+375: {
+376:     char *m;
+377: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/native/syscalls.c" line="384" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [m] to null at line 378 implies that [m ] might be null.Dereferencing null pointer [m]." web_identify="{&quot;identify&quot;:&quot;m&quot;}" func_info="void vwarnx ( const char * fmt , va_list args )" content="374: void vwarnx(const char *fmt, va_list args)
+375: {
+376:     char *m;
+377: 
+378:     if ((m = make_message(fmt, args)) == NULL) {
+379:         _native_write(STDERR_FILENO, &quot;malloc\n&quot;, 7);
+380:         real_exit(EXIT_FAILURE);
+381:     }
+382:     _native_write(STDERR_FILENO, _progname, strlen(_progname));
+383:     _native_write(STDERR_FILENO, &quot;: &quot;, 2);
+384:     _native_write(STDERR_FILENO, m, strlen(m));
+385:     _native_write(STDERR_FILENO, &quot;\n&quot;, 1);
+386:     free(m);
+387: }
+388: 
+389: void verr(int eval, const char *fmt, va_list args)
+390: {
+391:     vwarn(fmt, args);
+392:     real_exit(eval);
+393: }
+394: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/nrf52/spi_twi_irq.c" line="189" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;_irq[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="void isr_spi2 ( )" content="179: 
+180: void ISR_SPIM1(void)
+181: {
+182:     _irq[1](_irq_arg[1]);
+183:     cortexm_isr_end();
+184: }
+185: 
+186: #ifdef NRF_SPIM2
+187: void isr_spi2(void)
+188: {
+189:     _irq[2](_irq_arg[2]);
+190:     cortexm_isr_end();
+191: }
+192: #endif
+193: 
+194: #ifdef NRF_SPIM3
+195: void isr_spi3(void)
+196: {
+197:     _irq[3](_irq_arg[3]);
+198:     cortexm_isr_end();
+199: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/nrf52/spi_twi_irq.c" line="189" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;_irq_arg[2]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="void isr_spi2 ( )" content="179: 
+180: void ISR_SPIM1(void)
+181: {
+182:     _irq[1](_irq_arg[1]);
+183:     cortexm_isr_end();
+184: }
+185: 
+186: #ifdef NRF_SPIM2
+187: void isr_spi2(void)
+188: {
+189:     _irq[2](_irq_arg[2]);
+190:     cortexm_isr_end();
+191: }
+192: #endif
+193: 
+194: #ifdef NRF_SPIM3
+195: void isr_spi3(void)
+196: {
+197:     _irq[3](_irq_arg[3]);
+198:     cortexm_isr_end();
+199: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/nrf52/spi_twi_irq.c" line="197" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;_irq[2]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="void isr_spi3 ( )" content="187: void isr_spi2(void)
+188: {
+189:     _irq[2](_irq_arg[2]);
+190:     cortexm_isr_end();
+191: }
+192: #endif
+193: 
+194: #ifdef NRF_SPIM3
+195: void isr_spi3(void)
+196: {
+197:     _irq[3](_irq_arg[3]);
+198:     cortexm_isr_end();
+199: }
+200: #endif /* NRF_SPIM3 */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/nrf52/spi_twi_irq.c" line="197" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;_irq_arg[2]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="void isr_spi3 ( )" content="187: void isr_spi2(void)
+188: {
+189:     _irq[2](_irq_arg[2]);
+190:     cortexm_isr_end();
+191: }
+192: #endif
+193: 
+194: #ifdef NRF_SPIM3
+195: void isr_spi3(void)
+196: {
+197:     _irq[3](_irq_arg[3]);
+198:     cortexm_isr_end();
+199: }
+200: #endif /* NRF_SPIM3 */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/qn908x/periph/adc.c" line="282" id="suspicious" subid="autovar" severity="Warning" msg="Returning the address of a stack variable [adc_data]." web_identify="{&quot;identify&quot;:&quot;adc_data&quot;}" func_info="int adc_sample ( adc_t line , adc_res_t res )" content="272:         /* TODO: Allow the board to configure the decimation. */
+273:         ADC_CFG_DOWN_SAMPLE_RATE(1) | /* down sample 32 */
+274:         ADC_CFG_DS_DATA_STABLE(7) |
+275:         ADC_CFG_SCAN_INTV(4); /* Switching ADC source every 32 clock cycles. */
+276: 
+277:     /* Need to wait for one ADC cycle before it can be started. */
+278:     ztimer_sleep(ZTIMER_USEC, adc_clock_cycle_us[QN908X_ADC_CLOCK]);
+279: 
+280:     /* Configure the destination of the ADC value read from the interrupt. */
+281:     volatile int32_t adc_data = 0;
+282:     adc_data_ptr = &amp;adc_data;
+283: 
+284:     /* Triggers the sample event. When done the interrupt will fire and release
+285:      * the mutex. */
+286:     ADC-&gt;CTRL |= ADC_CTRL_SW_START_MASK;
+287:     /* Wait for the interrupt to return a value in adc_data. */
+288:     mutex_lock(&amp;adc_sample_isr_lock);
+289:     mutex_unlock(&amp;adc_lock);
+290: 
+291:     int32_t ret = -1;
+292:     /* adc_data has 23-bit signed number, with the sign extended to an int32_t.
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/rpx0xx/periph/spi.c" line="243" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 2 byte arithmetic, and then used in a context that expects an expression of 4 bytes type." web_identify="{&quot;identify&quot;:&quot;best_cpsdvsrbest_scr*&quot;}" func_info="static void _calc_pl022_clk ( struct _pl022_clk_t * pl022_clk , spi_clk_t clk )" content="233:             _check_best_clk_result(dvsr, cur_dvsr, scr, cpsdvsr, &amp;best_diff,
+234:                                    &amp;best_scr, &amp;best_cpsdvsr);
+235:         }
+236:         while (dvsr &lt; cur_dvsr &amp;&amp; scr &gt; 0) {
+237:             scr -= 1;
+238:             cur_dvsr -= cpsdvsr;
+239:             _check_best_clk_result(dvsr, cur_dvsr, scr, cpsdvsr, &amp;best_diff,
+240:                                    &amp;best_scr, &amp;best_cpsdvsr);
+241:         }
+242:     }
+243:     uint32_t resulting_clk_hz = CLOCK_PERIPH / (best_cpsdvsr * best_scr);
+244: 
+245:     pl022_clk-&gt;clk = clk;
+246:     pl022_clk-&gt;cpsdvsr = best_cpsdvsr;
+247:     /* For scr, +1 is added internally. */
+248:     pl022_clk-&gt;scr = (best_scr - 1);
+249:     DEBUG(&quot;[rpx0xx] Values for spi clock divider registers CPSDVSR=%&quot; PRIu16
+250:           &quot;, SCR=%&quot; PRIu16 &quot;. Resulting clock is %&quot; PRIu32 &quot; Hz.\n&quot;,
+251:           best_cpsdvsr, best_scr - 1, resulting_clk_hz);
+252: }
+253: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/rpx0xx/periph/spi.c" line="360" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [outbuf] suggests that it may be null, but it has already been dereferenced at line 351." web_identify="{&quot;identify&quot;:&quot;outbuf&quot;}" func_info="static void _transfer_no_dma ( spi_t spi , const void * out , void * in , long len )" content="350:             while (!(dev-&gt;SSPSR &amp; SPI0_SSPSR_TFE_Msk)) {}
+351:             dev-&gt;SSPDR = outbuf[i];
+352:         }
+353:         /* wait until everything is finished and empty the receive buffer */
+354:         while (!(dev-&gt;SSPSR &amp; SPI0_SSPSR_TFE_Msk)) {}
+355:         while (dev-&gt;SSPSR &amp; SPI0_SSPSR_BSY_Msk) {}
+356:         while (dev-&gt;SSPSR &amp; SPI0_SSPSR_RNE_Msk) {
+357:             dev-&gt;SSPDR;
+358:         }
+359:     }
+360:     else if (!outbuf) {
+361:         for (size_t i = 0; i &lt; len; i++) {
+362:             while (!(dev-&gt;SSPSR &amp; SPI0_SSPSR_TFE_Msk)) {}
+363:             dev-&gt;SSPDR = 0;
+364:             while (!(dev-&gt;SSPSR &amp; SPI0_SSPSR_RNE_Msk)) {}
+365:             inbuf[i] = dev-&gt;SSPDR &amp; 0xffUL;
+366:         }
+367:     }
+368:     else {
+369:         for (size_t i = 0; i &lt; len; i++) {
+370:             while (!(dev-&gt;SSPSR &amp; SPI0_SSPSR_TFE_Msk)) {}
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/rpx0xx/periph/uart.c" line="262" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;ctx[1]&apos; accessed at index 1, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="void isr_handler ( char num )" content="252: 
+253:     uint32_t status = dev-&gt;UARTMIS;
+254:     dev-&gt;UARTICR = status;
+255: 
+256:     if (status &amp; UART0_UARTMIS_RXMIS_Msk) {
+257:         uint32_t data = dev-&gt;UARTDR;
+258:         if (data &amp; (UART0_UARTDR_BE_Msk | UART0_UARTDR_PE_Msk | UART0_UARTDR_FE_Msk)) {
+259:             DEBUG_PUTS(&quot;[rpx0xx] uart RX error (parity, break, or framing error&quot;);
+260:         }
+261:         else {
+262:             ctx[num].rx_cb(ctx[num].arg, (uint8_t)data);
+263:         }
+264:     }
+265: }
+266: 
+267: void isr_uart0(void)
+268: {
+269:     isr_handler(0);
+270:     cortexm_isr_end();
+271: }
+272: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/sam0_common/periph/timer.c" line="405" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;config[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void timer_isr ( tim_t tim )" content="395: 
+396:     /* Acknowledge all interrupts */
+397:     tc-&gt;INTFLAG.reg = status;
+398: 
+399:     if ((status &amp; TC_INTFLAG_MC0) &amp;&amp; (tc-&gt;INTENSET.reg &amp; TC_INTENSET_MC0)) {
+400: 
+401:         if (is_oneshot(tim, 0)) {
+402:             tc-&gt;INTENCLR.reg = TC_INTENCLR_MC0;
+403:         }
+404: 
+405:         if (config[tim].cb) {
+406:             config[tim].cb(config[tim].arg, 0);
+407:         }
+408:     }
+409: 
+410:     if ((status &amp; TC_INTFLAG_MC1) &amp;&amp; (tc-&gt;INTENSET.reg &amp; TC_INTENSET_MC1)) {
+411: 
+412:         if (is_oneshot(tim, 1)) {
+413:             tc-&gt;INTENCLR.reg = TC_INTENCLR_MC1;
+414:         }
+415: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/sam0_common/periph/timer.c" line="406" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;config[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void timer_isr ( tim_t tim )" content="396:     /* Acknowledge all interrupts */
+397:     tc-&gt;INTFLAG.reg = status;
+398: 
+399:     if ((status &amp; TC_INTFLAG_MC0) &amp;&amp; (tc-&gt;INTENSET.reg &amp; TC_INTENSET_MC0)) {
+400: 
+401:         if (is_oneshot(tim, 0)) {
+402:             tc-&gt;INTENCLR.reg = TC_INTENCLR_MC0;
+403:         }
+404: 
+405:         if (config[tim].cb) {
+406:             config[tim].cb(config[tim].arg, 0);
+407:         }
+408:     }
+409: 
+410:     if ((status &amp; TC_INTFLAG_MC1) &amp;&amp; (tc-&gt;INTENSET.reg &amp; TC_INTENSET_MC1)) {
+411: 
+412:         if (is_oneshot(tim, 1)) {
+413:             tc-&gt;INTENCLR.reg = TC_INTENCLR_MC1;
+414:         }
+415: 
+416:         if (config[tim].cb) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/sam0_common/periph/timer.c" line="416" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;config[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void timer_isr ( tim_t tim )" content="406:             config[tim].cb(config[tim].arg, 0);
+407:         }
+408:     }
+409: 
+410:     if ((status &amp; TC_INTFLAG_MC1) &amp;&amp; (tc-&gt;INTENSET.reg &amp; TC_INTENSET_MC1)) {
+411: 
+412:         if (is_oneshot(tim, 1)) {
+413:             tc-&gt;INTENCLR.reg = TC_INTENCLR_MC1;
+414:         }
+415: 
+416:         if (config[tim].cb) {
+417:             config[tim].cb(config[tim].arg, 1);
+418:         }
+419:     }
+420: }
+421: 
+422: #ifdef TIMER_0_ISR
+423: void TIMER_0_ISR(void)
+424: {
+425:     timer_isr(0);
+426:     cortexm_isr_end();
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/sam0_common/periph/timer.c" line="417" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;config[1]&apos; accessed at index 3, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void timer_isr ( tim_t tim )" content="407:         }
+408:     }
+409: 
+410:     if ((status &amp; TC_INTFLAG_MC1) &amp;&amp; (tc-&gt;INTENSET.reg &amp; TC_INTENSET_MC1)) {
+411: 
+412:         if (is_oneshot(tim, 1)) {
+413:             tc-&gt;INTENCLR.reg = TC_INTENCLR_MC1;
+414:         }
+415: 
+416:         if (config[tim].cb) {
+417:             config[tim].cb(config[tim].arg, 1);
+418:         }
+419:     }
+420: }
+421: 
+422: #ifdef TIMER_0_ISR
+423: void TIMER_0_ISR(void)
+424: {
+425:     timer_isr(0);
+426:     cortexm_isr_end();
+427: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/sam_common/periph/timer.c" line="184" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;isr_ctx[1]&apos; accessed at index 2, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void isr_handler ( tim_t tim )" content="174:     dev(tim)-&gt;TC_CHANNEL[1].TC_CCR = TC_CCR_CLKDIS;
+175: }
+176: 
+177: static inline void isr_handler(tim_t tim)
+178: {
+179:     uint32_t status = dev(tim)-&gt;TC_CHANNEL[0].TC_SR;
+180: 
+181:     for (int i = 0; i &lt; TIMER_CHANNEL_NUMOF; i++) {
+182:         if (status &amp; (TC_SR_CPAS &lt;&lt; i)) {
+183:             dev(tim)-&gt;TC_CHANNEL[0].TC_IDR = (TC_IDR_CPAS &lt;&lt; i);
+184:             isr_ctx[tim].cb(isr_ctx[tim].arg, i);
+185:         }
+186:     }
+187: 
+188:     cortexm_isr_end();
+189: }
+190: 
+191: #ifdef TIMER_0_ISR
+192: void TIMER_0_ISR(void)
+193: {
+194:     isr_handler(0);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/samd5x/cpu.c" line="186" id="logic" subid="selfAssignment" severity="Warning" msg="Redundant assignment of &apos;OSCCTRL.DFLLVAL.reg&apos; to itself." web_identify="{&quot;identify&quot;:&quot;OSCCTRL.DFLLVAL.reg&quot;}" func_info="static void dfll_init ( )" content="176:     uint32_t reg = OSCCTRL_DFLLCTRLB_QLDIS
+177: #ifdef OSCCTRL_DFLLCTRLB_WAITLOCK
+178:                  | OSCCTRL_DFLLCTRLB_WAITLOCK
+179: #endif
+180:                  ;
+181: 
+182:     /* workaround for Errata 2.8.3 DFLLVAL.FINE Value When DFLL48M Re-enabled */
+183:     OSCCTRL-&gt;DFLLMUL.reg   = 0;   /* Write new DFLLMULL configuration */
+184:     OSCCTRL-&gt;DFLLCTRLB.reg = 0;   /* Select Open loop configuration */
+185:     OSCCTRL-&gt;DFLLCTRLA.reg |= OSCCTRL_DFLLCTRLA_ENABLE; /* Enable DFLL */
+186:     OSCCTRL-&gt;DFLLVAL.reg   = OSCCTRL-&gt;DFLLVAL.reg; /* Reload DFLLVAL register */
+187:     OSCCTRL-&gt;DFLLCTRLB.reg = reg; /* Write final DFLL configuration */
+188: 
+189:     OSCCTRL-&gt;DFLLCTRLA.reg = OSCCTRL_DFLLCTRLA_ENABLE;
+190:     while (!(OSCCTRL-&gt;STATUS.reg &amp; OSCCTRL_STATUS_DFLLRDY)) {}
+191: }
+192: 
+193: static void fdpll_init_nolock(uint8_t idx, uint32_t f_cpu, uint8_t flags)
+194: {
+195:     /* Trigger assertion if not using FDPLL0 or FDPLL1 */
+196:     assert(idx == 0 || idx == 1);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/stm32/periph/eth.c" line="303" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Index [i+1] may cause index out of bound." web_identify="{&quot;identify&quot;:&quot;i&quot;}" func_info="static void _init_dma_descriptors ( )" content="293: }
+294: 
+295: static void _init_dma_descriptors(void)
+296: {
+297:     size_t i;
+298:     for (i = 0; i &lt; ETH_RX_DESCRIPTOR_COUNT; i++) {
+299:         rx_desc[i].status = RX_DESC_STAT_OWN;
+300:         rx_desc[i].control = RX_DESC_CTRL_RCH | (ETH_RX_BUFFER_SIZE &amp; 0x0fff);
+301:         rx_desc[i].buffer_addr = &amp;rx_buffer[i][0];
+302:         if ((i + 1) &lt; ETH_RX_DESCRIPTOR_COUNT) {
+303:             rx_desc[i].desc_next = &amp;rx_desc[i + 1];
+304:         }
+305:     }
+306:     rx_desc[i - 1].desc_next = &amp;rx_desc[0];
+307: 
+308:     for (i = 0; i &lt; ETH_TX_DESCRIPTOR_COUNT - 1; i++) {
+309:         tx_desc[i].desc_next = &amp;tx_desc[i + 1];
+310:     }
+311:     tx_desc[ETH_TX_DESCRIPTOR_COUNT - 1].desc_next = &amp;tx_desc[0];
+312: 
+313:     rx_curr = &amp;rx_desc[0];
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/cpu/stm32/periph/spi.c" line="385" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [outbuf] suggests that it may be null, but it has already been dereferenced at line 382." web_identify="{&quot;identify&quot;:&quot;outbuf&quot;}" func_info="static void _transfer_no_dma ( spi_t bus , const void * out , void * in , long len )" content="375:     /* we need to recast the data register to uint_8 to force 8-bit access */
+376:     volatile uint8_t *DR = (volatile uint8_t*)&amp;(dev(bus)-&gt;DR);
+377: 
+378:     /* transfer data, use shortpath if only sending data */
+379:     if (!inbuf) {
+380:         for (size_t i = 0; i &lt; len; i++) {
+381:             while (!(dev(bus)-&gt;SR &amp; SPI_SR_TXE)) {}
+382:             *DR = outbuf[i];
+383:         }
+384:     }
+385:     else if (!outbuf) {
+386:         for (size_t i = 0; i &lt; len; i++) {
+387:             while (!(dev(bus)-&gt;SR &amp; SPI_SR_TXE)) { /* busy wait */ }
+388:             *DR = 0;
+389:             while (!(dev(bus)-&gt;SR &amp; SPI_SR_RXNE)) { /* busy wait */ }
+390:             inbuf[i] = *DR;
+391:         }
+392:     }
+393:     else {
+394:         for (size_t i = 0; i &lt; len; i++) {
+395:             while (!(dev(bus)-&gt;SR &amp; SPI_SR_TXE)) { /* busy wait */ }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/dist/tools/tunslip/tunslip6.c" line="979" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [optarg] suggests that it may be null, but it has already been dereferenced at line 959." web_identify="{&quot;identify&quot;:&quot;optarg&quot;}" func_info="int main ( int argc , char * * argv )" content="969:                 host = optarg;
+970:                 break;
+971: 
+972:             case &apos;p&apos;:
+973:                 port = optarg;
+974:                 break;
+975: 
+976:             case &apos;d&apos;:
+977:                 basedelay = 10;
+978: 
+979:                 if (optarg) {
+980:                     basedelay = atoi(optarg);
+981:                 }
+982: 
+983:                 break;
+984: 
+985:             case &apos;v&apos;:
+986:                 verbose = 2;
+987: 
+988:                 if (optarg) {
+989:                     verbose = atoi(optarg);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/bmx280/bmx280.c" line="396" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;dev.last_reading[6]&apos; accessed at index 6, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="short bme280_read_humidity ( bmx280_t * dev )" content="386: 
+387: #if defined(MODULE_BME280_SPI) || defined(MODULE_BME280_I2C)
+388: uint16_t bme280_read_humidity(bmx280_t *dev)
+389: {
+390:     assert(dev);
+391: 
+392:     bmx280_read_temperature(dev);
+393:     const bmx280_calibration_t *cal = &amp;dev-&gt;calibration; /* helper variable */
+394: 
+395:     /* Read the uncompensated pressure */
+396:     int32_t adc_H = (((uint32_t)RAW_DATA[6 + 0]) &lt;&lt; 8) |
+397:         (((uint32_t)RAW_DATA[6 + 1]));
+398: 
+399:     /*
+400:      * Compensate the humidity value.
+401:      * The following is code from Bosch&apos;s BME280_driver
+402:      * bme280_compensate_humidity_int32(). The variable names and the many
+403:      * defines have been modified to make the code more readable.
+404:      * The value is first computed as a value in %rH as unsigned 32bit integer
+405:      * in Q22.10 format(22 integer 10 fractional bits).
+406:      */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/bmx280/bmx280.c" line="397" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;dev.last_reading[6]&apos; accessed at index 7, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="short bme280_read_humidity ( bmx280_t * dev )" content="387: #if defined(MODULE_BME280_SPI) || defined(MODULE_BME280_I2C)
+388: uint16_t bme280_read_humidity(bmx280_t *dev)
+389: {
+390:     assert(dev);
+391: 
+392:     bmx280_read_temperature(dev);
+393:     const bmx280_calibration_t *cal = &amp;dev-&gt;calibration; /* helper variable */
+394: 
+395:     /* Read the uncompensated pressure */
+396:     int32_t adc_H = (((uint32_t)RAW_DATA[6 + 0]) &lt;&lt; 8) |
+397:         (((uint32_t)RAW_DATA[6 + 1]));
+398: 
+399:     /*
+400:      * Compensate the humidity value.
+401:      * The following is code from Bosch&apos;s BME280_driver
+402:      * bme280_compensate_humidity_int32(). The variable names and the many
+403:      * defines have been modified to make the code more readable.
+404:      * The value is first computed as a value in %rH as unsigned 32bit integer
+405:      * in Q22.10 format(22 integer 10 fractional bits).
+406:      */
+407:     int32_t var1;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/kw2xrf/kw2xrf_radio_hal.c" line="474" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [ctx] to null at line 445 implies that [ctx ] might be null.Dereferencing null pointer [ctx]." web_identify="{&quot;identify&quot;:&quot;ctx&quot;}" func_info="static int _confirm_op ( ieee802154_dev_t * dev , ieee802154_hal_op_t op , void * ctx )" content="464:             kw2xrf_write_dreg(kw_dev, MKW2XDM_IRQSTS1, MKW2XDM_IRQSTS1_SEQIRQ);
+465:             kw2xrf_enable_irq_b(kw_dev);
+466:             res = 0;
+467:         }
+468:         else {
+469:             res = -EAGAIN;
+470:         }
+471:         break;
+472:     case IEEE802154_HAL_OP_CCA:
+473:         if (!kw_dev-&gt;waiting_for_cca) {
+474:             *((bool*) ctx) = kw_dev-&gt;ch_clear;
+475:             res = 0;
+476:         }
+477:         break;
+478:     default:
+479:         assert(false);
+480:     }
+481: 
+482:     return res;
+483: }
+484: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/lcd/lcd.c" line="428" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;x2x1-1+y2y1-1+*&quot;}" func_info="void lcd_pixmap ( lcd_t * dev , short x1 , short x2 , short y1 , short y2 , const short * color )" content="418:     for (int i = 0; i &lt; (num_pix - 1); i++) {
+419:         lcd_ll_write_bytes(dev, true, (uint8_t *)&amp;color, sizeof(color));
+420:     }
+421:     lcd_ll_write_bytes(dev, false, (uint8_t *)&amp;color, sizeof(color));
+422:     lcd_ll_release(dev);
+423: }
+424: 
+425: void lcd_pixmap(lcd_t *dev, uint16_t x1, uint16_t x2,
+426:                 uint16_t y1, uint16_t y2, const uint16_t *color)
+427: {
+428:     size_t num_pix = (x2 - x1 + 1) * (y2 - y1 + 1);
+429: 
+430:     DEBUG(&quot;[lcd]: Write x1: %&quot; PRIu16 &quot;, x2: %&quot; PRIu16 &quot;, &quot;
+431:           &quot;y1: %&quot; PRIu16 &quot;, y2: %&quot; PRIu16 &quot;. Num pixels: %&quot; PRIuSIZE &quot;\n&quot;,
+432:           x1, x2, y1, y2, num_pix);
+433: 
+434:     lcd_ll_acquire(dev);
+435: 
+436:     /* Send fill area to the display */
+437:     lcd_ll_set_area(dev, x1, x2, y1, y2);
+438: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/qmc5883l/qmc5883l.c" line="113" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: tmp" web_identify="{&quot;identify&quot;:&quot;tmp&quot;}" func_info="int qmc5883l_read ( const qmc5883l_t * dev , short * data_out )" content="103:         return res;
+104:     }
+105:     return (status &amp; QMC5883L_DRDY) ? QMC5883L_OK : QMC5883L_NODATA;
+106: }
+107: 
+108: int qmc5883l_read(const qmc5883l_t *dev, int16_t *data_out)
+109: {
+110:     assert(data_out);
+111:     int16_t tmp[3];
+112: 
+113:     int res = qmc5883l_read_raw(dev, tmp);
+114:     if ((res == QMC5883L_OK) || (res == QMC5883L_OVERFLOW)) {
+115:         uint16_t scale = (dev-&gt;cfg &amp; QMC5883L_RNG_8G) ? 3 : 12;
+116:         for (unsigned i = 0; i &lt; 3; i++) {
+117:             data_out[i] = tmp[i] / scale;
+118:         }
+119:     }
+120: 
+121:     return res;
+122: }
+123: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/sdcard_spi/sdcard_spi.c" line="1035" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;blocknrblock_len*&quot;}" func_info="long sdcard_spi_get_capacity ( sdcard_spi_t * card )" content="1025:     }
+1026:     return SD_RW_TIMEOUT;
+1027: }
+1028: 
+1029: uint64_t sdcard_spi_get_capacity(sdcard_spi_t *card)
+1030: {
+1031:     if (card-&gt;csd_structure == SD_CSD_V1) {
+1032:         uint32_t block_len = (1 &lt;&lt; card-&gt;csd.v1.READ_BL_LEN);
+1033:         uint32_t mult = 1 &lt;&lt; (card-&gt;csd.v1.C_SIZE_MULT + 2);
+1034:         uint32_t blocknr = (card-&gt;csd.v1.C_SIZE + 1) * mult;
+1035:         return blocknr * block_len;
+1036:     }
+1037:     else if (card-&gt;csd_structure == SD_CSD_V2) {
+1038:         return (card-&gt;csd.v2.C_SIZE + 1) * (((uint64_t)SD_HC_BLOCK_SIZE) &lt;&lt; 10);
+1039:     }
+1040:     return 0;
+1041: }
+1042: 
+1043: uint32_t sdcard_spi_get_sector_count(sdcard_spi_t *card)
+1044: {
+1045:     return sdcard_spi_get_capacity(card) / SD_HC_BLOCK_SIZE;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/drivers/xbee/xbee.c" line="141" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;dev.cmd_buf[16]&apos; accessed at index 23, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="static void _api_at_cmd ( xbee_t * dev , char * cmd , char size , struct resp_t * resp )" content="131: 
+132:     /* acquire TX lock */
+133:     mutex_lock(&amp;(dev-&gt;tx_lock));
+134:     /* construct API frame */
+135:     dev-&gt;cmd_buf[0] = API_START_DELIMITER;
+136:     dev-&gt;cmd_buf[1] = (size + 2) &gt;&gt; 8;
+137:     dev-&gt;cmd_buf[2] = (size + 2) &amp; 0xff;
+138:     dev-&gt;cmd_buf[3] = API_ID_AT;
+139:     dev-&gt;cmd_buf[4] = 1;             /* use fixed frame id */
+140:     memcpy(dev-&gt;cmd_buf + 5, cmd, size);
+141:     dev-&gt;cmd_buf[size + 5] = _cksum(3, dev-&gt;cmd_buf, size + 5);
+142: 
+143:     /* reset the response data counter */
+144:     dev-&gt;resp_count = 0;
+145:     /* start send data */
+146:     uart_write(dev-&gt;p.uart, dev-&gt;cmd_buf, size + 6);
+147: 
+148:     ztimer_now_t sent_time = ztimer_now(ZTIMER_MSEC);
+149: 
+150:     ztimer_t resp_timer;
+151: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/pkg/opendsme/contrib/DSMEMessage.cpp" line="148" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_netif_hdr_build] [netif_hdr] isn&apos;t checked-null, however [39] times checked-null elsewhere." web_identify="gnrc_netif_hdr_build|netif_hdr" func_info="gnrc_pktsnip_t* gnrc_netif_hdr_build(char*, char, char*, char)" content="138:     uint8_t _dst_addr[IEEE802154_SHORT_ADDRESS_LEN];
+139:     _dst_addr[0] = dst_addr &gt;&gt; 8;
+140:     _dst_addr[1] = dst_addr &amp; 0xFF;
+141: 
+142:     gnrc_pktsnip_t *netif_hdr = gnrc_netif_hdr_build((uint8_t *)_addr, IEEE802154_SHORT_ADDRESS_LEN,
+143:                                                      (uint8_t *)_dst_addr,
+144:                                                      IEEE802154_SHORT_ADDRESS_LEN);
+145:     size_t mhr_len = ieee802154_get_frame_hdr_len(static_cast&lt;uint8_t *&gt;(pkt-&gt;data));
+146: 
+147:     pkt-&gt;type = CONFIG_OPENDSME_GNRC_PKTSNIP_TYPE;
+148:     gnrc_netif_hdr_t *hdr = static_cast&lt;gnrc_netif_hdr_t *&gt;(netif_hdr-&gt;data);
+149: 
+150:     gnrc_netif_hdr_set_netif(hdr, this-&gt;netif);
+151:     pkt = gnrc_pkt_append(pkt, netif_hdr);
+152:     if (gnrc_netapi_dispatch_receive(CONFIG_OPENDSME_GNRC_PKTSNIP_TYPE, GNRC_NETREG_DEMUX_CTX_ALL,
+153:                                      pkt)) {
+154:         /* Pass packet to GNRC */
+155:         pkt = NULL;
+156:     }
+157:     releaseMessage();
+158: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/pkg/opendsme/contrib/gnrc_netif_opendsme.cpp" line="36" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_pktbuf_start_write] [pkt] isn&apos;t checked-null, however [20] times checked-null elsewhere." web_identify="gnrc_pktbuf_start_write|pkt" func_info="gnrc_pktsnip_t* gnrc_pktbuf_start_write(gnrc_pktsnip_t*)" content="26: static int _send(gnrc_netif_t *netif, gnrc_pktsnip_t *pkt)
+27: {
+28:     /* Note that there the short address is assigned by the coordinator and the
+29:      * user should not have control over it.
+30:      * Given that, and the fact the current MAC does not communicate with
+31:      * different PANs, we can always use the short address */
+32:     uint8_t bcast[2] = { 0xFF, 0xFF };
+33:     uint8_t *addr;
+34: 
+35:     pkt = gnrc_pktbuf_start_write(pkt);
+36:     gnrc_netif_hdr_t *hdr = (gnrc_netif_hdr_t *)pkt-&gt;data;
+37: 
+38:     if (hdr-&gt;flags &amp;= GNRC_NETIF_HDR_FLAGS_MULTICAST) {
+39:         addr = static_cast&lt;uint8_t *&gt;(&amp;bcast[0]);
+40:     }
+41:     else if (hdr-&gt;dst_l2addr_len == IEEE802154_LONG_ADDRESS_LEN) {
+42:         addr = gnrc_netif_hdr_get_dst_addr(hdr)
+43:                + IEEE802154_LONG_ADDRESS_LEN
+44:                - IEEE802154_SHORT_ADDRESS_LEN;
+45:     }
+46:     else if (hdr-&gt;dst_l2addr_len == IEEE802154_SHORT_ADDRESS_LEN) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/pkg/tinydtls/contrib/sock_dtls.c" line="316" id="nullpointer" subid="explicitNullDereference" severity="Critical" msg="Dereferencing null pointer [c], [c] is assigned with null at line 247." web_identify="{&quot;identify&quot;:&quot;c&quot;}" func_info="static int _get_psk_info ( struct dtls_context_t * ctx , const session_t * session , dtls_credentials_type_t type , const char * desc , long desc_len , char * result , long result_length )" content="306:     }
+307: 
+308:     if (c_len &gt; result_length) {
+309:         DEBUG(&quot;sock_dtls: not enough memory for credential type: %d\n&quot;, type);
+310:         return dtls_alert_fatal_create(DTLS_ALERT_INTERNAL_ERROR);
+311:     }
+312:     if (c == NULL || c_len == 0) {
+313:         DEBUG(&quot;sock_dtls: invalid credential params for type %d\n&quot;, type);
+314:         return dtls_alert_fatal_create(DTLS_ALERT_INTERNAL_ERROR);
+315:     }
+316:     memcpy(result, c, c_len);
+317:     return c_len;
+318: }
+319: #endif /* CONFIG_DTLS_PSK */
+320: 
+321: #ifdef CONFIG_DTLS_ECC
+322: static int _get_ecdsa_key(struct dtls_context_t *ctx, const session_t *session,
+323:                           const dtls_ecdsa_key_t **result)
+324: {
+325:     int ret = CREDMAN_ERROR;
+326:     sock_dtls_t *sock = (sock_dtls_t *)dtls_get_app_data(ctx);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/crypto/aes.c" line="855" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;context.context[1]&apos; accessed at index 15, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="int aes_init ( cipher_context_t * context , const char * key , char keySize )" content="845:     /* Make sure that context is large enough. If this is not the case,
+846:        you should build with -DAES */
+847:     if (CIPHER_MAX_CONTEXT_SIZE &lt; keySize) {
+848:         return CIPHER_ERR_BAD_CONTEXT_SIZE;
+849:     }
+850: 
+851:     /* key must be at least CIPHERS_MAX_KEY_SIZE Bytes long */
+852:     if (keySize &lt; CIPHERS_MAX_KEY_SIZE) {
+853:         /* fill up by concatenating key to as long as needed */
+854:         for (i = 0; i &lt; CIPHERS_MAX_KEY_SIZE; i++) {
+855:             context-&gt;context[i] = key[(i % keySize)];
+856:         }
+857:     }
+858:     else {
+859:         for (i = 0; i &lt; CIPHERS_MAX_KEY_SIZE; i++) {
+860:             context-&gt;context[i] = key[i];
+861:         }
+862:     }
+863: 
+864:     return CIPHER_INIT_SUCCESS;
+865: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/crypto/aes.c" line="860" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Array &apos;context.context[1]&apos; accessed at index 15, which is out of bounds." web_identify="{&quot;identify&quot;:&quot;[&quot;}" func_info="int aes_init ( cipher_context_t * context , const char * key , char keySize )" content="850: 
+851:     /* key must be at least CIPHERS_MAX_KEY_SIZE Bytes long */
+852:     if (keySize &lt; CIPHERS_MAX_KEY_SIZE) {
+853:         /* fill up by concatenating key to as long as needed */
+854:         for (i = 0; i &lt; CIPHERS_MAX_KEY_SIZE; i++) {
+855:             context-&gt;context[i] = key[(i % keySize)];
+856:         }
+857:     }
+858:     else {
+859:         for (i = 0; i &lt; CIPHERS_MAX_KEY_SIZE; i++) {
+860:             context-&gt;context[i] = key[i];
+861:         }
+862:     }
+863: 
+864:     return CIPHER_INIT_SUCCESS;
+865: }
+866: 
+867: /**
+868:  * Expand the cipher key into the encryption key schedule.
+869:  */
+870: static int aes_set_encrypt_key(const unsigned char *userKey, const int bits,
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/crypto/chacha.c" line="83" id="bufoverrun" subid="bufferAccessOutOfBounds" severity="Serious" msg="[&quot;expand 32-byte k&quot;] is greater or equal than size of [ctx.state] which the buffer may be full filled then no space for the terminating null character." web_identify="{&quot;identify&quot;:&quot;.&quot;}" func_info="int chacha_init ( chacha_ctx * ctx , int rounds , const char * key , int keylen , const char nonce [ 8 ] )" content="73:         output[i] += input[i];
+74:     }
+75: }
+76: 
+77: int chacha_init(chacha_ctx *ctx,
+78:                 unsigned rounds,
+79:                 const uint8_t *key, uint32_t keylen,
+80:                 const uint8_t nonce[8])
+81: {
+82:     if (keylen == 32) {
+83:         memcpy(ctx-&gt;state + 0, &quot;expand 32-byte k&quot;, 16);
+84:         memcpy(ctx-&gt;state + 4, key, 32);
+85:     }
+86:     else if (keylen == 16) {
+87:         memcpy(ctx-&gt;state + 0, &quot;expand 16-byte k&quot;, 16);
+88:         memcpy(ctx-&gt;state + 4, key, 16);
+89:         memcpy(ctx-&gt;state + 8, key, 16);
+90:     }
+91:     else {
+92:         return -1;
+93:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/crypto/chacha.c" line="87" id="bufoverrun" subid="bufferAccessOutOfBounds" severity="Serious" msg="[&quot;expand 16-byte k&quot;] is greater or equal than size of [ctx.state] which the buffer may be full filled then no space for the terminating null character." web_identify="{&quot;identify&quot;:&quot;.&quot;}" func_info="int chacha_init ( chacha_ctx * ctx , int rounds , const char * key , int keylen , const char nonce [ 8 ] )" content="77: int chacha_init(chacha_ctx *ctx,
+78:                 unsigned rounds,
+79:                 const uint8_t *key, uint32_t keylen,
+80:                 const uint8_t nonce[8])
+81: {
+82:     if (keylen == 32) {
+83:         memcpy(ctx-&gt;state + 0, &quot;expand 32-byte k&quot;, 16);
+84:         memcpy(ctx-&gt;state + 4, key, 32);
+85:     }
+86:     else if (keylen == 16) {
+87:         memcpy(ctx-&gt;state + 0, &quot;expand 16-byte k&quot;, 16);
+88:         memcpy(ctx-&gt;state + 4, key, 16);
+89:         memcpy(ctx-&gt;state + 8, key, 16);
+90:     }
+91:     else {
+92:         return -1;
+93:     }
+94: 
+95:     if ((rounds == 20) || (rounds == 12) || (rounds == 8)) {
+96:         ctx-&gt;rounds = rounds;
+97:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/fido2/ctap/ctap.c" line="1643" id="compute" subid="SizeofForPointerSize" severity="Warning" msg="Use sizeof data of &apos;id&apos; instead of sizeof the pointer." web_identify="{&quot;identify&quot;:&quot;id&quot;}" func_info="int fido2_ctap_encrypt_rk ( ctap_resident_key_t * rk , char * nonce , long nonce_len , ctap_cred_id_t * id )" content="1633:         }
+1634: 
+1635:         _state.cred_key_is_initialized = true;
+1636: 
+1637:         ret = fido2_ctap_mem_write_state_to_flash(&amp;_state);
+1638:         if (ret != CTAP2_OK) {
+1639:             return ret;
+1640:         }
+1641:     }
+1642: 
+1643:     ret = fido2_ctap_crypto_aes_ccm_enc((uint8_t *)id, sizeof(id),
+1644:                                         (uint8_t *)rk,
+1645:                                         CTAP_CREDENTIAL_ID_ENC_SIZE,
+1646:                                         NULL, 0,
+1647:                                         CCM_MAC_MAX_LEN, CTAP_AES_CCM_L,
+1648:                                         nonce, nonce_len,
+1649:                                         _state.cred_key,
+1650:                                         sizeof(_state.cred_key));
+1651: 
+1652:     if (ret != CTAP2_OK) {
+1653:         return ret;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/fuzzing/fuzzing.c" line="106" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;buffer&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;buffer&quot;}" func_info="" content="96:                 return NULL;
+97:             }
+98:             rsiz += FUZZING_BSTEP;
+99:         }
+100:     }
+101:     if (r == -1) {
+102:         return NULL;
+103:     }
+104: 
+105:     /* shrink buffer to actual size */
+106:     if ((buffer = realloc(buffer, csiz)) == NULL) {
+107:         return NULL;
+108:     }
+109: 
+110:     *size = csiz;
+111:     return buffer;
+112: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/fuzzing/fuzzing.c" line="95" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;buffer&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;buffer&quot;}" func_info="" content="85:         return NULL;
+86:     }
+87: 
+88:     while ((r = read(fd, &amp;(buffer[csiz]), rsiz)) &gt; 0) {
+89:         assert((size_t)r &lt;= rsiz);
+90: 
+91:         csiz += r;
+92:         rsiz -= r;
+93: 
+94:         if (rsiz == 0) {
+95:             if ((buffer = realloc(buffer, csiz + FUZZING_BSTEP)) == NULL) {
+96:                 return NULL;
+97:             }
+98:             rsiz += FUZZING_BSTEP;
+99:         }
+100:     }
+101:     if (r == -1) {
+102:         return NULL;
+103:     }
+104: 
+105:     /* shrink buffer to actual size */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/hashes/sha256.c" line="172" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: tmp_element" web_identify="{&quot;identify&quot;:&quot;tmp_element&quot;}" func_info="void * sha256_chain ( const void * seed , long seed_length , long elements , void * tail_element )" content="162: 
+163: void *sha256_chain(const void *seed, size_t seed_length,
+164:                    size_t elements, void *tail_element)
+165: {
+166:     unsigned char tmp_element[SHA256_DIGEST_LENGTH];
+167: 
+168:     /* assert if no sha256-chain can be created */
+169:     assert(elements &gt;= 2);
+170: 
+171:     /* 1st iteration */
+172:     sha256(seed, seed_length, tmp_element);
+173: 
+174:     /* perform consecutive iterations minus the first one */
+175:     for (size_t i = 0; i &lt; (elements - 1); ++i) {
+176:         sha256_inplace(tmp_element);
+177:     }
+178: 
+179:     /* store the result */
+180:     memcpy(tail_element, tmp_element, SHA256_DIGEST_LENGTH);
+181: 
+182:     return tail_element;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/hashes/sha256.c" line="227" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: tmp_element" web_identify="{&quot;identify&quot;:&quot;tmp_element&quot;}" func_info="void * sha256_chain_with_waypoints ( const void * seed , long seed_length , long elements , void * tail_element , sha256_chain_idx_elm_t * waypoints , long * waypoints_length )" content="217:         memcpy(tail_element, waypoints[(elements - 1)].element, SHA256_DIGEST_LENGTH);
+218:         *waypoints_length = (elements - 1);
+219: 
+220:         return tail_element;
+221:     }
+222:     else {
+223:         unsigned char tmp_element[SHA256_DIGEST_LENGTH];
+224:         size_t waypoint_streak = (elements / *waypoints_length);
+225: 
+226:         /* 1st waypoint iteration */
+227:         sha256(seed, seed_length, tmp_element);
+228:         for (size_t i = 1; i &lt; waypoint_streak; ++i) {
+229:             sha256_inplace(tmp_element);
+230:         }
+231:         memcpy(waypoints[0].element, tmp_element, SHA256_DIGEST_LENGTH);
+232:         waypoints[0].index = (waypoint_streak - 1);
+233: 
+234:         /* index of the current computed element in the chain */
+235:         size_t index = (waypoint_streak - 1);
+236: 
+237:         /* consecutive waypoint iterations */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/include/net/unicoap/options.h" line="709" id="nullpointer" subid="checkNullDefect" severity="Critical" msg="It&apos;s wrong way to check if [string] is null, this is usually caused by misusing &amp;&amp; and ||, e.g. if(p != NULL || p-&gt;a == 42)" web_identify="{&quot;identify&quot;:&quot;string&quot;}" func_info="static int unicoap_options_set_string ( struct unicoap_options_t * options , int number , const char * string , long count )" content="699:  * Specify the number of characters or zero to let `unicoap` determine the string length.
+700:  *
+701:  * @returns Zero on success or negative integer on error otherwise
+702:  * @retval `-ENOBUFS` if options buffer lacks sufficient capacity to set option
+703:  */
+704: static inline int unicoap_options_set_string(unicoap_options_t* options,
+705:                                              unicoap_option_number_t number, const char* string,
+706:                                              size_t count)
+707: {
+708:     return unicoap_options_set(options, number, (uint8_t*)string,
+709:                                ((count &gt; 0) &amp;&amp; string) ? count : strlen(string));
+710: }
+711: 
+712: /**
+713:  * @brief Adds a repeatable option with the given string value.
+714:  * @memberof unicoap_options_t
+715:  *
+716:  * Use this function to insert multiple options with the same number but potentially different
+717:  * values.
+718:  *
+719:  * @param[in] options Options
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/include/net/unicoap/options.h" line="735" id="nullpointer" subid="checkNullDefect" severity="Critical" msg="It&apos;s wrong way to check if [string] is null, this is usually caused by misusing &amp;&amp; and ||, e.g. if(p != NULL || p-&gt;a == 42)" web_identify="{&quot;identify&quot;:&quot;string&quot;}" func_info="static int unicoap_options_add_string ( struct unicoap_options_t * options , int number , const char * string , long count )" content="725:  * Specify the number of characters or zero to let `unicoap` determine the string length.
+726:  *
+727:  * @returns Zero on success or negative integer on error
+728:  * @retval `-ENOBUFS` if options buffer lacks sufficient capacity to add option
+729:  */
+730: static inline int unicoap_options_add_string(unicoap_options_t* options,
+731:                                              unicoap_option_number_t number, const char* string,
+732:                                              size_t count)
+733: {
+734:     return unicoap_options_add(options, number, (uint8_t*)string,
+735:                                ((count &gt; 0) &amp;&amp; string) ? count : strlen(string));
+736: }
+737: /** @} */
+738: 
+739: /* MARK: - Unsigned integers */
+740: /**
+741:  * @name Unsigned integers
+742:  * @{
+743:  */
+744: #ifndef DOXYGEN
+745: /**
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/application_layer/cord/lc/cord_lc.c" line="332" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [rd.ep_lookif] suggests that it may be null, but it has already been dereferenced at line 327." web_identify="{&quot;identify&quot;:&quot;rd.ep_lookif&quot;}" func_info="int cord_lc_rd_init ( cord_lc_rd_t * rd , void * buf , long maxlen , const sock_udp_ep_t * remote )" content="322:                 rd-&gt;res_lookif = lookif.target;
+323:                 rd-&gt;res_lookif[lookif.target_len] = &apos;\0&apos;;
+324:             } else if (!strncmp(current_attr-&gt;value, &quot;core.rd-lookup-ep&quot;,
+325:                                 current_attr-&gt;value_len)) {
+326:                 rd-&gt;ep_lookif = lookif.target;
+327:                 rd-&gt;ep_lookif[lookif.target_len] = &apos;\0&apos;;
+328:             }
+329:         }
+330:     }
+331: 
+332:     if (!rd-&gt;res_lookif &amp;&amp; !rd-&gt;ep_lookif) {
+333:         DEBUG(&quot;cord_lc: no lookup interfaces found\n&quot;);
+334:         retval = CORD_LC_NORSC;
+335:     } else {
+336:         retval = parsed_len;
+337:     }
+338: end:
+339:     mutex_unlock(&amp;_mutex);
+340:     return retval;
+341: }
+342: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/application_layer/cord/lc/cord_lc.c" line="332" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [rd.res_lookif] suggests that it may be null, but it has already been dereferenced at line 323." web_identify="{&quot;identify&quot;:&quot;rd.res_lookif&quot;}" func_info="int cord_lc_rd_init ( cord_lc_rd_t * rd , void * buf , long maxlen , const sock_udp_ep_t * remote )" content="322:                 rd-&gt;res_lookif = lookif.target;
+323:                 rd-&gt;res_lookif[lookif.target_len] = &apos;\0&apos;;
+324:             } else if (!strncmp(current_attr-&gt;value, &quot;core.rd-lookup-ep&quot;,
+325:                                 current_attr-&gt;value_len)) {
+326:                 rd-&gt;ep_lookif = lookif.target;
+327:                 rd-&gt;ep_lookif[lookif.target_len] = &apos;\0&apos;;
+328:             }
+329:         }
+330:     }
+331: 
+332:     if (!rd-&gt;res_lookif &amp;&amp; !rd-&gt;ep_lookif) {
+333:         DEBUG(&quot;cord_lc: no lookup interfaces found\n&quot;);
+334:         retval = CORD_LC_NORSC;
+335:     } else {
+336:         retval = parsed_len;
+337:     }
+338: end:
+339:     mutex_unlock(&amp;_mutex);
+340:     return retval;
+341: }
+342: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/application_layer/gcoap/forward_proxy.c" line="500" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [cep] suggests that it may be null, but it has already been dereferenced at line 499." web_identify="{&quot;identify&quot;:&quot;cep&quot;}" func_info="int gcoap_forward_proxy_request_process ( coap_pkt_t * pkt , const sock_udp_ep_t * client , const sock_udp_ep_t * local )" content="490: }
+491: 
+492: int gcoap_forward_proxy_request_process(coap_pkt_t *pkt,
+493:                                         const sock_udp_ep_t *client, const sock_udp_ep_t *local) {
+494:     char *uri;
+495:     uri_parser_result_t urip;
+496:     ssize_t optlen = 0;
+497: 
+498:     client_ep_t *cep = _allocate_client_ep(client);
+499:     cep-&gt;proxy_ep = local ? *local : (sock_udp_ep_t){ 0 };
+500:     if (!cep) {
+501:         return -ENOMEM;
+502:     }
+503: 
+504:     cep-&gt;mid = pkt-&gt;hdr-&gt;id;
+505:     _cep_set_response_type(
+506:         cep,
+507:         (coap_get_type(pkt) == COAP_TYPE_CON) ? COAP_TYPE_ACK : COAP_TYPE_NON
+508:     );
+509: 
+510:     optlen = coap_get_proxy_uri(pkt, &amp;uri);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/ble/bluetil/bluetil_addr/bluetil_addr.c" line="117" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: tmp" web_identify="{&quot;identify&quot;:&quot;tmp&quot;}" func_info="void bluetil_addr_ipv6_l2ll_print ( const char * addr )" content="107:     out += fmt_byte_hex(out, addr[5]);
+108:     *out++ = &apos;]&apos;;
+109:     *out = &apos;\0&apos;;
+110: }
+111: 
+112: void bluetil_addr_ipv6_l2ll_print(const uint8_t *addr)
+113: {
+114:     assert(addr);
+115: 
+116:     char tmp[BLUETIL_IPV6_IID_STRLEN];
+117:     bluetil_addr_ipv6_l2ll_sprint(tmp, addr);
+118:     printf(&quot;%s&quot;, tmp);
+119: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/ble/bluetil/bluetil_addr/bluetil_addr.c" line="65" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: str" web_identify="{&quot;identify&quot;:&quot;str&quot;}" func_info="void bluetil_addr_print ( const char * addr )" content="55:     }
+56:     out += 2;
+57:     *out = &apos;\0&apos;;
+58: }
+59: 
+60: void bluetil_addr_print(const uint8_t *addr)
+61: {
+62:     assert(addr);
+63: 
+64:     char str[BLUETIL_ADDR_STRLEN];
+65:     bluetil_addr_sprint(str, addr);
+66:     printf(&quot;%s&quot;, str);
+67: }
+68: 
+69: uint8_t *bluetil_addr_from_str(uint8_t *addr, const char *addr_str)
+70: {
+71:     assert(addr);
+72:     assert(addr_str);
+73: 
+74:     /* check for colons */
+75:     for (unsigned i = 2; i &lt; (BLUETIL_ADDR_STRLEN - 1); i += 3) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/application_layer/dhcpv6/client.c" line="99" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_netif_get_by_pid] [netif] isn&apos;t checked-null, however [15] times checked-null elsewhere." web_identify="gnrc_netif_get_by_pid|netif" func_info="gnrc_netif_t* gnrc_netif_get_by_pid(int16_t)" content="89:         gnrc_ipv6_nib_change_rtr_adv_iface(netif, true);
+90:         /* configure this router as RPL root */
+91:         gnrc_rpl_configure_root(netif, &amp;netif-&gt;ipv6.addrs[idx]);
+92:     }
+93: }
+94: 
+95: bool dhcpv6_client_check_ia_na(unsigned iface)
+96: {
+97:     gnrc_netif_t *netif = gnrc_netif_get_by_pid(iface);
+98: 
+99:     return netif-&gt;ipv6.aac_mode &amp; GNRC_NETIF_AAC_DHCP;
+100: }
+101: 
+102: uint32_t dhcpv6_client_prefix_valid_until(unsigned netif,
+103:                                           const ipv6_addr_t *pfx,
+104:                                           unsigned pfx_len)
+105: {
+106:     gnrc_ipv6_nib_pl_t ple;
+107:     void *state = NULL;
+108:     uint32_t max_valid = 0;
+109:     uint32_t now = evtimer_now_msec();
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/netif/gnrc_netif.c" line="163" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;netif&quot;}" func_info="gnrc_netif_t * gnrc_netif_get_by_type ( netdev_type_t type , char index )" content="153: 
+154:         if (netif-&gt;dev-&gt;index != index &amp;&amp; index != NETDEV_INDEX_ANY) {
+155:             continue;
+156:         }
+157: #else
+158:         (void)type;
+159:         (void)index;
+160:         assert(index == 0);
+161: #endif
+162: 
+163:         return netif;
+164:     }
+165: 
+166:     return NULL;
+167: }
+168: 
+169: int gnrc_netif_get_from_netdev(gnrc_netif_t *netif, gnrc_netapi_opt_t *opt)
+170: {
+171:     int res = -ENOTSUP;
+172: 
+173:     gnrc_netif_acquire(netif);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/netif/gnrc_netif.c" line="887" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: l2_group_data" web_identify="{&quot;identify&quot;:&quot;l2_group_data&quot;}" func_info="void gnrc_netif_ipv6_group_leave_internal ( gnrc_netif_t * netif , const ipv6_addr_t * addr )" content="877:         return;
+878:     }
+879:     gnrc_netif_acquire(netif);
+880:     for (unsigned i = 0; i &lt; GNRC_NETIF_IPV6_GROUPS_NUMOF; i++) {
+881:         if (l2_group_len &gt; 0) {
+882:             uint8_t tmp[GNRC_NETIF_L2ADDR_MAXLEN];
+883:             if (!ipv6_addr_is_unspecified(&amp;netif-&gt;ipv6.groups[i]) &amp;&amp;
+884:                 (gnrc_netif_ipv6_group_to_l2_group(netif,
+885:                                                    &amp;netif-&gt;ipv6.groups[i],
+886:                                                    tmp) == l2_group_len)) {
+887:                 if (memcmp(tmp, l2_group_data, l2_group_len) == 0) {
+888:                     l2_groups++;
+889:                 }
+890:             }
+891:         }
+892:         if (ipv6_addr_equal(&amp;netif-&gt;ipv6.groups[i], addr)) {
+893:             idx = i;
+894:         }
+895:     }
+896:     if (idx &lt; 0) {
+897:         gnrc_netif_release(netif);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/netif/gnrc_netif.c" line="887" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: tmp" web_identify="{&quot;identify&quot;:&quot;tmp&quot;}" func_info="void gnrc_netif_ipv6_group_leave_internal ( gnrc_netif_t * netif , const ipv6_addr_t * addr )" content="877:         return;
+878:     }
+879:     gnrc_netif_acquire(netif);
+880:     for (unsigned i = 0; i &lt; GNRC_NETIF_IPV6_GROUPS_NUMOF; i++) {
+881:         if (l2_group_len &gt; 0) {
+882:             uint8_t tmp[GNRC_NETIF_L2ADDR_MAXLEN];
+883:             if (!ipv6_addr_is_unspecified(&amp;netif-&gt;ipv6.groups[i]) &amp;&amp;
+884:                 (gnrc_netif_ipv6_group_to_l2_group(netif,
+885:                                                    &amp;netif-&gt;ipv6.groups[i],
+886:                                                    tmp) == l2_group_len)) {
+887:                 if (memcmp(tmp, l2_group_data, l2_group_len) == 0) {
+888:                     l2_groups++;
+889:                 }
+890:             }
+891:         }
+892:         if (ipv6_addr_equal(&amp;netif-&gt;ipv6.groups[i], addr)) {
+893:             idx = i;
+894:         }
+895:     }
+896:     if (idx &lt; 0) {
+897:         gnrc_netif_release(netif);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/network_layer/ipv6/nib/nib.c" line="1452" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [netif] to null at line 1427 implies that [netif ] might be null.Dereferencing null pointer [netif]." web_identify="{&quot;identify&quot;:&quot;netif&quot;}" func_info="static bool _resolve_addr ( const ipv6_addr_t * dst , gnrc_netif_t * netif , gnrc_pktsnip_t * pkt , gnrc_ipv6_nib_nc_t * nce , struct _nib_onl_entry * entry )" content="1442:         return true;
+1443:     }
+1444: 
+1445:     /* directly resolve address if it uses 6lo addressing mode */
+1446:     if (_resolve_addr_from_ipv6(dst, netif, nce)) {
+1447:         DEBUG(&quot;nib: resolve l2 address from IPv6 address\n&quot;);
+1448:         return true;
+1449:     }
+1450: 
+1451:     /* don&apos;t do multicast address resolution on 6lo */
+1452:     if (gnrc_netif_is_6ln(netif)) {
+1453:         /* https://www.rfc-editor.org/rfc/rfc6775.html#section-5.6
+1454:          * A LoWPAN node is not required to maintain a minimum of one buffer
+1455:          * per neighbor as specified in [RFC4861], since packets are never
+1456:          * queued while waiting for address resolution. */
+1457:         gnrc_pktbuf_release(pkt);
+1458:         return false;
+1459:     }
+1460: 
+1461:     bool reset = false;
+1462:     DEBUG(&quot;nib: resolve address %s by probing neighbors\n&quot;,
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/network_layer/sixlowpan/gnrc_sixlowpan.c" line="76" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [ptr] to null at line 74 implies that [ptr ] might be null.Dereferencing null pointer [ptr]." web_identify="{&quot;identify&quot;:&quot;ptr&quot;}" func_info="void gnrc_sixlowpan_dispatch_recv ( gnrc_pktsnip_t * pkt , void * context , int page )" content="66:                                   unsigned page)
+67: {
+68:     gnrc_nettype_t type;
+69: 
+70:     (void)context;
+71:     (void)page;
+72: #ifndef MODULE_GNRC_IPV6
+73:     type = GNRC_NETTYPE_UNDEF;
+74:     for (gnrc_pktsnip_t *ptr = pkt; (ptr || (type == GNRC_NETTYPE_UNDEF));
+75:          ptr = ptr-&gt;next) {
+76:         if ((ptr-&gt;next) &amp;&amp; (ptr-&gt;next-&gt;type == GNRC_NETTYPE_NETIF)) {
+77:             type = ptr-&gt;type;
+78:             break;
+79:         }
+80:     }
+81: #else   /* MODULE_GNRC_IPV6 */
+82:     /* just assume normal IPv6 traffic */
+83:     type = GNRC_NETTYPE_IPV6;
+84: #endif  /* MODULE_GNRC_IPV6 */
+85:     if (!gnrc_netapi_dispatch_receive(type,
+86:                                       GNRC_NETREG_DEMUX_CTX_ALL, pkt)) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/network_layer/sixlowpan/iphc/gnrc_sixlowpan_iphc.c" line="1343" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: iid" web_identify="{&quot;identify&quot;:&quot;iid&quot;}" func_info="static long _iphc_ipv6_encode ( gnrc_pktsnip_t * pkt , const gnrc_netif_hdr_t * netif_hdr , gnrc_netif_t * iface , char * iphc_hdr )" content="1333:                 iphc_hdr[CID_EXT_IDX] |= (dst_ctx-&gt;flags_id &amp; GNRC_SIXLOWPAN_CTX_FLAGS_CID_MASK);
+1334:             }
+1335:         }
+1336: 
+1337:         if (gnrc_netif_hdr_ipv6_iid_from_dst(iface, netif_hdr, &amp;iid) &lt; 0) {
+1338:             DEBUG(&quot;6lo iphc: could not get destination&apos;s IID\n&quot;);
+1339:             return 0;
+1340:         }
+1341: 
+1342:         if ((ipv6_hdr-&gt;dst.u64[1].u64 == iid.uint64.u64) ||
+1343:             _context_overlaps_iid(dst_ctx, &amp;(ipv6_hdr-&gt;dst), &amp;iid)) {
+1344:             /* 0 bits. The address is derived using the link-layer address */
+1345:             iphc_hdr[IPHC2_IDX] |= IPHC_M_DAC_DAM_U_L2;
+1346:             addr_comp = true;
+1347:         }
+1348:         else if ((byteorder_ntohl(ipv6_hdr-&gt;dst.u32[2]) == 0x000000ff) &amp;&amp;
+1349:                  (byteorder_ntohs(ipv6_hdr-&gt;dst.u16[6]) == 0xfe00)) {
+1350:             /* 16 bits. The address is derived using 16 bits carried inline */
+1351:             iphc_hdr[IPHC2_IDX] |= IPHC_M_DAC_DAM_U_16;
+1352:             memcpy(&amp;(iphc_hdr[inline_pos]), &amp;(ipv6_hdr-&gt;dst.u16[7]), 2);
+1353:             inline_pos += 2;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/pktbuf_static/gnrc_pktbuf_static.c" line="287" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [ptr] to null at line 281 implies that [ptr ] might be null.Dereferencing null pointer [ptr]." web_identify="{&quot;identify&quot;:&quot;ptr&quot;}" func_info="void gnrc_pktbuf_stats ( )" content="277:            (void *)&amp;_static_buf[0],
+278:            (void *)&amp;_static_buf[CONFIG_GNRC_PKTBUF_SIZE],
+279:            CONFIG_GNRC_PKTBUF_SIZE);
+280:     printf(&quot;  position of last byte used: %&quot; PRIu16 &quot;\n&quot;, max_byte_count);
+281:     if (ptr == NULL) {  /* packet buffer is completely full */
+282:         _print_chunk(chunk, CONFIG_GNRC_PKTBUF_SIZE, count++);
+283:     }
+284: 
+285:     if (((void *)ptr) == ((void *)chunk)) { /* _first_unused is at the beginning */
+286:         _print_unused(ptr);
+287:         chunk += ptr-&gt;size;
+288:         ptr = ptr-&gt;next;
+289:     }
+290: 
+291:     while (ptr) {
+292:         size_t size = ((uint8_t *)ptr) - chunk;
+293:         if ((size == 0) &amp;&amp; (!gnrc_pktbuf_contains(ptr)) &amp;&amp;
+294:             (!gnrc_pktbuf_contains(chunk)) &amp;&amp; (size &gt; CONFIG_GNRC_PKTBUF_SIZE)) {
+295:             puts(&quot;ERROR&quot;);
+296:             return;
+297:         }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/routing/rpl/of0.c" line="130" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [d1.parents] to null at line 95 implies that [d1.parents ] might be null.Dereferencing null pointer [d1.parents]." web_identify="{&quot;identify&quot;:&quot;d1.parents&quot;}" func_info="int which_dodag ( struct gnrc_rpl_dodag * d1 , gnrc_rpl_dio_t * dio )" content="120:         if (GNRC_RPL_COUNTER_GREATER_THAN(d1-&gt;version, dio-&gt;version_number)) {
+121:             return -1;
+122:         }
+123:         else if (GNRC_RPL_COUNTER_GREATER_THAN(dio-&gt;version_number, d1-&gt;version)) {
+124:             return 1;
+125:         }
+126:     }
+127: 
+128:     /* prefer dodag with lesser resulting rank */
+129:     /* TODO: calc rank properly */
+130:     int d1_rank = d1-&gt;parents-&gt;rank;
+131:     int d2_rank = byteorder_ntohs(dio-&gt;rank);
+132:     if (d1_rank &lt; d2_rank) {
+133:         return -1;
+134:     }
+135:     else if (d2_rank &lt; d1_rank) {
+136:         return 1;
+137:     }
+138: 
+139:     /* prefer DODAG for which there is an alternate parent */
+140:     if (d1-&gt;parents-&gt;next) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/sock/ip/gnrc_sock_ip.c" line="214" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [sock] to null at line 205 implies that [sock ] might be null.Dereferencing null pointer [sock]." web_identify="{&quot;identify&quot;:&quot;sock&quot;}" func_info="long sock_ip_send_aux ( sock_ip_t * sock , const void * data , long len , char proto , const sock_ip_ep_t * remote , sock_ip_aux_tx_t * aux )" content="204:     assert((len == 0) || (data != NULL)); /* (len != 0) =&gt; (data != NULL) */
+205:     if ((remote != NULL) &amp;&amp; (sock != NULL) &amp;&amp;
+206:         (sock-&gt;local.netif != SOCK_ADDR_ANY_NETIF) &amp;&amp;
+207:         (remote-&gt;netif != SOCK_ADDR_ANY_NETIF) &amp;&amp;
+208:         (sock-&gt;local.netif != remote-&gt;netif)) {
+209:         return -EINVAL;
+210:     }
+211:     if ((remote == NULL) &amp;&amp;
+212:         /* cppcheck-suppress nullPointerRedundantCheck
+213:          * (reason: sock can&apos;t be NULL as per the check above) */
+214:         (sock-&gt;remote.family == AF_UNSPEC)) {
+215:         return -ENOTCONN;
+216:     }
+217:     else if ((remote != NULL) &amp;&amp; (gnrc_ep_addr_any(remote))) {
+218:         return -EINVAL;
+219:     }
+220:     /* cppcheck-suppress nullPointerRedundantCheck
+221:      * (reason: compiler evaluates lazily so this isn&apos;t a redundundant check and
+222:      * cppcheck is being weird here anyways) */
+223:     if ((sock == NULL) || (sock-&gt;local.family == AF_UNSPEC)) {
+224:         /* no sock or sock currently unbound */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/transport_layer/tcp/gnrc_tcp.c" line="598" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [queue.tcbs] suggests that it may be null, but it has already been dereferenced at line 580." web_identify="{&quot;identify&quot;:&quot;queue.tcbs&quot;}" func_info="int gnrc_tcp_accept ( gnrc_tcp_tcb_queue_t * queue , gnrc_tcp_tcb_t * * tcb , const int user_timeout_duration_ms )" content="588:             tmp-&gt;status |= STATUS_ACCEPTED;
+589:             *tcb = tmp;
+590:             break;
+591:         }
+592:         ++avail_tcbs;
+593:     }
+594: 
+595:     /* Return if a connection was found, queue is not listening, accept was called as non-blocking
+596:      * or all TCBs were already accepted.
+597:      */
+598:     if ((*tcb) || (queue-&gt;tcbs == NULL) || (user_timeout_duration_ms == 0) ||
+599:        (avail_tcbs == 0)) {
+600:         if (*tcb) {
+601:             TCP_DEBUG_INFO(&quot;Accepting connection.&quot;);
+602:             ret = 0;
+603:         }
+604:         else if (queue-&gt;tcbs == NULL) {
+605:             TCP_DEBUG_ERROR(&quot;-EINVAL: Queue is not listening.&quot;);
+606:             ret = -EINVAL;
+607:         }
+608:         else if (avail_tcbs == 0) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/transport_layer/tcp/gnrc_tcp_fsm.c" line="469" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_pktsnip_search_type] [snp] isn&apos;t checked-null, however [35] times checked-null elsewhere." web_identify="gnrc_pktsnip_search_type|snp" func_info="gnrc_pktsnip_t* gnrc_pktsnip_search_type(gnrc_pktsnip_t*, gnrc_nettype_t)" content="459:     uint16_t seq_con = 0;            /* Sequence number consumption of outgoing packet */
+460:     gnrc_pktsnip_t *snp;             /* Temporary packet snip */
+461:     gnrc_tcp_tcb_t *lst = NULL;      /* Temporary pointer to TCB */
+462:     uint16_t ctl = 0;                /* Control bits of the incoming packet */
+463:     uint32_t seg_seq = 0;            /* Sequence number of the incoming packet*/
+464:     uint32_t seg_ack = 0;            /* Acknowledgment number of the incoming packet */
+465:     uint32_t seg_wnd = 0;            /* Receive window of the incoming packet */
+466: 
+467:     /* Search for TCP header. */
+468:     snp = gnrc_pktsnip_search_type(in_pkt, GNRC_NETTYPE_TCP);
+469:     tcp_hdr_t *tcp_hdr = (tcp_hdr_t *) snp-&gt;data;
+470: 
+471:     /* Parse packet options, return if they are malformed */
+472:     if (_gnrc_tcp_option_parse(tcb, tcp_hdr) &lt; 0) {
+473:         TCP_DEBUG_ERROR(&quot;Failed to parse TCP header options.&quot;);
+474:         TCP_DEBUG_LEAVE;
+475:         return 0;
+476:     }
+477: 
+478:     /* Extract header values */
+479:     ctl = byteorder_ntohs(tcp_hdr-&gt;off_ctl);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/transport_layer/tcp/gnrc_tcp_pkt.c" line="61" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_pktsnip_search_type] [tcp_snp] isn&apos;t checked-null, however [35] times checked-null elsewhere." web_identify="gnrc_pktsnip_search_type|tcp_snp" func_info="gnrc_pktsnip_t* gnrc_pktsnip_search_type(gnrc_pktsnip_t*, gnrc_nettype_t)" content="51: 
+52: int _gnrc_tcp_pkt_build_reset_from_pkt(gnrc_pktsnip_t **out_pkt,
+53:                                        gnrc_pktsnip_t *in_pkt)
+54: {
+55:     TCP_DEBUG_ENTER;
+56:     tcp_hdr_t tcp_hdr_out;
+57: 
+58:     /* Extract headers */
+59:     gnrc_pktsnip_t *tcp_snp = gnrc_pktsnip_search_type(in_pkt,
+60:                                                        GNRC_NETTYPE_TCP);
+61:     tcp_hdr_t *tcp_hdr_in = (tcp_hdr_t *)tcp_snp-&gt;data;
+62: #ifdef MODULE_GNRC_IPV6
+63:     gnrc_pktsnip_t *ip6_snp = gnrc_pktsnip_search_type(in_pkt,
+64:                                                        GNRC_NETTYPE_IPV6);
+65:     ipv6_hdr_t *ip6_hdr = (ipv6_hdr_t *)ip6_snp-&gt;data;
+66: #endif
+67: 
+68:     /* Setup header information */
+69:     tcp_hdr_out.src_port = tcp_hdr_in-&gt;dst_port;
+70:     tcp_hdr_out.dst_port = tcp_hdr_in-&gt;src_port;
+71:     tcp_hdr_out.checksum = byteorder_htons(0);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/gnrc/transport_layer/tcp/gnrc_tcp_pkt.c" line="65" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_pktsnip_search_type] [ip6_snp] isn&apos;t checked-null, however [35] times checked-null elsewhere." web_identify="gnrc_pktsnip_search_type|ip6_snp" func_info="gnrc_pktsnip_t* gnrc_pktsnip_search_type(gnrc_pktsnip_t*, gnrc_nettype_t)" content="55:     TCP_DEBUG_ENTER;
+56:     tcp_hdr_t tcp_hdr_out;
+57: 
+58:     /* Extract headers */
+59:     gnrc_pktsnip_t *tcp_snp = gnrc_pktsnip_search_type(in_pkt,
+60:                                                        GNRC_NETTYPE_TCP);
+61:     tcp_hdr_t *tcp_hdr_in = (tcp_hdr_t *)tcp_snp-&gt;data;
+62: #ifdef MODULE_GNRC_IPV6
+63:     gnrc_pktsnip_t *ip6_snp = gnrc_pktsnip_search_type(in_pkt,
+64:                                                        GNRC_NETTYPE_IPV6);
+65:     ipv6_hdr_t *ip6_hdr = (ipv6_hdr_t *)ip6_snp-&gt;data;
+66: #endif
+67: 
+68:     /* Setup header information */
+69:     tcp_hdr_out.src_port = tcp_hdr_in-&gt;dst_port;
+70:     tcp_hdr_out.dst_port = tcp_hdr_in-&gt;src_port;
+71:     tcp_hdr_out.checksum = byteorder_htons(0);
+72:     tcp_hdr_out.window = byteorder_htons(0);
+73:     tcp_hdr_out.urgent_ptr = byteorder_htons(0);
+74: 
+75:     /* Seq/Ackno and control flags depend on inputs ACK-Flag */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/net/network_layer/fib/fib.c" line="1402" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [fib_sr] suggests that it may be null, but it has already been dereferenced at line 1332." web_identify="{&quot;identify&quot;:&quot;fib_sr&quot;}" func_info="int fib_sr_get_route ( fib_table_t * table , char * dst , long dst_size , kernel_pid_t * sr_iface_id , int * sr_flags , char * addr_list , long * addr_list_elements , long * element_size , bool reverse , fib_sr_t * * fib_sr )" content="1392:             }
+1393:             mutex_unlock(&amp;(table-&gt;mtx_access));
+1394:             return error;
+1395:         }
+1396:     }
+1397: 
+1398:     /* Final step - copy the list in the desired order */
+1399:     if (hit != NULL) {
+1400: 
+1401:         /* store the current hit to enable consecutive searches */
+1402:         if (fib_sr != NULL) {
+1403:             *fib_sr = hit;
+1404:         }
+1405: 
+1406:         /* check the list size and if the sr entries will fit */
+1407:         int count;
+1408:         fib_sr_entry_t *elt = NULL;
+1409:         LL_COUNT(hit-&gt;sr_path, elt, count);
+1410: 
+1411:         if (((size_t)count &gt; *addr_list_elements)
+1412:             || (sizeof(hit-&gt;sr_path-&gt;address-&gt;address) &gt; *element_size)) {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/posix/pthread/pthread_barrier.c" line="103" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [thread_get] [other] isn&apos;t checked-null, however [15] times checked-null elsewhere." web_identify="thread_get|other" func_info="struct_thread* thread_get(short)" content="93:               thread_getname(thread_getpid()), thread_getpid());
+94: 
+95:         int count = 1; /* Count number of woken up threads.
+96:                         * The first thread is the current thread. */
+97:         pthread_barrier_waiting_node_t *next;
+98:         for (next = barrier-&gt;next; next; next = next-&gt;next) {
+99:             ++count;
+100:             next-&gt;cont = 1;
+101: 
+102:             thread_t *other = thread_get(next-&gt;pid);
+103:             switch_prio = priority_min(switch_prio, other-&gt;priority);
+104:             sched_set_status(other, STATUS_PENDING);
+105:         }
+106:         barrier-&gt;next = NULL;
+107:         barrier-&gt;count = count;
+108:     }
+109: 
+110:     mutex_unlock(&amp;barrier-&gt;mutex);
+111: 
+112:     if (switch_prio != -1) {
+113:         sched_switch(switch_prio);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/posix/pthread/pthread_barrier.c" line="74" id="suspicious" subid="autovar" severity="Warning" msg="Address of local auto-variable assigned to a function parameter." web_identify="" func_info="int pthread_barrier_wait ( pthread_barrier_t * barrier )" content="64:         /* need to wait for further threads */
+65: 
+66:         DEBUG(&quot;%s: waiting for %u threads. pid=%&quot; PRIkernel_pid &quot;\n&quot;,
+67:               thread_getname(thread_getpid()), barrier-&gt;count, thread_getpid());
+68: 
+69:         pthread_barrier_waiting_node_t node;
+70:         node.pid = thread_getpid();
+71:         node.next = barrier-&gt;next;
+72:         node.cont = 0;
+73: 
+74:         barrier-&gt;next = &amp;node;
+75:         mutex_unlock(&amp;barrier-&gt;mutex);
+76: 
+77:         while (1) {
+78:             /* The mutex is reacquired before checking if we should continue,
+79:              * so that the waiting thread don&apos;t accidentally run before the
+80:              * wake up loop has ended. Otherwise the thread could run into the
+81:              * the barrier again before `barrier-&gt;count` was reset. */
+82:             mutex_lock(&amp;barrier-&gt;mutex);
+83:             if (node.cont) {
+84:                 break;
+" inconclusive="true"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/shell/cmds/iw.c" line="125" id="compute" subid="SizeofForPointerSize" severity="Warning" msg="Use sizeof data of &apos;&amp;val16&apos; instead of sizeof the pointer." web_identify="{&quot;identify&quot;:&quot;&amp;val16&quot;}" func_info="static int _iw_probe ( netif_t * iface )" content="115:     if (result) {
+116:         printf(&quot;could not connect to %s\n&quot;, result-&gt;ssid);
+117:     }
+118:     mutex_unlock(&amp;_sync);
+119: }
+120: 
+121: static int _iw_probe(netif_t *iface)
+122: {
+123:     long ret;
+124:     uint16_t val16;
+125:     if ((ret = netif_get_opt(iface, NETOPT_IS_WIRED, 0, &amp;val16, sizeof(&amp;val16))) &lt; 0) {
+126:         if (ret != -ENOTSUP) {  /* -ENOTSUP means wireless */
+127:             return -EIO;
+128:         }
+129:     }
+130:     else {
+131:         return -ENOTSUP;        /* wired */
+132:     }
+133:     if ((ret = netif_get_opt(iface, NETOPT_DEVICE_TYPE, 0, &amp;val16, sizeof(val16))) &lt; 0) {
+134:         return -EIO;
+135:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/shell/cmds/vfs.c" line="795" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [optarg] to null at line 777 implies that [optarg ] might be null.Dereferencing null pointer [optarg]." web_identify="{&quot;identify&quot;:&quot;optarg&quot;}" func_info="static int _vfs_genfile_cmd ( int argc , char * * argv )" content="785:                    cmdname);
+786:             return 0;
+787:         case &apos;o&apos;:
+788:             fd = vfs_open(optarg, O_CREAT | O_TRUNC | O_WRONLY, 0644);
+789:             if (fd &lt; 0) {
+790:                 printf(&quot;can&apos;t create %s\n&quot;, optarg);
+791:                 return fd;
+792:             }
+793:             break;
+794:         case &apos;b&apos;:
+795:             blocksize = atoi(optarg);
+796:             break;
+797:         case &apos;n&apos;:
+798:             blocks = atoi(optarg);
+799:             break;
+800:         default:
+801:             printf(&quot;unknown option &apos;%s&apos;\n&quot;, argv[1]);
+802:             return 1;
+803:         }
+804:         argc -= 2;
+805:         argv += 2;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/shell_lock/shell_lock.c" line="109" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;_safe_strcmp&quot;}" func_info="static bool _login ( char * line_buf , long buf_size )" content="99:     return the_same;
+100: }
+101: 
+102: static bool _login(char *line_buf, size_t buf_size)
+103: {
+104:     _print_password_prompt();
+105: 
+106:     while (1) {
+107:         memset(line_buf, 0, buf_size);
+108:         while (shell_readline(line_buf, buf_size) &gt; 0) {
+109:             return _safe_strcmp(line_buf, CONFIG_SHELL_LOCK_PASSWORD);
+110:         }
+111:     }
+112: 
+113:     return false;
+114: }
+115: 
+116: /**
+117:  * Repeatedly prompt for the password.
+118:  *
+119:  * This function won&apos;t return until the correct password has been entered.
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/test_utils/netdev_eth_minimal/netdev_eth_minimal.c" line="101" id="bufoverrun" subid="arrayIndexCheckDefect" severity="Critical" msg="Array _devices[NETDEV_ETH_MINIMAL_NUMOF] is accessed at index [index] may out of bound, as the index range check defect at line 97 may be wrong, mind the boundary value." web_identify="{&quot;identify&quot;:&quot;index&quot;}" func_info="void netdev_register_signal ( struct netdev * dev , netdev_type_t type , char index )" content="91:  * structures.
+92:  */
+93: void netdev_register_signal(struct netdev *dev, netdev_type_t type, uint8_t index)
+94: {
+95:     (void) type;
+96: 
+97:     if (index &gt; NETDEV_ETH_MINIMAL_NUMOF) {
+98:         return;
+99:     }
+100:     printf(&quot;Device %d registered (type: %d)\n&quot;, index, type);
+101:     dev-&gt;context = &amp;_devices[index];
+102:     _devices[index].dev = dev;
+103:     _devices[index].event.handler = _isr_event_handler;
+104: }
+105: 
+106: int netdev_eth_minimal_init(void)
+107: {
+108:     return netdev_eth_minimal_init_devs(_event_cb);
+109: }
+110: 
+111: /** @} */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/usb/usbus/cdc/acm/cdc_acm.c" line="240" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [usbus_add_endpoint] [ep] isn&apos;t checked-null, however [9] times checked-null elsewhere." web_identify="usbus_add_endpoint|ep" func_info="usbus_endpoint_t* usbus_add_endpoint(usbus*, usbus_interface_t*, usb_ep_type_t, usb_ep_dir_t, long)" content="230:     /* Create required endpoints */
+231:     usbus_endpoint_t *ep = usbus_add_endpoint(usbus, &amp;cdcacm-&gt;iface_ctrl,
+232:                                               USB_EP_TYPE_INTERRUPT,
+233:                                               USB_EP_DIR_IN, 8);
+234:     assert(ep);
+235:     ep-&gt;interval = 255; /* Max interval */
+236:     usbus_enable_endpoint(ep);
+237:     ep = usbus_add_endpoint(usbus, &amp;cdcacm-&gt;iface_data,
+238:                             USB_EP_TYPE_BULK, USB_EP_DIR_IN,
+239:                             CONFIG_USBUS_CDC_ACM_BULK_EP_SIZE);
+240:     ep-&gt;interval = 0; /* Interval is not used with bulk endpoints */
+241:     assert(ep);
+242:     usbus_enable_endpoint(ep);
+243:     /* Store the endpoint reference to activate it
+244:      * when DTE present is signalled by the host */
+245:     ep = usbus_add_endpoint(usbus, &amp;cdcacm-&gt;iface_data,
+246:                             USB_EP_TYPE_BULK, USB_EP_DIR_OUT,
+247:                             CONFIG_USBUS_CDC_ACM_BULK_EP_SIZE);
+248:     assert(ep);
+249:     ep-&gt;interval = 0; /* Interval is not used with bulk endpoints */
+250:     usbus_enable_endpoint(ep);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/sys/usb/usbus/cdc/ecm/cdc_ecm_netdev.c" line="147" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [buf] to null at line 141 implies that [buf ] might be null.Dereferencing null pointer [buf]." web_identify="{&quot;identify&quot;:&quot;buf&quot;}" func_info="static int _recv ( netdev_t * netdev , void * buf , long max_len , void * info )" content="137: 
+138:     if (max_len == 0 &amp;&amp; buf == NULL) {
+139:         return pktlen;
+140:     }
+141:     if (max_len &amp;&amp; buf == NULL) {
+142:         _signal_rx_flush(cdcecm);
+143:         return pktlen;
+144:     }
+145:     if (pktlen &lt;= max_len) {
+146:         /* Copy the received data from the host to the netif buffer */
+147:         memcpy(buf, cdcecm-&gt;data_out, pktlen);
+148:     }
+149:     _signal_rx_flush(cdcecm);
+150:     return (pktlen &lt;= max_len) ? (int)pktlen : -ENOBUFS;
+151: }
+152: 
+153: static int _init(netdev_t *netdev)
+154: {
+155:     usbus_cdcecm_device_t *cdcecm = _netdev_to_cdcecm(netdev);
+156: 
+157:     netdev_eui48_get(netdev, (eui48_t*)&amp;cdcecm-&gt;mac_netdev);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/core/bitarithm_timings/main.c" line="115" id="logic" subid="selfAssignment" severity="Warning" msg="Redundant assignment of &apos;callback&apos; to itself." web_identify="{&quot;identify&quot;:&quot;callback&quot;}" func_info="static void run_test_test_and_clear ( )" content="105:     }
+106: 
+107:     return found;
+108: }
+109: 
+110: static void run_test_test_and_clear(void)
+111: {
+112:     unsigned long count = 0;
+113:     atomic_store(&amp;done, false);
+114: 
+115:     xtimer_t xtimer = { .callback = callback };
+116:     xtimer_set(&amp;xtimer, TIMEOUT);
+117: 
+118:     do {
+119:         expect(do_test_and_clear(TEST_AND_CLEAR_TEST_MASK_0) == TEST_AND_CLEAR_TEST_MASK_0);
+120:         expect(do_test_and_clear(TEST_AND_CLEAR_TEST_MASK_1) == TEST_AND_CLEAR_TEST_MASK_1);
+121:         ++count;
+122:     } while (atomic_load(&amp;done) == false);
+123: 
+124:     printf(&quot;+ %s: %lu iterations per second\r\n&quot;, &quot;bitarithm_test_and_clear&quot;, 2 * count / TIMEOUT_MS * 1000);
+125: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/core/bitarithm_timings/main.c" line="67" id="logic" subid="selfAssignment" severity="Warning" msg="Redundant assignment of &apos;callback&apos; to itself." web_identify="{&quot;identify&quot;:&quot;callback&quot;}" func_info="static void run_test ( const char * name , int * test )" content="57:     (void)unused;
+58:     atomic_store(&amp;done, true);
+59: }
+60: 
+61: static void run_test(const char *name, unsigned (*test)(unsigned))
+62: {
+63:     unsigned i = 0;
+64:     unsigned long count = 0;
+65:     atomic_store(&amp;done, false);
+66: 
+67:     xtimer_t xtimer = { .callback = callback };
+68:     xtimer_set(&amp;xtimer, TIMEOUT);
+69: 
+70:     do {
+71:         if (++i == UINT_MAX) {
+72:             /* bitarithm_lsb must not be called with 0, but if all bits of i are
+73:              * ones, that ~i will be zero. Therefore, we jump back to start
+74:              * when all bits of i are ones
+75:              */
+76:             i = 1;
+77:         }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/kw2xrf/init_dev.c" line="109" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="99:         nrf802154_init();
+100:     }
+101: #endif
+102: 
+103: #ifdef MODULE_KW2XRF
+104:     if ((radio = cb(IEEE802154_DEV_TYPE_KW2XRF, opaque)) ){
+105:         for (unsigned i = 0; i &lt; KW2XRF_NUM; i++) {
+106:             const kw2xrf_params_t *p = &amp;kw2xrf_params[i];
+107:             bhp_event_init(&amp;kw2xrf_bhp[i], EVENT_PRIO_HIGHEST, &amp;kw2xrf_radio_hal_irq_handler, radio);
+108:             kw2xrf_init(&amp;kw2xrf_dev[i], p, radio, bhp_event_isr_cb, &amp;kw2xrf_bhp[i]);
+109:             break;
+110:         }
+111:     }
+112: #endif
+113: 
+114: #ifdef MODULE_SOCKET_ZEP
+115:     static socket_zep_t _socket_zeps[SOCKET_ZEP_MAX];
+116:     if ((radio = cb(IEEE802154_DEV_TYPE_SOCKET_ZEP, opaque)) ){
+117:         socket_zep_hal_setup(&amp;_socket_zeps[0], radio);
+118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/kw2xrf/init_dev.c" line="128" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+120: #endif
+121: 
+122: #ifdef MODULE_MRF24J40
+123:     if ((radio = cb(IEEE802154_DEV_TYPE_MRF24J40, opaque)) ){
+124:         for (unsigned i = 0; i &lt; MRF24J40_NUM; i++) {
+125:             const mrf24j40_params_t *p = &amp;mrf24j40_params[i];
+126:             bhp_event_init(&amp;mrf24j40_bhp[i], EVENT_PRIO_HIGHEST, &amp;mrf24j40_radio_irq_handler, radio);
+127:             mrf24j40_init(&amp;mrf24j40_dev[i], p, radio, bhp_event_isr_cb, &amp;mrf24j40_bhp[i]);
+128:             break;
+129:         }
+130:     }
+131: #endif
+132: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/mrf24j40/init_dev.c" line="109" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="99:         nrf802154_init();
+100:     }
+101: #endif
+102: 
+103: #ifdef MODULE_KW2XRF
+104:     if ((radio = cb(IEEE802154_DEV_TYPE_KW2XRF, opaque)) ){
+105:         for (unsigned i = 0; i &lt; KW2XRF_NUM; i++) {
+106:             const kw2xrf_params_t *p = &amp;kw2xrf_params[i];
+107:             bhp_event_init(&amp;kw2xrf_bhp[i], EVENT_PRIO_HIGHEST, &amp;kw2xrf_radio_hal_irq_handler, radio);
+108:             kw2xrf_init(&amp;kw2xrf_dev[i], p, radio, bhp_event_isr_cb, &amp;kw2xrf_bhp[i]);
+109:             break;
+110:         }
+111:     }
+112: #endif
+113: 
+114: #ifdef MODULE_SOCKET_ZEP
+115:     static socket_zep_t _socket_zeps[SOCKET_ZEP_MAX];
+116:     if ((radio = cb(IEEE802154_DEV_TYPE_SOCKET_ZEP, opaque)) ){
+117:         socket_zep_hal_setup(&amp;_socket_zeps[0], radio);
+118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/mrf24j40/init_dev.c" line="128" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+120: #endif
+121: 
+122: #ifdef MODULE_MRF24J40
+123:     if ((radio = cb(IEEE802154_DEV_TYPE_MRF24J40, opaque)) ){
+124:         for (unsigned i = 0; i &lt; MRF24J40_NUM; i++) {
+125:             const mrf24j40_params_t *p = &amp;mrf24j40_params[i];
+126:             bhp_event_init(&amp;mrf24j40_bhp[i], EVENT_PRIO_HIGHEST, &amp;mrf24j40_radio_irq_handler, radio);
+127:             mrf24j40_init(&amp;mrf24j40_dev[i], p, radio, bhp_event_isr_cb, &amp;mrf24j40_bhp[i]);
+128:             break;
+129:         }
+130:     }
+131: #endif
+132: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/mtd_raw/main.c" line="66" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [argv] to null at line 62 implies that [argv ] might be null.Dereferencing null pointer [argv]." web_identify="{&quot;identify&quot;:&quot;argv&quot;}" func_info="static int cmd_test ( int argc , char * * argv )" content="56: 
+57:     return true;
+58: }
+59: 
+60: static int cmd_test(int argc, char **argv)
+61: {
+62:     mtd_dev_t *dev = _get_dev(argc, argv);
+63:     uint32_t sector;
+64: 
+65:     if (argc &lt; 2 || dev == NULL) {
+66:         printf(&quot;usage: %s &lt;dev&gt;\n&quot;, argv[0]);
+67:         return -1;
+68:     }
+69: 
+70:     if (dev-&gt;sector_count &lt; 2) {
+71:         return -1;
+72:     }
+73: 
+74:     if (argc &gt; 2) {
+75:         sector = atoi(argv[2]);
+76:     } else {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/sht1x/main.c" line="125" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: temp" web_identify="{&quot;identify&quot;:&quot;temp&quot;}" func_info="static int run_tests ( )" content="115:                             case -ECANCELED:
+116:                                 puts(&quot;Error: Measurement timed out&quot;);
+117:                                 return -1;
+118:                             default:
+119:                                 /* Won&apos;t happen, but better safe than sorry */
+120:                                 puts(&quot;Unknown error&quot;);
+121:                                 return -1;
+122:                         }
+123: 
+124:                         printf(&quot;Temperature: %i.%02i°C, Humidity: %i.%02i%%\n&quot;,
+125:                                (int)temp / 100, (int)temp % 100,
+126:                                (int)hum / 100, (int)hum % 100);
+127:                     }
+128:                 }
+129:             }
+130:         }
+131:     }
+132: 
+133:     puts(&quot;Restoring default configuration&quot;);
+134:     switch (sht1x_configure(dev, 0)) {
+135:         case 0:
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/drivers/sht1x/main.c" line="126" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: hum" web_identify="{&quot;identify&quot;:&quot;hum&quot;}" func_info="static int run_tests ( )" content="116:                                 puts(&quot;Error: Measurement timed out&quot;);
+117:                                 return -1;
+118:                             default:
+119:                                 /* Won&apos;t happen, but better safe than sorry */
+120:                                 puts(&quot;Unknown error&quot;);
+121:                                 return -1;
+122:                         }
+123: 
+124:                         printf(&quot;Temperature: %i.%02i°C, Humidity: %i.%02i%%\n&quot;,
+125:                                (int)temp / 100, (int)temp % 100,
+126:                                (int)hum / 100, (int)hum % 100);
+127:                     }
+128:                 }
+129:             }
+130:         }
+131:     }
+132: 
+133:     puts(&quot;Restoring default configuration&quot;);
+134:     switch (sht1x_configure(dev, 0)) {
+135:         case 0:
+136:             break;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_ipv6_ext_frag/udp.c" line="98" id="nullpointer" subid="funcRetNullStatistic" severity="Serious" msg="return value of function [gnrc_netif_hdr_build] [netif] isn&apos;t checked-null, however [39] times checked-null elsewhere." web_identify="gnrc_netif_hdr_build|netif" func_info="gnrc_pktsnip_t* gnrc_netif_hdr_build(char*, char, char*, char)" content="88:         ip = gnrc_ipv6_hdr_build(udp, NULL, &amp;addr);
+89:         if (ip == NULL) {
+90:             puts(&quot;Error: unable to allocate IPv6 header&quot;);
+91:             gnrc_pktbuf_release(udp);
+92:             return;
+93:         }
+94:         /* add netif header, if interface was given */
+95:         if (iface &gt; 0) {
+96:             gnrc_pktsnip_t *netif = gnrc_netif_hdr_build(NULL, 0, NULL, 0);
+97: 
+98:             ((gnrc_netif_hdr_t *)netif-&gt;data)-&gt;if_pid = (kernel_pid_t)iface;
+99:             ip = gnrc_pkt_prepend(ip, netif);
+100:         }
+101:         /* send packet */
+102:         if (!gnrc_netapi_dispatch_send(GNRC_NETTYPE_UDP, GNRC_NETREG_DEMUX_CTX_ALL, ip)) {
+103:             puts(&quot;Error: unable to locate UDP thread&quot;);
+104:             gnrc_pktbuf_release(ip);
+105:             return;
+106:         }
+107:         /* access to `payload` was implicitly given up with the send operation above
+108:          * =&gt; use original variable for output */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_ipv6_nib/main.c" line="641" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [tl2ao_addr] to null at line 635 implies that [tl2ao_addr ] might be null.Dereferencing null pointer [tl2ao_addr]." web_identify="{&quot;identify&quot;:&quot;tl2ao_addr&quot;}" func_info="static long _set_nbr_adv ( const ipv6_addr_t * ipv6_src , const ipv6_addr_t * ipv6_dst , char ipv6_hl , char nbr_adv_code , char nbr_adv_flags , const ipv6_addr_t * nbr_adv_tgt , const char * tl2ao_addr , long tl2ao_addr_len )" content="631:     nbr_adv-&gt;code = nbr_adv_code;
+632:     nbr_adv-&gt;flags = nbr_adv_flags;
+633:     memcpy(&amp;nbr_adv-&gt;tgt, nbr_adv_tgt, sizeof(nbr_adv-&gt;tgt));
+634: 
+635:     if ((tl2ao_addr != NULL) || (tl2ao_addr_len &gt; 0)) {
+636:         ndp_opt_t *tl2ao = (ndp_opt_t *)&amp;_buffer[sizeof(ipv6_hdr_t) +
+637:                                                  sizeof(ndp_nbr_adv_t)];
+638: 
+639:         tl2ao-&gt;type = NDP_OPT_TL2A;
+640:         tl2ao-&gt;len = ceil8(sizeof(ndp_opt_t) + tl2ao_addr_len) / 8;
+641:         memcpy(tl2ao + 1, tl2ao_addr, tl2ao_addr_len);
+642:         icmpv6_len += ceil8(sizeof(ndp_opt_t) + tl2ao_addr_len);
+643:     }
+644: 
+645:     return icmpv6_len;
+646: }
+647: 
+648: static void test_handle_pkt__nbr_adv__invalid_hl(void)
+649: {
+650:     gnrc_ipv6_nib_nc_t nce;
+651:     void *state = NULL;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_lorawan/main.c" line="146" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: buf" web_identify="{&quot;identify&quot;:&quot;buf&quot;}" func_info="static void test_gnrc_lorawan_fopts__mlme_link_check_req ( )" content="136: 
+137:     mac.mlme.pending_mlme_opts = GNRC_LORAWAN_MLME_OPTS_LINK_CHECK_REQ;
+138:     size = gnrc_lorawan_build_options(&amp;mac, NULL);
+139: 
+140:     TEST_ASSERT(size == 1);
+141:     TEST_ASSERT(lw_buf.index == 0);
+142: 
+143:     size = gnrc_lorawan_build_options(&amp;mac, &amp;lw_buf);
+144:     TEST_ASSERT(size == 1);
+145:     TEST_ASSERT(lw_buf.index == 1);
+146:     TEST_ASSERT(*buf == 0x02);
+147: }
+148: 
+149: static void test_gnrc_lorawan_fopts__perform(void)
+150: {
+151:     gnrc_lorawan_t mac;
+152: 
+153:     mac.mlme.pending_mlme_opts = GNRC_LORAWAN_MLME_OPTS_LINK_CHECK_REQ;
+154: 
+155:     mlme_confirm_exec = false;
+156:     mlme_confirm_cb = _cb__gnrc_lorawan_fopts__perform;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_lorawan_11/main.c" line="161" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: buf" web_identify="{&quot;identify&quot;:&quot;buf&quot;}" func_info="static void test_gnrc_lorawan_fopts__mlme_link_check_req ( )" content="151: 
+152:     mac.mlme.pending_mlme_opts = GNRC_LORAWAN_MLME_OPTS_LINK_CHECK_REQ;
+153:     size = gnrc_lorawan_build_options(&amp;mac, NULL);
+154: 
+155:     TEST_ASSERT(size == 1);
+156:     TEST_ASSERT(lw_buf.index == 0);
+157: 
+158:     size = gnrc_lorawan_build_options(&amp;mac, &amp;lw_buf);
+159:     TEST_ASSERT(size == 1);
+160:     TEST_ASSERT(lw_buf.index == 1);
+161:     TEST_ASSERT(*buf == 0x02);
+162: }
+163: 
+164: static void test_gnrc_lorawan_fopts__perform(void)
+165: {
+166:     gnrc_lorawan_t mac;
+167: 
+168:     mac.mlme.pending_mlme_opts = GNRC_LORAWAN_MLME_OPTS_LINK_CHECK_REQ;
+169: 
+170:     mlme_confirm_exec = false;
+171:     mlme_confirm_cb = _cb__gnrc_lorawan_fopts__perform;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/common.c" line="79" id="nullpointer" subid="dereferenceAfterCheck" severity="Serious" msg="Comparing [data] to null at line 77 implies that [data ] might be null.Dereferencing null pointer [data]." web_identify="{&quot;identify&quot;:&quot;data&quot;}" func_info="void _test_trigger_recv ( gnrc_netif_t * netif , const char * data , long data_len )" content="69: }
+70: 
+71: void _test_trigger_recv(gnrc_netif_t *netif, const uint8_t *data,
+72:                         size_t data_len)
+73: {
+74:     netdev_t *dev = netif-&gt;dev;
+75: 
+76:     expect(data_len &lt;= ETHERNET_DATA_LEN);
+77:     if ((data != NULL) || (data_len &gt; 0)) {
+78:         tmp_buffer_bytes = data_len;
+79:         memcpy(tmp_buffer, data, data_len);
+80:     }
+81:     else {
+82:         tmp_buffer_bytes = 0;
+83:     }
+84:     expect(dev-&gt;event_callback);
+85:     netdev_trigger_event_isr(dev);
+86: }
+87: 
+88: static int _netdev_recv(netdev_t *dev, char *buf, int len, void *info)
+89: {
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/main.c" line="1055" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: exp_ethernet" web_identify="{&quot;identify&quot;:&quot;exp_ethernet&quot;}" func_info="static void test_netapi_set__IPV6_GROUP__ethernet ( )" content="1045:     TEST_ASSERT(0 &gt; gnrc_netif_ipv6_group_idx(&amp;ethernet_netif, &amp;value));
+1046:     TEST_ASSERT_EQUAL_INT(sizeof(value),
+1047:             gnrc_netapi_set(ethernet_netif.pid,
+1048:                 NETOPT_IPV6_GROUP, 0,
+1049:                 &amp;value, sizeof(value)));
+1050:     TEST_ASSERT(0 &lt;= gnrc_netif_ipv6_group_idx(&amp;ethernet_netif, &amp;value));
+1051:     TEST_ASSERT_EQUAL_INT(sizeof(exp_ethernet),
+1052:             gnrc_netapi_get(ethernet_netif.pid,
+1053:                 NETOPT_L2_GROUP, 0,
+1054:                 &amp;l2_value, sizeof(l2_value)));
+1055:     TEST_ASSERT_EQUAL_INT(0, memcmp(exp_ethernet, l2_value[0],
+1056:                                     sizeof(exp_ethernet)));
+1057: }
+1058: 
+1059: static void test_netapi_set__IPV6_GROUP_LEAVE(void)
+1060: {
+1061:     ipv6_addr_t value = IPV6_ADDR_ALL_NODES_LINK_LOCAL;
+1062: 
+1063:     test_ipv6_group_join__success();
+1064:     TEST_ASSERT(0 &lt;= gnrc_netif_ipv6_group_idx(&amp;netifs[0], &amp;value));
+1065:     TEST_ASSERT_EQUAL_INT(sizeof(value),
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/main.c" line="1127" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: exp_ethernet" web_identify="{&quot;identify&quot;:&quot;exp_ethernet&quot;}" func_info="static void test_netapi_set__IPV6_GROUP_LEAVE__ethernet_two_same ( )" content="1117:     TEST_ASSERT_EQUAL_INT(sizeof(value2),
+1118:             gnrc_netapi_set(ethernet_netif.pid,
+1119:                 NETOPT_IPV6_GROUP, 0,
+1120:                 &amp;value2, sizeof(value2)));
+1121:     TEST_ASSERT(0 &lt;= gnrc_netif_ipv6_group_idx(&amp;ethernet_netif, &amp;value2));
+1122:     /* only one link layer group joined due to the same suffix */
+1123:     TEST_ASSERT_EQUAL_INT(sizeof(exp_ethernet),
+1124:             gnrc_netapi_get(ethernet_netif.pid,
+1125:                 NETOPT_L2_GROUP, 0,
+1126:                 &amp;l2_value, sizeof(l2_value)));
+1127:     TEST_ASSERT_EQUAL_INT(0, memcmp(exp_ethernet, l2_value[0],
+1128:                                     sizeof(exp_ethernet)));
+1129:     TEST_ASSERT_EQUAL_INT(sizeof(value1),
+1130:             gnrc_netapi_set(ethernet_netif.pid,
+1131:                 NETOPT_IPV6_GROUP_LEAVE, 0,
+1132:                 &amp;value1, sizeof(value1)));
+1133:     TEST_ASSERT(0 &gt; gnrc_netif_ipv6_group_idx(&amp;ethernet_netif, &amp;value1));
+1134:     /* still in link layer group due to other IPv6 group */
+1135:     TEST_ASSERT_EQUAL_INT(sizeof(exp_ethernet),
+1136:             gnrc_netapi_get(ethernet_netif.pid,
+1137:                 NETOPT_L2_GROUP, 0,
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/main.c" line="1139" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: exp_ethernet" web_identify="{&quot;identify&quot;:&quot;exp_ethernet&quot;}" func_info="static void test_netapi_set__IPV6_GROUP_LEAVE__ethernet_two_same ( )" content="1129:     TEST_ASSERT_EQUAL_INT(sizeof(value1),
+1130:             gnrc_netapi_set(ethernet_netif.pid,
+1131:                 NETOPT_IPV6_GROUP_LEAVE, 0,
+1132:                 &amp;value1, sizeof(value1)));
+1133:     TEST_ASSERT(0 &gt; gnrc_netif_ipv6_group_idx(&amp;ethernet_netif, &amp;value1));
+1134:     /* still in link layer group due to other IPv6 group */
+1135:     TEST_ASSERT_EQUAL_INT(sizeof(exp_ethernet),
+1136:             gnrc_netapi_get(ethernet_netif.pid,
+1137:                 NETOPT_L2_GROUP, 0,
+1138:                 &amp;l2_value, sizeof(l2_value)));
+1139:     TEST_ASSERT_EQUAL_INT(0, memcmp(exp_ethernet, l2_value[0],
+1140:                                     sizeof(exp_ethernet)));
+1141:     TEST_ASSERT_EQUAL_INT(sizeof(value2),
+1142:             gnrc_netapi_set(ethernet_netif.pid,
+1143:                 NETOPT_IPV6_GROUP_LEAVE, 0,
+1144:                 &amp;value2, sizeof(value2)));
+1145:     TEST_ASSERT(0 &gt; gnrc_netif_ipv6_group_idx(&amp;ethernet_netif, &amp;value2));
+1146:     /* no L2 group assigned */
+1147:     TEST_ASSERT_EQUAL_INT(0,
+1148:             gnrc_netapi_get(ethernet_netif.pid,
+1149:                 NETOPT_L2_GROUP, 0,
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/main.c" line="723" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: res" web_identify="{&quot;identify&quot;:&quot;res&quot;}" func_info="static void test_ipv6_get_iid ( )" content="713: {
+714:     static const ipv6_addr_t ethernet_ipv6_ll = { .u8 = ETHERNET_IPV6_LL };
+715:     static const ipv6_addr_t ieee802154_ipv6_ll_long = { .u8 = IEEE802154_IPV6_LL };
+716:     static const uint8_t ieee802154_eui64_short[] = { 0, 0, 0, 0xff,
+717:         0xfe, 0, LA7, LA8 };
+718:     eui64_t res;
+719:     uint16_t ieee802154_l2addr_len = 2U;
+720: 
+721:     TEST_ASSERT_EQUAL_INT(sizeof(eui64_t),
+722:             gnrc_netif_ipv6_get_iid(&amp;ethernet_netif, &amp;res));
+723:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ethernet_ipv6_ll.u64[1],
+724:                 sizeof(res)));
+725:     TEST_ASSERT_EQUAL_INT(sizeof(eui64_t),
+726:             gnrc_netif_ipv6_get_iid(&amp;ieee802154_netif, &amp;res));
+727:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ieee802154_ipv6_ll_long.u64[1],
+728:                 sizeof(res)));
+729:     TEST_ASSERT_EQUAL_INT(sizeof(ieee802154_l2addr_len),
+730:             gnrc_netapi_set(ieee802154_netif.pid,
+731:                 NETOPT_SRC_LEN, 0,
+732:                 &amp;ieee802154_l2addr_len,
+733:                 sizeof(ieee802154_l2addr_len)));
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/main.c" line="727" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: res" web_identify="{&quot;identify&quot;:&quot;res&quot;}" func_info="static void test_ipv6_get_iid ( )" content="717:         0xfe, 0, LA7, LA8 };
+718:     eui64_t res;
+719:     uint16_t ieee802154_l2addr_len = 2U;
+720: 
+721:     TEST_ASSERT_EQUAL_INT(sizeof(eui64_t),
+722:             gnrc_netif_ipv6_get_iid(&amp;ethernet_netif, &amp;res));
+723:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ethernet_ipv6_ll.u64[1],
+724:                 sizeof(res)));
+725:     TEST_ASSERT_EQUAL_INT(sizeof(eui64_t),
+726:             gnrc_netif_ipv6_get_iid(&amp;ieee802154_netif, &amp;res));
+727:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ieee802154_ipv6_ll_long.u64[1],
+728:                 sizeof(res)));
+729:     TEST_ASSERT_EQUAL_INT(sizeof(ieee802154_l2addr_len),
+730:             gnrc_netapi_set(ieee802154_netif.pid,
+731:                 NETOPT_SRC_LEN, 0,
+732:                 &amp;ieee802154_l2addr_len,
+733:                 sizeof(ieee802154_l2addr_len)));
+734:     TEST_ASSERT_EQUAL_INT(sizeof(eui64_t),
+735:             gnrc_netif_ipv6_get_iid(&amp;ieee802154_netif, &amp;res));
+736:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ieee802154_eui64_short, sizeof(res)));
+737:     /* reset to source length 8 */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/gnrc_netif/main.c" line="736" id="uninit" subid="uninitvar" severity="Serious" msg="Uninitialized variable: res" web_identify="{&quot;identify&quot;:&quot;res&quot;}" func_info="static void test_ipv6_get_iid ( )" content="726:             gnrc_netif_ipv6_get_iid(&amp;ieee802154_netif, &amp;res));
+727:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ieee802154_ipv6_ll_long.u64[1],
+728:                 sizeof(res)));
+729:     TEST_ASSERT_EQUAL_INT(sizeof(ieee802154_l2addr_len),
+730:             gnrc_netapi_set(ieee802154_netif.pid,
+731:                 NETOPT_SRC_LEN, 0,
+732:                 &amp;ieee802154_l2addr_len,
+733:                 sizeof(ieee802154_l2addr_len)));
+734:     TEST_ASSERT_EQUAL_INT(sizeof(eui64_t),
+735:             gnrc_netif_ipv6_get_iid(&amp;ieee802154_netif, &amp;res));
+736:     TEST_ASSERT_EQUAL_INT(0, memcmp(&amp;res, &amp;ieee802154_eui64_short, sizeof(res)));
+737:     /* reset to source length 8 */
+738:     ieee802154_l2addr_len = 8U;
+739:     TEST_ASSERT_EQUAL_INT(sizeof(ieee802154_l2addr_len),
+740:             gnrc_netapi_set(ieee802154_netif.pid,
+741:                 NETOPT_SRC_LEN, 0,
+742:                 &amp;ieee802154_l2addr_len,
+743:                 sizeof(ieee802154_l2addr_len)));
+744:     for (unsigned i = 0; i &lt; DEFAULT_DEVS_NUMOF; i++) {
+745:         TEST_ASSERT_EQUAL_INT(-ENOTSUP, gnrc_netif_ipv6_get_iid(&amp;netifs[i], &amp;res));
+746:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/ieee802154_hal/init_devs.c" line="109" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="99:         nrf802154_init();
+100:     }
+101: #endif
+102: 
+103: #ifdef MODULE_KW2XRF
+104:     if ((radio = cb(IEEE802154_DEV_TYPE_KW2XRF, opaque)) ){
+105:         for (unsigned i = 0; i &lt; KW2XRF_NUM; i++) {
+106:             const kw2xrf_params_t *p = &amp;kw2xrf_params[i];
+107:             bhp_event_init(&amp;kw2xrf_bhp[i], EVENT_PRIO_HIGHEST, &amp;kw2xrf_radio_hal_irq_handler, radio);
+108:             kw2xrf_init(&amp;kw2xrf_dev[i], p, radio, bhp_event_isr_cb, &amp;kw2xrf_bhp[i]);
+109:             break;
+110:         }
+111:     }
+112: #endif
+113: 
+114: #ifdef MODULE_SOCKET_ZEP
+115:     static socket_zep_t _socket_zeps[SOCKET_ZEP_MAX];
+116:     if ((radio = cb(IEEE802154_DEV_TYPE_SOCKET_ZEP, opaque)) ){
+117:         socket_zep_hal_setup(&amp;_socket_zeps[0], radio);
+118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/ieee802154_hal/init_devs.c" line="128" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+120: #endif
+121: 
+122: #ifdef MODULE_MRF24J40
+123:     if ((radio = cb(IEEE802154_DEV_TYPE_MRF24J40, opaque)) ){
+124:         for (unsigned i = 0; i &lt; MRF24J40_NUM; i++) {
+125:             const mrf24j40_params_t *p = &amp;mrf24j40_params[i];
+126:             bhp_event_init(&amp;mrf24j40_bhp[i], EVENT_PRIO_HIGHEST, &amp;mrf24j40_radio_irq_handler, radio);
+127:             mrf24j40_init(&amp;mrf24j40_dev[i], p, radio, bhp_event_isr_cb, &amp;mrf24j40_bhp[i]);
+128:             break;
+129:         }
+130:     }
+131: #endif
+132: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/ieee802154_submac/init_devs.c" line="109" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="99:         nrf802154_init();
+100:     }
+101: #endif
+102: 
+103: #ifdef MODULE_KW2XRF
+104:     if ((radio = cb(IEEE802154_DEV_TYPE_KW2XRF, opaque)) ){
+105:         for (unsigned i = 0; i &lt; KW2XRF_NUM; i++) {
+106:             const kw2xrf_params_t *p = &amp;kw2xrf_params[i];
+107:             bhp_event_init(&amp;kw2xrf_bhp[i], EVENT_PRIO_HIGHEST, &amp;kw2xrf_radio_hal_irq_handler, radio);
+108:             kw2xrf_init(&amp;kw2xrf_dev[i], p, radio, bhp_event_isr_cb, &amp;kw2xrf_bhp[i]);
+109:             break;
+110:         }
+111:     }
+112: #endif
+113: 
+114: #ifdef MODULE_SOCKET_ZEP
+115:     static socket_zep_t _socket_zeps[SOCKET_ZEP_MAX];
+116:     if ((radio = cb(IEEE802154_DEV_TYPE_SOCKET_ZEP, opaque)) ){
+117:         socket_zep_hal_setup(&amp;_socket_zeps[0], radio);
+118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/ieee802154_submac/init_devs.c" line="128" id="suspicious" subid="unConditionalBreakinLoop" severity="Warning" msg="An unconditional &apos;break/return/goto&apos; within a loop.It may be a mistake." web_identify="{&quot;identify&quot;:&quot;;&quot;}" func_info="void ieee802154_hal_test_init_devs ( ieee802154_dev_cb_t cb , void * opaque )" content="118:         socket_zep_setup(&amp;_socket_zeps[0], &amp;socket_zep_params[0]);
+119:     }
+120: #endif
+121: 
+122: #ifdef MODULE_MRF24J40
+123:     if ((radio = cb(IEEE802154_DEV_TYPE_MRF24J40, opaque)) ){
+124:         for (unsigned i = 0; i &lt; MRF24J40_NUM; i++) {
+125:             const mrf24j40_params_t *p = &amp;mrf24j40_params[i];
+126:             bhp_event_init(&amp;mrf24j40_bhp[i], EVENT_PRIO_HIGHEST, &amp;mrf24j40_radio_irq_handler, radio);
+127:             mrf24j40_init(&amp;mrf24j40_dev[i], p, radio, bhp_event_isr_cb, &amp;mrf24j40_bhp[i]);
+128:             break;
+129:         }
+130:     }
+131: #endif
+132: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/nanocoap_fs/main.c" line="49" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Either the condition &apos;res==64&apos; is redundant or the array &apos;url[64]&apos; is accessed at index 64, which is out of bounds." web_identify="" func_info="static int _cmd_mount ( int argc , char * * argv )" content="39:         return 1;
+40:     }
+41: 
+42:     if ((res = strscpy(mp, argv[2], sizeof(mp))) &lt; 0) {
+43:         return res;
+44:     }
+45:     if ((res = strscpy(url, argv[1], sizeof(url))) &lt; 0) {
+46:         return res;
+47:     }
+48: 
+49:     if (url[res] != &apos;/&apos;) {
+50:         url[res] = &apos;/&apos;;
+51:         if (res == sizeof(url)) {
+52:             return -ENOBUFS;
+53:         }
+54:         url[++res] = 0;
+55:     }
+56: 
+57:     static nanocoap_fs_t nanocoap_fs_desc = {
+58:         .url = url,
+59:     };
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/net/nanocoap_fs/main.c" line="50" id="bufoverrun" subid="arrayIndexOutOfBounds" severity="Critical" msg="Either the condition &apos;res==64&apos; is redundant or the array &apos;url[64]&apos; is accessed at index 64, which is out of bounds." web_identify="" func_info="static int _cmd_mount ( int argc , char * * argv )" content="40:     }
+41: 
+42:     if ((res = strscpy(mp, argv[2], sizeof(mp))) &lt; 0) {
+43:         return res;
+44:     }
+45:     if ((res = strscpy(url, argv[1], sizeof(url))) &lt; 0) {
+46:         return res;
+47:     }
+48: 
+49:     if (url[res] != &apos;/&apos;) {
+50:         url[res] = &apos;/&apos;;
+51:         if (res == sizeof(url)) {
+52:             return -ENOBUFS;
+53:         }
+54:         url[++res] = 0;
+55:     }
+56: 
+57:     static nanocoap_fs_t nanocoap_fs_desc = {
+58:         .url = url,
+59:     };
+60: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/periph/ptp_timer/main.c" line="61" id="logic" subid="UnintentionalOverflow" severity="Warning" msg="Potentially overflowing expression around operator [ * ], which is evaluated using 4 byte arithmetic, and then used in a context that expects an expression of 8 bytes type." web_identify="{&quot;identify&quot;:&quot;99n_timeouts-1000*&quot;}" func_info="static void ev_handler ( event_t * ev )" content="51: 
+52:     n_timeouts++;
+53: 
+54:     if (n_timeouts == 1) {
+55:         /* check if setting timeout in the past does trigger IRQ */
+56:         ts_target = ptp_clock_read_u64();
+57:         ptp_timer_set_absolute_u64(0);
+58:     }
+59:     else if (n_timeouts &lt; 100) {
+60:         /* check if setting small relative timeouts work */
+61:         uint64_t delay = (99 - n_timeouts) * 1000;
+62:         ts_target = ptp_clock_read_u64() + delay;
+63:         ptp_timer_set_u64(delay);
+64:     }
+65:     else {
+66:         if (failed) {
+67:             print_str(&quot;TEST FAILED!\n&quot;);
+68:         }
+69:         else {
+70:             print_str(&quot;TEST SUCCEEDED!\n&quot;);
+71:         }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/pkg/fatfs_vfs/main.c" line="364" id="memleak" subid="resourceLeak" severity="Warning" msg="Resource leak: fl" web_identify="{&quot;identify&quot;:&quot;fl&quot;}" func_info="" content="354:         print_test_result(&quot;test_libc__fputs_w&quot;, fputs(test_txt, fl) &gt;= 0);
+355:         rewind(fl);
+356:         print_test_result(&quot;test_libc__fread_w&quot;,
+357:                 fread(buf, sizeof(*buf), sizeof(buf), fl) &gt; 0);
+358:         print_test_result(&quot;test_libc__strcmp_w&quot;, strcmp(test_txt, buf) == 0);
+359:         print_test_result(&quot;test_libc__fclose_w&quot;, fclose(fl) == 0);
+360:     }
+361: 
+362:     /* cppcheck-suppress resourceLeak
+363:      * (reason: cppcheck &lt;2.0 reports a false positive here) */
+364:     fl = fopen(FULL_FNAME2, &quot;r&quot;); /* open file RO */
+365:     print_test_result(&quot;test_libc__fopen_r&quot;, fl != NULL);
+366:     if (fl) {
+367:         print_test_result(&quot;test_libc__fclose_r&quot;, fclose(fl) == 0);
+368:     }
+369: 
+370:     /* remove file */
+371:     print_test_result(&quot;test_libc__remove&quot;, remove(FULL_FNAME2) == 0);
+372: 
+373:     /* append to non existing file */
+374:     fl = fopen(FULL_FNAME2, &quot;a&quot;);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/architecture/main.c" line="77" id="logic" subid="InvalidVarArgs" severity="Critical" msg="The count of parameters mismatches the format string in printf" web_identify="{&quot;identify&quot;:&quot;printf&quot;}" func_info="int main ( )" content="67: 
+68:     DECLARE_CONSTANT(_workaround, HAS_ALIGNMENT_OF((void *)3, 1)
+69:                                   &amp;&amp; HAS_ALIGNMENT_OF((void *)8, 2)
+70:                                   &amp;&amp; HAS_ALIGNMENT_OF((void *)8, 4)
+71:                                   &amp;&amp; HAS_ALIGNMENT_OF((void *)8, 8)
+72:                                   &amp;&amp; !HAS_ALIGNMENT_OF((void *)7, 2)
+73:                                   &amp;&amp; !HAS_ALIGNMENT_OF((void *)7, 4)
+74:                                   &amp;&amp; !HAS_ALIGNMENT_OF((void *)7, 8))
+75:     static_assert(_workaround, &quot;HAS_ALIGNMENT_OF() is not working&quot;);
+76: 
+77:     printf(&quot;One word is %u bits or %u bytes in size\n&quot;,
+78:            ARCHITECTURE_WORD_BITS, ARCHITECTURE_WORD_BYTES);
+79: 
+80:     int failed = 0;
+81: 
+82:     if (ARCHITECTURE_WORD_BYTES == 1) {
+83:         puts(&quot;Skipping test for WORD_ALIGNED; every alignment is fine on 8bit &quot;
+84:              &quot;architectures.&quot;);
+85:     }
+86:     else {
+87:         printf(&quot;%s&quot;, &quot;Verifying test works: &quot;);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/congure_test/main.c" line="256" id="nullpointer" subid="dereferenceBeforeCheck" severity="Serious" msg="Null - checking [_congure_state.report_msg_acked_args.msg] suggests that it may be null, but it has already been dereferenced at line 238." web_identify="{&quot;identify&quot;:&quot;_congure_state.report_msg_acked_args.msg&quot;}" func_info="static void _print_report_msg_acked_state ( )" content="246:     print_str(&quot;\&quot;last_args\&quot;:{&quot;);
+247: 
+248:     print_str(&quot;\&quot;c\&quot;:\&quot;0x&quot;);
+249:     print_u32_hex((intptr_t)_congure_state.report_msg_acked_args.c);
+250:     print_str(&quot;\&quot;,&quot;);
+251: 
+252:     /* Check sanity of `congure_test` internal message list: `cong_msg_add`
+253:      * should have been only called at most once by the test script */
+254:     assert(clist_count(&amp;msgs) &lt; 2);
+255:     print_str(&quot;\&quot;msg\&quot;:&quot;);
+256:     if (_congure_state.report_msg_acked_args.msg) {
+257:         _print_congure_snd_msg(msgs.next, NULL);
+258:     }
+259:     else {
+260:         print_str(&quot;null,&quot;);
+261:     }
+262: 
+263:     print_str(&quot;\&quot;ack\&quot;:&quot;);
+264:     if (_congure_state.report_msg_acked_args.ack) {
+265:         _print_congure_snd_ack(_congure_state.report_msg_acked_args.ack);
+266:     }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/crypto/tests-crypto-poly1305.c" line="224" id="compute" subid="SizeofForPointerSize" severity="Warning" msg="Use sizeof data of &apos;tag&apos; instead of sizeof the pointer." web_identify="{&quot;identify&quot;:&quot;tag&quot;}" func_info="static void _test_poly1305 ( const char * key , const char * msg , long msglen , const char * tag )" content="214: 
+215: static const uint8_t tag_11[] = {
+216:     0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+217: };
+218: 
+219: static void _test_poly1305(const uint8_t *key, const uint8_t *msg, size_t msglen, const uint8_t *tag)
+220: {
+221:     uint8_t gen_tag[16];
+222: 
+223:     poly1305_auth(gen_tag, msg, msglen, key);
+224:     for (unsigned i = 0; i &lt; sizeof(tag); i++) {
+225:         TEST_ASSERT_EQUAL_INT(gen_tag[i], tag[i]);
+226:     }
+227: }
+228: 
+229: static void test_crypto_poly1305_1(void)
+230: {
+231:     _test_poly1305(key_1, msg_1, sizeof(msg_1), tag_1);
+232: }
+233: 
+234: static void test_crypto_poly1305_2(void)
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/malloc_monitor/main.c" line="140" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;alloc1&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;alloc1&quot;}" func_info="" content="130: 
+131:     TEST_ASSERT_CURRENT(0);
+132:     TEST_ASSERT_WATERMARK(0);
+133: 
+134:     void *volatile alloc1 = realloc(NULL, MALLOC_SIZE);
+135:     TEST_ASSERT_NOT_NULL(alloc1);
+136: 
+137:     TEST_ASSERT_CURRENT(1);
+138:     TEST_ASSERT_WATERMARK(1);
+139: 
+140:     alloc1 = realloc(alloc1, 2*MALLOC_SIZE);
+141:     TEST_ASSERT_NOT_NULL(alloc1);
+142: 
+143:     TEST_ASSERT_CURRENT(2);
+144:     TEST_ASSERT_WATERMARK(2);
+145: 
+146:     alloc1 = realloc(alloc1, 1*MALLOC_SIZE);
+147: 
+148:     TEST_ASSERT_CURRENT(1);
+149:     TEST_ASSERT_WATERMARK(2);
+150: 
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/malloc_monitor/main.c" line="146" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;alloc1&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;alloc1&quot;}" func_info="" content="136: 
+137:     TEST_ASSERT_CURRENT(1);
+138:     TEST_ASSERT_WATERMARK(1);
+139: 
+140:     alloc1 = realloc(alloc1, 2*MALLOC_SIZE);
+141:     TEST_ASSERT_NOT_NULL(alloc1);
+142: 
+143:     TEST_ASSERT_CURRENT(2);
+144:     TEST_ASSERT_WATERMARK(2);
+145: 
+146:     alloc1 = realloc(alloc1, 1*MALLOC_SIZE);
+147: 
+148:     TEST_ASSERT_CURRENT(1);
+149:     TEST_ASSERT_WATERMARK(2);
+150: 
+151:     malloc_monitor_reset_high_watermark();
+152: 
+153:     TEST_ASSERT_CURRENT(1);
+154:     TEST_ASSERT_WATERMARK(1);
+155: 
+156:     alloc1 = realloc(alloc1, 0*MALLOC_SIZE);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/malloc_thread_safety/main.c" line="68" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;chunk&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;chunk&quot;}" func_info="" content="58: }
+59: 
+60: void * t1_t2_realloc_func(void *arg)
+61: {
+62:     (void)arg;
+63:     while (atomic_load(&amp;is_running)) {
+64:         int *chunk = realloc(NULL, sizeof(int) * 1);
+65:         expect(chunk);
+66:         /* cppcheck-suppress memleakOnRealloc
+67:          * no need to free data on allocation failure, as expect() terminates then anyway */
+68:         chunk = realloc(chunk, sizeof(int) * 2);
+69:         expect(chunk);
+70:         /* cppcheck-suppress memleakOnRealloc
+71:          * no need to free data on allocation failure, as expect() terminates then anyway */
+72:         chunk = realloc(chunk, sizeof(int) * 4);
+73:         expect(chunk);
+74:         /* cppcheck-suppress memleakOnRealloc
+75:          * no need to free data on allocation failure, as expect() terminates then anyway */
+76:         chunk = realloc(chunk, sizeof(int) * 8);
+77:         expect(chunk);
+78:         free(chunk);
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/malloc_thread_safety/main.c" line="72" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;chunk&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;chunk&quot;}" func_info="" content="62:     (void)arg;
+63:     while (atomic_load(&amp;is_running)) {
+64:         int *chunk = realloc(NULL, sizeof(int) * 1);
+65:         expect(chunk);
+66:         /* cppcheck-suppress memleakOnRealloc
+67:          * no need to free data on allocation failure, as expect() terminates then anyway */
+68:         chunk = realloc(chunk, sizeof(int) * 2);
+69:         expect(chunk);
+70:         /* cppcheck-suppress memleakOnRealloc
+71:          * no need to free data on allocation failure, as expect() terminates then anyway */
+72:         chunk = realloc(chunk, sizeof(int) * 4);
+73:         expect(chunk);
+74:         /* cppcheck-suppress memleakOnRealloc
+75:          * no need to free data on allocation failure, as expect() terminates then anyway */
+76:         chunk = realloc(chunk, sizeof(int) * 8);
+77:         expect(chunk);
+78:         free(chunk);
+79:     }
+80: 
+81:     return NULL;
+82: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/malloc_thread_safety/main.c" line="76" id="memleak" subid="memleakOnRealloc" severity="Warning" msg="Common realloc mistake: &apos;chunk&apos; nulled but not freed upon failure" web_identify="{&quot;identify&quot;:&quot;chunk&quot;}" func_info="" content="66:         /* cppcheck-suppress memleakOnRealloc
+67:          * no need to free data on allocation failure, as expect() terminates then anyway */
+68:         chunk = realloc(chunk, sizeof(int) * 2);
+69:         expect(chunk);
+70:         /* cppcheck-suppress memleakOnRealloc
+71:          * no need to free data on allocation failure, as expect() terminates then anyway */
+72:         chunk = realloc(chunk, sizeof(int) * 4);
+73:         expect(chunk);
+74:         /* cppcheck-suppress memleakOnRealloc
+75:          * no need to free data on allocation failure, as expect() terminates then anyway */
+76:         chunk = realloc(chunk, sizeof(int) * 8);
+77:         expect(chunk);
+78:         free(chunk);
+79:     }
+80: 
+81:     return NULL;
+82: }
+83: 
+84: int main(void)
+85: {
+86:     kernel_pid_t t1, t2;
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/sys/shell_scripting/main.c" line="91" id="logic" subid="InvalidVarArgs" severity="Critical" msg="The count of parameters mismatches the format string in fprintf" web_identify="{&quot;identify&quot;:&quot;fprintf&quot;}" func_info="int main ( )" content="81:     return vfs_file_from_buffer(SCRIPT_FILE, file, sizeof(file) - 1);
+82: }
+83: 
+84: int main(void)
+85: {
+86:     _create_script();
+87: 
+88:     unsigned line;
+89:     int res = shell_parse_file(shell_commands, SCRIPT_FILE, &amp;line);
+90:     if (res) {
+91:         fprintf(stderr, &quot;%s:%u: error %d\n&quot;, SCRIPT_FILE, line, res);
+92:     }
+93:     return res;
+94: }
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/unittests/tests-gnrc_ipv6_nib/tests-gnrc_ipv6_nib-internal.c" line="1487" id="nullpointer" subid="checkNullDefect" severity="Critical" msg="It&apos;s wrong way to check if [route.next_hop] is null, this is usually caused by misusing &amp;&amp; and ||, e.g. if(p != NULL || p-&gt;a == 42)" web_identify="{&quot;identify&quot;:&quot;route.next_hop&quot;}" func_info="static void test_nib_offl_alloc__next_hop_indicates_whether_onl ( )" content="1477:     /* (calls _nib_offl_alloc) */
+1478:     _nib_offl_entry_t *dst;
+1479:     TEST_ASSERT_NOT_NULL((dst = _nib_pl_add(IFACE, onl_pfx, pfx_len, UINT32_MAX, UINT32_MAX)));
+1480:     TEST_ASSERT(ipv6_addr_is_unspecified(&amp;dst-&gt;next_hop-&gt;ipv6));
+1481:     /* would normally be set by PIO flags in Router Advertisement */
+1482:     dst-&gt;flags |= _PFX_ON_LINK;
+1483: 
+1484:     /* Delete all off-link entries to next_hop */
+1485:     _nib_offl_entry_t *route = NULL;
+1486:     while ((route = _nib_offl_iter(route))) {
+1487:         if ((_nib_onl_get_if(route-&gt;next_hop) == IFACE) &amp;&amp;
+1488:             (route-&gt;next_hop != NULL) &amp;&amp;
+1489:             ipv6_addr_equal(&amp;route-&gt;next_hop-&gt;ipv6, &amp;next_hop) /*off-link, to this next hop*/
+1490:             /*should not need to be checked for when next hop is already checked:*/
+1491:             /*&amp;&amp; !(route-&gt;flags &amp; _PFX_ON_LINK)*/
+1492:             ) {
+1493:             _nib_ft_remove(route);
+1494:             }
+1495:     }
+1496: 
+1497:     /* Expected result: On-link entries remain unaffected */
+"/>
+    <error file="/home/huangyunyou/JF/riot-os/tests/unittests/tests-priority_pktqueue/tests-priority_pktqueue.c" line="42" id="suspicious" subid="autovar" severity="Warning" msg="Returning the address of a stack variable [elem]." web_identify="{&quot;identify&quot;:&quot;elem&quot;}" func_info="static void test_gnrc_priority_pktqueue_init ( )" content="32: static void set_up(void)
+33: {
+34:     pkt_queue.first = NULL;
+35:     gnrc_pktbuf_init();
+36: }
+37: 
+38: static void test_gnrc_priority_pktqueue_init(void)
+39: {
+40:     gnrc_priority_pktqueue_node_t elem;
+41: 
+42:     pkt_queue.first = (priority_queue_node_t *)(&amp;elem);
+43:     gnrc_priority_pktqueue_init(&amp;pkt_queue);
+44: 
+45:     TEST_ASSERT_NULL(pkt_queue.first);
+46: }
+47: 
+48: static void test_gnrc_priority_pktqueue_node_init(void)
+49: {
+50:     gnrc_pktsnip_t pkt = PKT_INIT_ELEM_STATIC_DATA(TEST_STRING8, NULL);
+51:     gnrc_priority_pktqueue_node_t elem;
+52: 
+"/>
+
+</results>

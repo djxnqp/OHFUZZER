@@ -1,0 +1,382 @@
+
+你是一位C语言模糊测试驱动程序生成专家，能够根据漏洞的描述（如下所示）生成用于验证相应漏洞的驱动程序(重点是生成下面调用函数的驱动，间接测试被测函数)，请返回生成的C语言模糊测试驱动程序，你的返回只包含c程序，不包含任何其他内容，否则后果很严重。
+[被测函数定义]
+gnrc_pktsnip_t * _build_headers(gnrc_netif_t * netif, const ipv6_addr_t * src, const ipv6_addr_t * dst, gnrc_pktsnip_t * payload)
+{      //line 618
+    gnrc_pktsnip_t *l2hdr;      //line 619
+    gnrc_pktsnip_t *iphdr = gnrc_ipv6_hdr_build(payload, src, dst);      //line 620
+      //line 621
+    if (iphdr == NULL) {      //line 622
+        DEBUG("ndp: error allocating IPv6 header.\n");      //line 623
+        return NULL;      //line 624
+    }      //line 625
+    ((ipv6_hdr_t *)iphdr->data)->hl = NDP_HOP_LIMIT;      //line 626
+    /* add netif header for send interface specification */      //line 627
+    l2hdr = gnrc_netif_hdr_build(NULL, 0, NULL, 0);      //line 628
+    if (l2hdr == NULL) {      //line 629
+        DEBUG("ndp: error allocating netif header.\n");      //line 630
+        gnrc_pktbuf_remove_snip(iphdr, iphdr);      //line 631
+        return NULL;      //line 632
+    }      //line 633
+    gnrc_netif_hdr_set_netif(l2hdr->data, netif);      //line 634
+    return gnrc_pkt_prepend(iphdr, l2hdr);      //line 635
+}      //line 636
+此函数可能存在的漏洞:静态方法 '_build_headers' 的参数 'src' 在解引用前未进行NULL检查，且调用者 'gnrc_ndp_nbr_adv_send' 也未进行NULL检查
+[调用函数定义]
+void gnrc_ndp_nbr_adv_send(const ipv6_addr_t * tgt, gnrc_netif_t * netif, const ipv6_addr_t * dst, bool supply_tl2a, gnrc_pktsnip_t * ext_opts)
+{      //line 344
+    ipv6_addr_t real_dst;      //line 345
+    gnrc_pktsnip_t *hdr, *pkt = ext_opts;      //line 346
+    uint8_t adv_flags = 0;      //line 347
+      //line 348
+    assert((tgt != NULL) && !ipv6_addr_is_multicast(tgt));      //line 349
+    assert((netif != NULL) && (dst != NULL));      //line 350
+    DEBUG("ndp: send neighbor advertisement (iface: %" PRIkernel_pid      //line 351
+          ", tgt: %s, ", netif->pid,      //line 352
+          ipv6_addr_to_str(addr_str, tgt, sizeof(addr_str)));      //line 353
+    DEBUG("dst: %s, supply_tl2a: %d)\n",      //line 354
+          ipv6_addr_to_str(addr_str, dst, sizeof(addr_str)), supply_tl2a);      //line 355
+    gnrc_netif_acquire(netif);      //line 356
+    do {    /* XXX: hidden goto */      //line 357
+        int tgt_idx;      //line 358
+      //line 359
+        if ((tgt_idx = gnrc_netif_ipv6_addr_idx(netif, tgt)) < 0) {      //line 360
+            DEBUG("ndp: tgt not assigned to interface. Abort sending\n");      //line 361
+            break;      //line 362
+        }      //line 363
+        if (gnrc_netif_is_rtr(netif) && gnrc_netif_is_rtr_adv(netif)) {      //line 364
+            adv_flags |= NDP_NBR_ADV_FLAGS_R;      //line 365
+        }      //line 366
+        if (ipv6_addr_is_unspecified(dst)) {      //line 367
+            memcpy(&real_dst, &ipv6_addr_all_nodes_link_local,      //line 368
+                   sizeof(ipv6_addr_t));      //line 369
+            supply_tl2a = true;      //line 370
+        }      //line 371
+        else {      //line 372
+            memcpy(&real_dst, dst, sizeof(real_dst));      //line 373
+            adv_flags |= NDP_NBR_ADV_FLAGS_S;      //line 374
+        }      //line 375
+        /* add TL2AO based on target address */      //line 376
+        if (supply_tl2a) {      //line 377
+            uint8_t l2tgt[8];      //line 378
+            size_t l2tgt_len;      //line 379
+            /* we previously checked if we are the target, so we can take our L2tgt */      //line 380
+            l2tgt_len = _get_l2src(netif, l2tgt);      //line 381
+      //line 382
+            if (l2tgt_len > 0) {      //line 383
+                /* add target address link-layer address option */      //line 384
+                hdr = gnrc_ndp_opt_tl2a_build(l2tgt, l2tgt_len, pkt);      //line 385
+      //line 386
+                if (hdr == NULL) {      //line 387
+                    DEBUG("ndp: error allocating TL2AO.\n");      //line 388
+                    break;      //line 389
+                }      //line 390
+                pkt = hdr;      //line 391
+                /* Set the Override flag,      //line 392
+                if the target address is not an anycast address, and      //line 393
+                we do not provide a proxy service for the target (TODO), and      //line 394
+                the Target Link Layer Address Option is included. */      //line 395
+                if (!(netif->ipv6.addrs_flags[tgt_idx] &      //line 396
+                    GNRC_NETIF_IPV6_ADDRS_FLAGS_ANYCAST)) {      //line 397
+                    /* If the receipt of an NA has an existing cache entry      //line 398
+                    which is not in the INCOMPLETE state, and the supplied TLLAO      //line 399
+                    indicates a different L2 address than the cached address,      //line 400
+                    then the O-flag takes precedence and the cache entry should be      //line 401
+                    updated. (Cf. https://tools.ietf.org/html/rfc4861#section-7.2.5) */      //line 402
+                    adv_flags |= NDP_NBR_ADV_FLAGS_O;      //line 403
+                }      //line 404
+            }      //line 405
+        }      //line 406
+        /* add neighbor advertisement header */      //line 407
+        hdr = gnrc_ndp_nbr_adv_build(tgt, adv_flags, pkt);      //line 408
+        if (hdr == NULL) {      //line 409
+            DEBUG("ndp: error allocating neighbor advertisement.\n");      //line 410
+            break;      //line 411
+        }      //line 412
+        pkt = hdr;      //line 413
+        /* add remaining headers */      //line 414
+        hdr = _build_headers(netif, NULL, &real_dst, pkt);      //line 415
+        if (hdr == NULL) {      //line 416
+            DEBUG("ndp: error adding lower-layer headers.\n");      //line 417
+            break;      //line 418
+        }      //line 419
+        else {      //line 420
+            pkt = hdr;      //line 421
+            if (gnrc_netapi_dispatch_send(GNRC_NETTYPE_NDP,      //line 422
+                                                       GNRC_NETREG_DEMUX_CTX_ALL,      //line 423
+                                                       pkt) == 0) {      //line 424
+                DEBUG("ndp: unable to send neighbor advertisement\n");      //line 425
+                break;      //line 426
+            }      //line 427
+        }      //line 428
+        gnrc_netif_release(netif);      //line 429
+        return;      //line 430
+    } while (0);      //line 431
+    gnrc_pktbuf_release(pkt);      //line 432
+    gnrc_netif_release(netif);      //line 433
+}      //line 434
+调用函数在第415行调用了被测函数
+[潜在漏洞描述]
+调用函数在第415行调用了被测函数后，可能会触发被测函数的潜在漏洞:静态方法 '_build_headers' 的参数 'src' 在解引用前未进行NULL检查，且调用者 'gnrc_ndp_nbr_adv_send' 也未进行NULL检查.其中,静态方法(被测函数)解引用所在的行为第620行.
+[注意事项]
+生成的验证漏洞程序只需要关注潜在漏洞描述中指定行是否存在漏洞(重点是生成调用函数的驱动，用于判断是否能够通过调用函数触发被调用函数的潜在漏洞)，不需要关注其他行，否则后果很严重。
+[调用函数的头文件]
+ndp.h
+[模糊测试驱动模板]
+为了将生成的模糊测试驱动程序集成到 LiteOS 项目中并成功编译，生成的模糊测试驱动程序模板如下：
+/*****************************Header File Area (required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+   ...        
+} FuzzInput;
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    ...
+    /* Parameter initialization (usually present, write based on actual situation) */
+    ...
+    
+    /* Execution (required, write based on actual situation) */
+    ...
+
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1) {
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+[示例代码如下]
+下面的示例是测试LOS_TaskCreate函数的模糊测试驱动
+/*****************************Header File Area (Generally required, all the following header files are included)***************************************/
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <string.h>
+#include "los_ramfs.h"
+#include "cJSON.h"
+#include <unistd.h>
+#include <crypt.h>
+#include <wchar.h>
+#include "los_memory.h"
+#include "los_sys.h"
+/*****************************Macro Definition Area (Optional)***************************************/
+#define COVERAGE_DATA_BASE 0xE0000 // This line of code must be present
+#define MAX_TASK_NAME_LEN  16
+#define RAMFS_PATH1 "/ramfs"
+#define RAMFS_SIZE1 (2 * 102400000)
+
+/*****************************Global Variable Definition Area (Optional)********************************/
+uint32_t FUZZ_INPUT_SIZE;// (This line of code must be present)
+
+/*****************************Fuzzing Test Input Structure (This must be present, and the structure name must be FuzzInput)********************************/
+typedef struct {
+    UINT32 taskId;          
+    UINT32 stackSize;       
+    UINT16 taskPriority;    
+    UINT32 *stackAddr;      
+    CHAR *taskName;         
+    UINT32 nameLen;        
+    VOID *taskArgs;         
+} FuzzInput;
+
+
+
+/*****************************Fuzzing Specific Implementation (Write one or more functions based on the actual situation (must have __attribute__((no_instrument_function))), must have functions UINT32 CreateFuzzTask(VOID) and void print_memory_pool_info(VOID *pool, const char *pool_name), as defined below)********************************/
+
+/*Return the function `void print_memory_pool_info(VOID *pool, const char *pool_name)` without making any modifications or optimizations, and return it as it is.*/
+__attribute__((no_instrument_function))
+void print_memory_pool_info(VOID *pool, const char *pool_name)
+{
+    UINT32 ret;
+    LOS_MEM_POOL_STATUS status = {0};
+    
+    if (pool == NULL) {
+        pool = m_aucSysMem0; 
+    }
+    
+    ret = LOS_MemInfoGet(pool, &status);
+    if (ret != LOS_OK) {
+        printf("Get memory info failed for pool %s\n", pool_name);
+        return;
+    }
+    
+    printf("=== Memory Pool: %s ===\n", pool_name);
+    printf("Total Used Size:    %u bytes\n", status.uwTotalUsedSize);
+    printf("Total Free Size:    %u bytes\n", status.uwTotalFreeSize);
+    printf("Max Free Node Size: %u bytes\n", status.uwMaxFreeNodeSize);
+    printf("Used Node Number:   %u\n", status.uwUsedNodeNum);
+    printf("Free Node Number:   %u\n", status.uwFreeNodeNum);
+    
+    UINT32 totalSize = status.uwTotalUsedSize + status.uwTotalFreeSize;
+    if (totalSize > 0) {
+        printf("Memory Usage:       %.2f%%\n", 
+               (float)status.uwTotalUsedSize * 100 / totalSize);
+    }
+    
+#ifdef LOSCFG_MEM_TASK_STAT
+    printf("Usage Water Line:   %u bytes\n", status.uwUsageWaterLine);
+#endif
+    printf("\n");
+}
+
+__attribute__((no_instrument_function))
+static VOID *FuzzTaskEntry(UINT32 arg)
+{ 
+    FuzzInput *config = (FuzzInput *)arg;
+    
+    if (config != NULL) {
+        printf("FuzzTask[%s] testing...\n", config->taskName ? config->taskName : "unknown");
+        
+        for (int i = 0; i < 3; i++) {
+            printf("Fuzzing iteration %d\n", i);
+            LOS_TaskDelay(300);  
+        }
+        
+        printf("FuzzTask[%s] completed, self-deleting...\n", config->taskName ? config->taskName : "unknown");
+    }
+    
+    LOS_TaskDelete(LOS_CurTaskIDGet());
+    /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+    FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+    memset(fuzzInput, 0, sizeof(FuzzInput));
+    
+    return NULL;
+}
+
+__attribute__((no_instrument_function))
+UINT32 CreateFuzzTask(VOID)
+{
+    /* Local variable definition (optional) */
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = 0;
+    static FuzzInput temp;  
+    
+    /* Extract the test case from shared memory (This line of code must be present and cannot be changed) */
+    memcpy(&temp, (void *)COVERAGE_DATA_BASE, sizeof(FuzzInput));
+
+    /* If no test case is generated, return (required code must be present, write based on actual situation) */
+    if(temp.taskId == 0 && temp.stackSize == 0)
+    {
+        return 0;
+    }
+    
+    /* Parameter initialization (usually present, write based on actual situation) */
+    CHAR taskName[MAX_TASK_NAME_LEN] = "FuzzTask";
+    if (temp.taskName != NULL && temp.nameLen > 0) {
+        UINT32 copyLen = (temp.nameLen < MAX_TASK_NAME_LEN - 1) ? temp.nameLen : MAX_TASK_NAME_LEN - 1;
+        memcpy(taskName, temp.taskName, copyLen);
+        taskName[copyLen] = ' ';
+    }
+    printf("Fuzz task created: %s (ID: %u)\n", taskName, temp.taskId);
+
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)FuzzTaskEntry;
+    taskParam.usTaskPrio = temp.taskPriority;
+    taskParam.pArgs = (VOID *)&temp; 
+    taskParam.uwStackSize = temp.stackSize;
+    taskParam.pcName = taskName;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED; 
+    
+    /* Execution (required, write based on actual situation) */
+    ret = LOS_TaskCreate(&temp.taskId, &taskParam);
+    if (ret != LOS_OK) {
+        printf("Create fuzz task failed: 0x%X\n", ret);
+        /*At any time when ending, the following two lines of code must be executed to notify the test case generator that the current test has ended*/
+        FuzzInput *fuzzInput = (FuzzInput *)COVERAGE_DATA_BASE;
+        memset(fuzzInput, 0, sizeof(FuzzInput));
+
+        return ret;
+    }
+    return LOS_OK;
+}
+
+/*****************************Entry Function (This must be present, and the code must be as follows, without any changes)********************************/
+__attribute__((no_instrument_function))
+uint32_t fuzz_main(void)
+{
+   FUZZ_INPUT_SIZE = sizeof(FuzzInput);   
+   while (1){
+        CreateFuzzTask();
+        print_memory_pool_info(m_aucSysMem0, "System Main Pool");
+        LOS_TaskDelay(1000);      
+   }
+   return 1;
+}
+
+
+            

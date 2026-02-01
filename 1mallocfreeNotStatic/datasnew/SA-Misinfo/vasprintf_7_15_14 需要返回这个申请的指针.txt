@@ -1,0 +1,17 @@
+=== 函数内容 ===
+int vasprintf(char **s, const char *fmt, va_list ap)      //line 6
+{      //line 7
+	va_list ap2;      //line 8
+	va_copy(ap2, ap);      //line 9
+	int l = vsnprintf(0, 0, fmt, ap2);      //line 10
+	va_end(ap2);      //line 11
+      //line 12
+	if (l<0 || !(*s=malloc(l+1U))) return -1;      //line 13
+	return vsnprintf(*s, l+1U, fmt, ap);      //line 14
+}      //line 15
+
+=== 不安全信息 ===
+Function vasprintf has malloc at line 13 that may not be freed before return at line 14
+
+=== 分析结果 ===
+不是漏洞(误报)。该函数实现符合`vasprintf`标准语义：`line13`分配的内存通过`*s`返回给调用者，由调用者负责后续`free`，函数内无需释放该内存。静态分析误将“未在函数内释放返回给调用者的内存”判定为漏洞，实际无内存泄漏风险。

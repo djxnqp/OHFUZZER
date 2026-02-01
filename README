@@ -1,0 +1,153 @@
+目录结构如下：
+C:.
+├─.vscode
+├─1mallocfreeNotStatic (非静态函数内存泄漏)
+│  └─datasnew
+│      ├─SA-Drivers
+│      ├─SA-Manualverification
+│      ├─SA-Misinfo
+│      ├─SA-Prompts
+│      └─SA-Report
+├─2nullpointerRefNotStatic (非静态函数空指针解引用)
+│  ├─datasnew
+│  │  ├─SA-Drivers   （驱动库）
+│  │  ├─SA-Manualverification  
+│  │  ├─SA-Misinfo （误报信息）
+│  │  ├─SA-Prompts  （提示词集合）
+│  │  ├─SA-Report  （测试报告）
+│  │  └─SA-Taskhuang  （任务挂起，需要进一步确认）
+│  ├─datasnew1
+│  │  ├─SA-Manualverification
+│  │  ├─SA-Report
+│  │  └─SA-Taskhuang
+│  └─datasnew2
+│      ├─SA-Manualverification
+│      ├─SA-Report
+│      └─SA-Taskhuang
+├─3mallocfreeStatic (静态函数内存泄漏)
+│  └─datasnew
+│      ├─SA-Drivers
+│      ├─SA-Manualverification
+│      ├─SA-Prompts
+│      └─SA-Report
+├─4nullpointerRefStatic(静态函数空指针解引用)
+│  └─datasnew
+│      ├─SA-Drivers
+│      ├─SA-Manualverification
+│      ├─SA-Prompts
+│      ├─SA-Report
+│      └─SA-Taskhuang_fuzzInputSizeis0
+├─5baseLine （对比极限）
+│  ├─scan-report-codecheck
+│  │  ├─memleak
+│  │  └─nullpointerderef
+│  │      └─datasnew
+│  │          ├─SA-Drivers
+│  │          ├─SA-Manualverification
+│  │          ├─SA-Prompts
+│  │          └─SA-Report
+│  ├─scan-report-cppcheck 
+│  │  ├─memleak
+│  │  └─nullpointerderef
+│  │      └─datasnew
+│  │          ├─SA-Drivers
+│  │          ├─SA-Manualverification
+│  │          ├─SA-Prompts
+│  │          └─SA-Report
+│  └─scan-report-TscanCode
+│      ├─memleak
+│      └─nullpointerderef
+│          └─datasnew
+│              ├─SA-Drivers
+│              ├─SA-Manualverification
+│              ├─SA-Prompts
+│              └─SA-Report
+├─6其他嵌入式系统 （对比测试对象）
+│  ├─主流的嵌入式操作系统
+│  │  ├─FreeRTOS
+│  │  ├─RT-thread
+│  │  │  └─csvres
+│  │  └─Zephyr
+│  └─小众物联网操作系统
+│      ├─contiki-ng
+│      │  ├─csvres
+│      │  │  ├─queryNotStaticFuncNullRef2
+│      │  │  │  └─datasnew
+│      │  │  │      └─SA-Prompts
+│      │  │  └─queryStaticFuncNullRef2
+│      │  │      └─datasnew
+│      │  │          └─SA-Prompts
+│      │  └─jsonres
+│      │      ├─codecheck
+│      │      ├─cppcheck
+│      │      │  └─datasnew
+│      │      │      └─SA-Prompts
+│      │      └─tscancode
+│      │          └─datasnew
+│      │              └─SA-Prompts
+│      ├─fiasco
+│      │  ├─csvres
+│      │  │  ├─queryNotFreeMalloc2_notstatic
+│      │  │  │  └─datasnew
+│      │  │  │      └─SA-Prompts
+│      │  │  ├─queryNotStaticFuncNullRef2
+│      │  │  │  └─datasnew
+│      │  │  │      └─SA-Prompts
+│      │  │  └─queryStaticFuncNullRef2
+│      │  │      └─datasnew
+│      │  │          └─SA-Prompts
+│      │  └─jsonres
+│      │      ├─codecheck
+│      │      ├─cppcheck
+│      │      │  └─datasnew
+│      │      │      └─SA-Prompts
+│      │      └─tscancode
+│      │          └─datasnew
+│      │              └─SA-Prompts
+│      └─riot-os
+│          ├─csvres
+│          │  ├─queryNotFreeMalloc2_notstatic
+│          │  │  └─datasnew
+│          │  │      └─SA-Prompts
+│          │  ├─queryNotStaticFuncNullRef2
+│          │  │  └─datasnew
+│          │  │      └─SA-Prompts
+│          │  └─queryStaticFuncNullRef2
+│          │      └─datasnew
+│          │          └─SA-Prompts
+│          └─jsonres
+│              ├─codecheck
+│              ├─cppcheck
+│              │  └─datasnew
+│              │      └─SA-Prompts
+│              └─tscancode
+│                  └─datasnew
+│                      └─SA-Prompts
+├─codeql-custom-queries-cpp  （静态分析 codeql代码）
+│  ├─over  （未优化）
+│  ├─over youhua （优化）
+│  └─rootsearch
+├─old
+│  ├─codeqltest
+│  └─datas
+│      ├─DG-Qwen32b
+│      ├─POC
+│      │  └─1
+│      ├─SA-Documents
+│      ├─SA-Graph
+│      ├─SA-ParamExtract
+│      └─SA-Prompts
+├─tools            （工具类）
+│  └─getFilesCompare
+│      ├─commonNo
+│      ├─LLmNo
+│      ├─LLmOK
+│      ├─monituihuoNo
+│      └─monituihuoOK
+└─__pycache__
+
+1）先使用codeeql引擎执行codeql-custom-queries-cpp中的静态分析代码，产生csv
+2）再利用静态分析结果进行驱动生成和循环模糊测试
+1PROMPT-DriverGenPrompt.py （驱动生成提示词）
+2DRIVER_Generte.PY （驱动生成）
+3FUZZ-Loop.py （循环模糊测试）

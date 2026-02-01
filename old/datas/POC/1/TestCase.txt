@@ -1,0 +1,249 @@
+#include "my_fuzz.h"
+#include "los_task.h"
+#include <stdlib.h>
+#include <string.h>
+
+/* 模糊测试输入结构体 */
+typedef struct {
+    UINT32 taskId;          /* 任务ID */
+    UINT32 stackSize;       /* 堆栈大小 */
+    UINT16 taskPriority;    /* 任务优先级 */
+    UINT32 *stackAddr;      /* 堆栈地址 */
+    CHAR *taskName;         /* 任务名称 */
+    UINT32 nameLen;         /* 名称长度 */
+    VOID *taskArgs;         /* 任务参数 */
+} FuzzTaskCreateInput;
+
+/* 任务入口函数 */
+VOID TaskEntry(UINT32 param)
+{
+    // 空任务，用于测试
+    while (1) {
+        LOS_TaskDelay(1000);
+    }
+}
+
+/* 带参数的任务入口函数 */
+VOID TaskEntryWithArgs(VOID *args)
+{
+    // 带参数的任务，用于测试
+    while (1) {
+        LOS_TaskDelay(1000);
+    }
+}
+
+/* 模糊测试驱动函数 */
+UINT32 FuzzTaskCreateDriver(FuzzTaskCreateInput *input)
+{
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = {0};
+    
+    if (input == NULL) {
+        return LOS_NOK;
+    }
+    
+    /* 设置任务入口函数和参数 */
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)TaskEntryWithArgs;
+    taskParam.usTaskPrio = input->taskPriority % 32;  /* 优先级范围0-31 */
+    taskParam.pArgs = input->taskArgs;  /* 使用pArgs传递参数 */
+    
+    /* 设置堆栈大小，确保在合理范围内 */
+    if (input->stackSize == 0 || input->stackSize > 0x100000) {
+        taskParam.uwStackSize = 0x1000; /* 默认堆栈大小 */
+    } else {
+        taskParam.uwStackSize = input->stackSize;
+    }
+    
+    /* 设置任务名称 */
+    if (input->taskName != NULL && input->nameLen > 0) {
+        /* 分配并设置任务名称 */
+        UINT32 copyLen = (input->nameLen > LOS_TASK_NAMELEN - 1) ? 
+                         LOS_TASK_NAMELEN - 1 : input->nameLen;
+        static CHAR taskNameBuffer[LOS_TASK_NAMELEN];
+        memcpy(taskNameBuffer, input->taskName, copyLen);
+        taskNameBuffer[copyLen] = '\0';
+        taskParam.pcName = taskNameBuffer;
+    } else {
+        taskParam.pcName = "FuzzTask";
+    }
+    
+    /* 设置任务为自动删除 */
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED;
+    
+    /* 创建任务 */
+    ret = LOS_TaskCreate(&input->taskId, &taskParam);
+    
+    /* 如果创建成功，延迟一段时间后删除任务 */
+    if (ret == LOS_OK) {
+        LOS_TaskDelay(10); /* 短暂运行 */
+        /* 由于设置了uwResved = LOS_TASK_STATUS_DETACHED，任务会自动删除 */
+    }
+    
+    return ret;
+}
+
+/* 模糊测试数据生成函数 */
+VOID GenerateFuzzInput(FuzzTaskCreateInput *input, const UINT8 *data, size_t size)
+{
+    if (input == NULL || data == NULL || size < sizeof(FuzzTaskCreateInput)) {
+        return;
+    }
+    
+    /* 从模糊测试数据中复制结构体 */
+    memcpy(input, data, sizeof(FuzzTaskCreateInput));
+    
+    /* 确保数据在有效范围内 */
+    input->taskPriority %= 32;  /* 优先级范围0-31 */
+    
+    if (input->stackSize == 0 || input->stackSize > 0x100000) {
+        input->stackSize = 0x1000;
+    }
+    
+    /* 设置任务名称指针和数据 */
+    if (size > sizeof(FuzzTaskCreateInput)) {
+        input->taskName = (CHAR*)(data + sizeof(FuzzTaskCreateInput));
+        input->nameLen = size - sizeof(FuzzTaskCreateInput);
+        
+        /* 确保名称长度合理 */
+        if (input->nameLen > LOS_TASK_NAMELEN - 1) {
+            input->nameLen = LOS_TASK_NAMELEN - 1;
+        }
+    } else {
+        input->taskName = NULL;
+        input->nameLen = 0;
+    }
+    
+    /* 设置任务参数 */
+    input->taskArgs = (VOID*)0x12345678;  /* 测试参数 */
+}
+
+/* 主模糊测试函数 */
+UINT32 FuzzTaskCreateTest(const UINT8 *data, size_t size)
+{
+    FuzzTaskCreateInput input = {0};
+    UINT32 ret;
+    
+    if (data == NULL || size == 0) {
+        return LOS_NOK;
+    }
+    
+    /* 生成模糊测试输入 */
+    GenerateFuzzInput(&input, data, size);
+    
+    /* 执行模糊测试 */
+    ret = FuzzTaskCreateDriver(&input);
+    
+    return ret;
+}
+
+/* 简化版本 - 直接处理原始数据 */
+UINT32 SimpleFuzzTaskCreate(const UINT8 *data, size_t size)
+{
+    UINT32 taskId;
+    UINT32 ret;
+    TSK_INIT_PARAM_S taskParam = {0};
+    CHAR taskNameBuffer[LOS_TASK_NAMELEN];
+    
+    if (data == NULL || size == 0) {
+        return LOS_NOK;
+    }
+    
+    /* 基本任务参数设置 */
+    taskParam.pfnTaskEntry = (TSK_ENTRY_FUNC)TaskEntryWithArgs;
+    taskParam.pArgs = (VOID*)0x12345678;
+    taskParam.uwResved = LOS_TASK_STATUS_DETACHED;  /* 自动删除 */
+    
+    /* 设置默认值 */
+    taskParam.usTaskPrio = 10;
+    taskParam.uwStackSize = 0x1000;
+    taskParam.pcName = "FuzzTask";
+    
+    /* 根据输入数据调整参数 */
+    if (size >= 2) {
+        /* 使用前2个字节作为优先级 */
+        taskParam.usTaskPrio = *(UINT16*)data % 32;
+    }
+    
+    if (size >= 6) {
+        /* 使用接下来的4个字节作为堆栈大小 */
+        UINT32 stackSize = *(UINT32*)(data + 2);
+        if (stackSize >= 0x100 && stackSize <= 0x100000) {
+            taskParam.uwStackSize = stackSize;
+        }
+    }
+    
+    /* 设置任务名称 */
+    if (size > 6) {
+        UINT32 nameLen = size - 6;
+        if (nameLen > LOS_TASK_NAMELEN - 1) {
+            nameLen = LOS_TASK_NAMELEN - 1;
+        }
+        memcpy(taskNameBuffer, data + 6, nameLen);
+        taskNameBuffer[nameLen] = '\0';
+        taskParam.pcName = taskNameBuffer;
+    }
+    
+    /* 创建任务 */
+    ret = LOS_TaskCreate(&taskId, &taskParam);
+    
+    /* 短暂延迟让任务运行 */
+    if (ret == LOS_OK) {
+        LOS_TaskDelay(5);
+    }
+    
+    return ret;
+}
+
+/* 批量模糊测试函数 */
+UINT32 BatchFuzzTaskTest(const UINT8 **testCases, UINT32 caseCount)
+{
+    UINT32 i;
+    UINT32 successCount = 0;
+    
+    for (i = 0; i < caseCount; i++) {
+        /* 假设每个测试用例都是有效的模糊数据 */
+        if (SimpleFuzzTaskCreate(testCases[i], strlen((const CHAR*)testCases[i])) == LOS_OK) {
+            successCount++;
+        }
+        LOS_TaskDelay(1);  /* 短暂延迟 */
+    }
+    
+    return successCount;
+}
+
+/* 示例使用函数 */
+VOID ExampleUsage(VOID)
+{
+    UINT8 fuzzData[256];
+    
+    /* 准备模糊测试数据 */
+    UINT16 priority = 15;
+    UINT32 stackSize = 0x2000;
+    CHAR taskName[] = "FuzzTest";
+    
+    memcpy(fuzzData, &priority, sizeof(priority));
+    memcpy(fuzzData + 2, &stackSize, sizeof(stackSize));
+    memcpy(fuzzData + 6, taskName, strlen(taskName));
+    
+    /* 执行模糊测试 */
+    SimpleFuzzTaskCreate(fuzzData, 6 + strlen(taskName));
+    
+    /* 批量测试示例 */
+    const UINT8 *testCases[] = {
+        (UINT8*)"test1",
+        (UINT8*)"test2_priority",
+        (UINT8*)"test3_with_longer_name",
+        (UINT8*)""
+    };
+    
+    BatchFuzzTaskTest(testCases, sizeof(testCases) / sizeof(testCases[0]));
+}
+// 测试入口
+uint32_t  fuzz_main(void)
+{
+   ExampleUsage();
+   return 1;
+}
+
+
+

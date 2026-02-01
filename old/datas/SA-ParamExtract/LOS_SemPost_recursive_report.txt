@@ -1,0 +1,39 @@
+递归结构体API参数提取报告 - LOS_SemPost
+================================================================================
+
+1. 文件: cmsis_liteos1.c:290
+   位置: osSemaphoreRelease 函数中
+   完整声明: LOS_SemPost(semCB->semId);
+   详细参数分析:
+     参数 0: semCB->semId
+       参数名: semId
+       基础类型: semCB
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: sys_arch.c:142
+   位置: sys_mbox_free 函数中
+   完整声明: LOS_SemPost(mbox->mutex);
+   详细参数分析:
+     参数 0: mbox->mutex
+       参数名: mutex
+       基础类型: mbox
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+3. 文件: upgrade.c:214
+   位置: LOS_SemPend 函数中
+   完整声明: LOS_SemPost(g_writeMutexHandle);
+   详细参数分析:
+     参数 0: g_writeMutexHandle
+       参数名: g_writeMutexHandle
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+

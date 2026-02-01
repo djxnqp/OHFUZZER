@@ -1,0 +1,37 @@
+递归结构体API参数提取报告 - LOS_ListTailInsert
+================================================================================
+
+1. 文件: los_driver_pm.c:136
+   位置: OsPmListPrepare 函数中
+   完整声明: LOS_ListTailInsert(g_devicePmPreparedList.pstNext, &dev->pmNode);
+   详细参数分析:
+     参数 0: g_devicePmPreparedList.pstNext
+       参数名: pstNext
+       基础类型: g_devicePmPreparedList
+       是否指针: False
+
+     参数 1: &dev->pmNode
+       参数名: pmNode
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
+2. 文件: los_api_list.c:106
+   位置: ListDemo 函数中
+   完整声明: LOS_ListTailInsert(head, tail);
+   详细参数分析:
+     参数 0: head
+       参数名: head
+       基础类型: unknown
+       是否指针: False
+
+     参数 1: tail
+       参数名: tail
+       基础类型: unknown
+       是否指针: False
+
+
+--------------------------------------------------------------------------------
+
